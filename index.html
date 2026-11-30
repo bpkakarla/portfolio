@@ -498,83 +498,109 @@
     .spot:hover::after { opacity: 1; }
 
     /* =========================================================
-       TRENDY & SLEEK PHOTOGRAPHY SHOWCASE (NO NUMBERING)
+       ART GALLERY PHOTOGRAPHY & DISSOLVED POLAROID CAMERA
     ========================================================= */
-    .polaroid-studio { display: flex; flex-direction: column; align-items: center; gap: 3.75rem; }
-    .camera-console {
-      display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 520px;
-      padding: 2rem 1.5rem 1.75rem; border-radius: var(--radius-lg);
-      background: linear-gradient(180deg, rgba(253, 251, 247, 0.78), rgba(247, 243, 232, 0.48));
-      border: 1px solid rgba(201, 154, 62, 0.34); box-shadow: var(--shadow-sm);
+    .polaroid-studio {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(3rem, 6vw, 4.75rem);
     }
+
+    /* Dissolved camera: no box, no container card, soft atmospheric aura into the canvas */
+    .camera-console {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 540px;
+      padding: 0.75rem 0 0.25rem;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+    .camera-console::before {
+      content: "";
+      position: absolute;
+      inset: -28px -36px;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(201, 154, 62, 0.18), transparent 64%),
+        radial-gradient(ellipse at 35% 65%, rgba(27, 60, 49, 0.11), transparent 68%);
+      filter: blur(18px);
+    }
+    .camera-console > * { position: relative; z-index: 1; }
+
     .polaroid-camera {
       position: relative; width: 100%; max-width: 376px; border-radius: 22px;
       background: radial-gradient(rgba(243, 217, 153, 0.06) 1px, transparent 0), linear-gradient(165deg, #23332c 0%, #15211c 58%, #0e1713 100%);
-      background-size: 6px 6px, 100% 100%; padding: 0 0 18px; border: 1.5px solid rgba(201, 154, 62, 0.48);
-      box-shadow: 0 24px 50px rgba(12, 29, 23, 0.22), 0 6px 16px rgba(12, 29, 23, 0.12), inset 0 1px 0 rgba(255, 250, 235, 0.25);
+      background-size: 6px 6px, 100% 100%; padding: 0 0 18px; border: 1px solid rgba(201, 154, 62, 0.42);
+      box-shadow: 0 28px 56px -10px rgba(12, 29, 23, 0.26), 0 10px 24px rgba(201, 154, 62, 0.14), inset 0 1px 0 rgba(255, 250, 235, 0.24);
       user-select: none; transition: transform 0.3s var(--ease-spring), box-shadow 0.35s ease; z-index: 4;
     }
-    .polaroid-camera::before { content: ""; position: absolute; inset: 6px; border-radius: 17px; border: 1px solid rgba(201, 154, 62, 0.18); pointer-events: none; }
+    .polaroid-camera::before { content: ""; position: absolute; inset: 6px; border-radius: 17px; border: 1px solid rgba(201, 154, 62, 0.16); pointer-events: none; }
     .polaroid-camera.is-snapping { transform: scale(0.978) translateY(1px); }
-    .camera-top-deck { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding: 13px 18px; border-radius: 20px 20px 6px 6px; background: linear-gradient(180deg, #fffdf9 0%, #f3ecdc 100%); border-bottom: 2px solid #c99a3e; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9); }
-    .camera-flash { width: 58px; height: 28px; border-radius: 6px; background: linear-gradient(145deg, #2b261d, #14120e); border: 1.5px solid #b88b32; position: relative; overflow: hidden; box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.65); }
+    .camera-top-deck { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding: 13px 18px; border-radius: 20px 20px 6px 6px; background: linear-gradient(180deg, #fffdf9 0%, #f3ecdc 100%); border-bottom: 1.5px solid rgba(201, 154, 62, 0.75); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+    .camera-flash { width: 58px; height: 28px; border-radius: 6px; background: linear-gradient(145deg, #2b261d, #14120e); border: 1px solid #b88b32; position: relative; overflow: hidden; box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.65); }
     .camera-flash::after { content: ""; position: absolute; inset: 3px; border-radius: 4px; background: repeating-linear-gradient(90deg, rgba(243, 217, 153, 0.16) 0px, rgba(243, 217, 153, 0.16) 2px, rgba(255, 252, 240, 0.45) 2px, rgba(255, 252, 240, 0.45) 5px); transition: background 0.15s ease; }
     .camera-flash.flash-fire::after { background: #fffdf7; box-shadow: 0 0 24px #f3d999; }
-    .camera-brand-badge { font-family: var(--font-display); font-size: 0.84rem; font-weight: 600; font-style: italic; letter-spacing: 0.04em; color: var(--forest-900); padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid rgba(201, 154, 62, 0.4); background: rgba(201, 154, 62, 0.09); }
+    .camera-brand-badge { font-family: var(--font-display); font-size: 0.84rem; font-weight: 600; font-style: italic; letter-spacing: 0.04em; color: var(--forest-900); padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid rgba(201, 154, 62, 0.35); background: rgba(201, 154, 62, 0.08); }
     .camera-top-right { display: flex; align-items: center; gap: 0.5rem; }
     .camera-led { width: 7px; height: 7px; border-radius: 50%; background: #c99a3e; box-shadow: 0 0 8px rgba(201, 154, 62, 0.75); }
-    .camera-viewfinder { width: 32px; height: 26px; border-radius: 6px; background: #141b18; border: 2px solid #b88b32; display: grid; place-items: center; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7); }
+    .camera-viewfinder { width: 32px; height: 26px; border-radius: 6px; background: #141b18; border: 1.5px solid #b88b32; display: grid; place-items: center; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7); }
     .camera-viewfinder::before { content: ""; width: 14px; height: 12px; border-radius: 3px; background: linear-gradient(135deg, rgba(243, 217, 153, 0.45), rgba(47, 98, 81, 0.55)); border: 1px solid rgba(255, 255, 255, 0.25); }
     .camera-face { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 18px 18px 10px; }
     .polaroid-rainbow { position: absolute; left: 50%; top: 0; bottom: 0; width: 18px; transform: translateX(-50%); background: linear-gradient(180deg, rgba(201, 154, 62, 0.75) 0%, rgba(243, 217, 153, 0.45) 50%, rgba(201, 154, 62, 0.75) 100%); opacity: 0.55; z-index: 0; }
     .camera-dial-col { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .camera-mode-tag { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold-light); background: rgba(12, 29, 23, 0.75); border: 1px solid rgba(201, 154, 62, 0.42); padding: 4px 8px; border-radius: 6px; }
+    .camera-mode-tag { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold-light); background: rgba(12, 29, 23, 0.75); border: 1px solid rgba(201, 154, 62, 0.38); padding: 4px 8px; border-radius: 6px; }
     .camera-spec-mark { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.08em; color: rgba(247, 243, 232, 0.68); }
-    .camera-lens { position: relative; z-index: 2; width: 112px; height: 112px; border-radius: 50%; background: linear-gradient(145deg, #e5c37b 0%, #b88b32 48%, #7d5b1c 100%); padding: 6px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 250, 230, 0.75); display: grid; place-items: center; }
-    .camera-lens-barrel { width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(155deg, #262b29, #0e1210); border: 2px solid rgba(243, 217, 153, 0.35); display: grid; place-items: center; }
+    .camera-lens { position: relative; z-index: 2; width: 112px; height: 112px; border-radius: 50%; background: linear-gradient(145deg, #e5c37b 0%, #b88b32 48%, #7d5b1c 100%); padding: 5px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 250, 230, 0.75); display: grid; place-items: center; }
+    .camera-lens-barrel { width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(155deg, #262b29, #0e1210); border: 1.5px solid rgba(243, 217, 153, 0.35); display: grid; place-items: center; }
     .camera-lens-ring { width: 72px; height: 72px; border-radius: 50%; border: 1px solid rgba(243, 217, 153, 0.32); display: grid; place-items: center; }
     .camera-lens-glass { width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle at 30% 28%, #6ba392 0%, #23473b 48%, #09110e 86%); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7); position: relative; transition: transform 0.35s var(--ease-out); }
     .camera-lens-glass::after { content: ""; position: absolute; top: 8px; left: 10px; width: 13px; height: 6px; border-radius: 50%; background: rgba(255, 251, 235, 0.68); transform: rotate(-26deg); }
     .polaroid-camera:hover .camera-lens-glass { transform: scale(1.06); }
     .shutter-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .shutter-collar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(145deg, #e5c37b, #9f7525); padding: 5px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 252, 240, 0.7); display: grid; place-items: center; }
+    .shutter-collar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(145deg, #e5c37b, #9f7525); padding: 4px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 252, 240, 0.7); display: grid; place-items: center; }
     .shutter-btn { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f7e1a8, #c99a3e 72%, #8b651d 100%); border: 1px solid rgba(255, 253, 245, 0.55); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), inset 0 1px 3px rgba(255, 255, 255, 0.65); transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease; }
     .shutter-btn:hover:not(:disabled) { transform: scale(1.06); filter: brightness(1.05); box-shadow: 0 6px 16px rgba(201, 154, 62, 0.45), 0 0 0 4px rgba(243, 217, 153, 0.18); }
     .shutter-btn:active:not(:disabled) { transform: scale(0.93); }
     .shutter-label { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold-light); }
-    .camera-slot-housing { margin: 14px 20px 0; background: #0b110e; border: 1px solid rgba(201, 154, 62, 0.35); border-radius: 7px; padding: 6px 14px; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85); }
+    .camera-slot-housing { margin: 14px 20px 0; background: #0b110e; border: 1px solid rgba(201, 154, 62, 0.32); border-radius: 7px; padding: 6px 14px; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85); }
     .camera-slot { height: 4px; background: linear-gradient(90deg, #1b2420, #c99a3e 50%, #1b2420); opacity: 0.75; border-radius: 4px; }
     .ejection-chute { position: relative; width: 100%; max-width: 320px; margin-top: -4px; padding-top: 10px; overflow: hidden; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
-    .camera-hint { margin: 1rem 0 0; font-size: 0.88rem; color: var(--text-secondary); text-align: center; }
+    .camera-hint { margin: 0.85rem 0 0; font-size: 0.86rem; color: var(--text-secondary); text-align: center; }
 
-    .webcam-panel { display: none; flex-direction: column; align-items: center; gap: 0.7rem; width: 100%; max-width: 360px; margin-top: 1rem; padding: 0.95rem; border-radius: var(--radius-md); background: var(--bg-surface); border: 1.5px solid rgba(201, 154, 62, 0.55); box-shadow: var(--shadow-md); }
+    .webcam-panel { display: none; flex-direction: column; align-items: center; gap: 0.7rem; width: 100%; max-width: 360px; margin-top: 1rem; padding: 0.95rem; border-radius: var(--radius-md); background: rgba(253, 251, 247, 0.82); backdrop-filter: blur(12px); border: 1px solid rgba(201, 154, 62, 0.45); box-shadow: var(--shadow-md); }
     .webcam-panel.is-open { display: flex; }
     .webcam-video-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); overflow: hidden; background: #111815; border: 1px solid rgba(201, 154, 62, 0.3); }
     .webcam-video-wrap video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
     .webcam-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; width: 100%; }
     .webcam-error { margin: 0; font-size: 0.84rem; color: #a42424; text-align: center; }
-    .btn-mini { padding: 0.44rem 1.05rem; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 500; background: var(--bg-alt); border: 1px solid var(--border-strong); color: var(--text-primary); transition: all 0.2s ease; }
+    .btn-mini { padding: 0.44rem 1.05rem; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 500; background: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--text-primary); transition: all 0.2s ease; }
     .btn-mini:hover { border-color: var(--accent-gold); background: var(--accent-soft); transform: translateY(-1px); }
 
-    .selfie-polaroid { width: min(272px, 88vw); background: #fdfaf2; padding: 12px 12px 16px; border-radius: 4px; border: 1px solid rgba(201, 154, 62, 0.45); box-shadow: 0 18px 36px rgba(12, 29, 23, 0.16), 0 2px 6px rgba(12, 29, 23, 0.08); transform: rotate(var(--selfie-tilt, -1.5deg)); animation: printerFeedOut 2.2s cubic-bezier(0.25, 0.85, 0.35, 1) forwards; }
+    .selfie-polaroid { width: min(272px, 88vw); background: #fdfaf2; padding: 10px 10px 14px; border-radius: 3px; border: 1px solid rgba(201, 154, 62, 0.35); box-shadow: 0 18px 36px rgba(12, 29, 23, 0.16), 0 2px 6px rgba(12, 29, 23, 0.08); transform: rotate(var(--selfie-tilt, -1.5deg)); animation: printerFeedOut 2.2s cubic-bezier(0.25, 0.85, 0.35, 1) forwards; }
     @keyframes printerFeedOut {
       0% { opacity: 0.85; transform: translateY(-100%) rotate(0deg); }
       15% { opacity: 1; }
       100% { opacity: 1; transform: translateY(0%) rotate(var(--selfie-tilt, -1.5deg)); }
     }
-    .selfie-polaroid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; border: 1px solid rgba(20, 32, 27, 0.08); transition: filter 2.2s ease-out; }
+    .selfie-polaroid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; border: 1px solid rgba(20, 32, 27, 0.06); transition: filter 2.2s ease-out; }
     .selfie-polaroid.is-developing img { filter: brightness(0.22) contrast(0.72) sepia(0.78) blur(1.5px); }
     .selfie-polaroid.is-developed img { filter: brightness(1.02) contrast(1.02) sepia(0.08) blur(0); }
-    .selfie-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.75rem; }
+    .selfie-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.7rem; }
     .selfie-label { font-family: var(--font-hand); font-size: 1.32rem; font-weight: 600; color: var(--forest-900); }
     .download-once-btn { padding: 0.32rem 0.78rem; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; background: var(--forest-800); color: var(--parchment-100); border: 1px solid rgba(201, 154, 62, 0.35); transition: transform 0.2s ease, background-color 0.2s ease; }
     .download-once-btn:hover { background: var(--forest-700); transform: translateY(-1px); }
 
-    /* Sleek Asymmetric Bento Gallery Layout (Clean, Editorial, No Numbering) */
+    /* Sleek Art Gallery Layout: Subtle Non-Straight Frames, Thin Hairline Edge, Floating Caption */
     .open-gallery-wrap { width: 100%; }
     .gallery-header-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      margin-bottom: 1.85rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 2.35rem; padding-bottom: 0.85rem; border-bottom: 1px solid rgba(20, 32, 27, 0.1);
     }
     .open-gallery-heading { margin: 0; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
     .open-gallery-sub { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
@@ -583,32 +609,36 @@
       width: 100%;
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1.35rem;
+      gap: 2.15rem 1.65rem;
+      align-items: start;
     }
 
     .gallery-card {
+      --tilt: 0deg;
       position: relative;
       margin: 0;
-      border-radius: var(--radius-lg);
+      border-radius: 6px;
       overflow: hidden;
-      background: #14201b;
+      background: rgba(20, 32, 27, 0.06);
       border: 1px solid rgba(201, 154, 62, 0.28);
-      box-shadow: var(--shadow-md);
-      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.35s ease;
+      box-shadow: 0 18px 36px -12px rgba(12, 29, 23, 0.18), 0 4px 12px rgba(12, 29, 23, 0.06);
+      transform: rotate(var(--tilt));
+      transform-origin: center center;
+      transition: transform 0.45s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.35s ease;
     }
-    .gallery-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent-gold);
-      box-shadow: var(--shadow-lg), var(--shadow-magical);
-    }
+    .gallery-card:nth-child(1) { grid-column: span 5; --tilt: -1.6deg; margin-top: 0.4rem; }
+    .gallery-card:nth-child(2) { grid-column: span 7; --tilt: 1.2deg; margin-top: 1.1rem; }
+    .gallery-card:nth-child(3) { grid-column: span 4; --tilt: 1.7deg; margin-top: 0.5rem; }
+    .gallery-card:nth-child(4) { grid-column: span 4; --tilt: -1.4deg; margin-top: 1.35rem; }
+    .gallery-card:nth-child(5) { grid-column: span 4; --tilt: 1.3deg; margin-top: 0.2rem; }
+    .gallery-card:nth-child(6) { grid-column: span 12; --tilt: -0.7deg; margin-top: 0.75rem; }
 
-    /* Editorial Bento Span Pattern on Desktop */
-    .gallery-card:nth-child(1) { grid-column: span 5; }
-    .gallery-card:nth-child(2) { grid-column: span 7; }
-    .gallery-card:nth-child(3) { grid-column: span 4; }
-    .gallery-card:nth-child(4) { grid-column: span 4; }
-    .gallery-card:nth-child(5) { grid-column: span 4; }
-    .gallery-card:nth-child(6) { grid-column: span 12; }
+    .gallery-card:hover {
+      transform: rotate(0deg) translateY(-6px);
+      border-color: rgba(201, 154, 62, 0.75);
+      box-shadow: 0 26px 50px -12px rgba(12, 29, 23, 0.26), 0 10px 24px rgba(201, 154, 62, 0.16);
+      z-index: 3;
+    }
 
     .photo-trigger {
       position: relative; display: block; width: 100%; height: 100%; overflow: hidden;
@@ -617,51 +647,53 @@
       width: 100%;
       height: 360px;
       object-fit: cover;
-      transition: transform 0.65s var(--ease-out), filter 0.4s ease;
+      transition: transform 0.7s var(--ease-out), filter 0.4s ease;
     }
     .gallery-card:nth-child(6) .photo-trigger img {
-      height: 400px;
+      height: 390px;
       object-position: center 62%;
     }
-    .gallery-card:hover .photo-trigger img { transform: scale(1.05); }
+    .gallery-card:hover .photo-trigger img { transform: scale(1.04); }
 
-    /* Sleek Glass Overlay Caption Pill Inside Frame */
+    /* Sleek Floating Caption & Camera Emoji Trigger */
     .gallery-overlay-bar {
       position: absolute;
-      inset-inline: 14px;
-      bottom: 14px;
+      inset-inline: 12px;
+      bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.62rem 1rem;
+      padding: 0.52rem 0.9rem;
       border-radius: var(--radius-pill);
-      background: rgba(12, 29, 23, 0.76);
+      background: rgba(12, 29, 23, 0.72);
       backdrop-filter: blur(12px) saturate(140%);
       -webkit-backdrop-filter: blur(12px) saturate(140%);
-      border: 1px solid rgba(243, 217, 153, 0.28);
+      border: 1px solid rgba(243, 217, 153, 0.24);
       pointer-events: none;
       transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-out);
     }
     .gallery-card:hover .gallery-overlay-bar {
-      background: rgba(12, 29, 23, 0.9);
-      border-color: var(--accent-gold);
+      background: rgba(12, 29, 23, 0.88);
+      border-color: rgba(243, 217, 153, 0.55);
       transform: translateY(-2px);
     }
     .gallery-caption {
       font-family: var(--font-display);
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 500;
+      font-style: italic;
       color: var(--parchment-100);
       line-height: 1.2;
     }
-    .gallery-expand-pill {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-gold-light);
-      white-space: nowrap;
+    .gallery-cam-icon {
+      font-size: 1rem;
+      line-height: 1;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+      transition: transform 0.25s var(--ease-spring);
+    }
+    .gallery-card:hover .gallery-cam-icon {
+      transform: scale(1.15) rotate(-8deg);
     }
 
     /* =========================================================
@@ -723,7 +755,7 @@
       .hero-grid, .about-grid { grid-template-columns: 1fr; }
       .portrait-wrap { max-width: 400px; }
       .pillars-grid { grid-template-columns: 1fr; }
-      .gallery-card:nth-child(n) { grid-column: span 6; }
+      .gallery-card:nth-child(n) { grid-column: span 6; margin-top: 0; }
       .photo-trigger img, .gallery-card:nth-child(6) .photo-trigger img { height: 320px; }
     }
 
@@ -746,7 +778,8 @@
       .skills-grid { grid-template-columns: 1fr; }
       .project-card { grid-template-columns: 1fr; gap: 0.75rem; }
       .paper-item { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-      .gallery-card:nth-child(n) { grid-column: span 12; }
+      .open-gallery-grid { gap: 1.5rem; }
+      .gallery-card:nth-child(n) { grid-column: span 12; margin-top: 0; }
       .photo-trigger img, .gallery-card:nth-child(6) .photo-trigger img { height: 300px; }
       .lightbox-stage { grid-template-columns: 1fr; }
       .lightbox-nav { justify-self: center; }
@@ -808,7 +841,6 @@
       <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Applied AI, IEEE Research &amp; Visual Storytelling</p>
           <h1 id="hero-heading" class="hero-title">
             <span class="hero-line">Bhanu Prakash</span>
             <span class="hero-line hero-line-italic">Kakarla</span>
@@ -1197,62 +1229,62 @@
 
             <div class="open-gallery-grid" data-gallery>
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo1.jpeg" data-caption="A coral rose photographed up close." aria-label="Open Photograph: Coral Rose">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo1.jpeg" data-caption="A coral rose photographed up close." aria-label="View Photograph: Coral Rose">
                   <img src="assets/images/photo1.jpeg" width="960" height="1280" alt="A coral-pink rose in bloom, photographed close against dark leaves." loading="lazy" decoding="async" />
                 </button>
                 <figcaption class="gallery-overlay-bar">
                   <span class="gallery-caption">Coral Rose 🌹</span>
-                  <span class="gallery-expand-pill">Inspect ↗</span>
+                  <span class="gallery-cam-icon" aria-hidden="true">📷</span>
                 </figcaption>
               </figure>
 
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo2.jpeg" data-caption="The sun ringed by a halo in a bright sky." aria-label="Open Photograph: Solar Halo">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo2.jpeg" data-caption="The sun ringed by a halo in a bright sky." aria-label="View Photograph: Solar Halo">
                   <img src="assets/images/photo2.jpeg" width="960" height="1280" alt="The sun surrounded by a faint circular halo in a blue, lightly clouded sky." loading="lazy" decoding="async" />
                 </button>
                 <figcaption class="gallery-overlay-bar">
                   <span class="gallery-caption">Solar Halo ☀️</span>
-                  <span class="gallery-expand-pill">Inspect ↗</span>
+                  <span class="gallery-cam-icon" aria-hidden="true">📷</span>
                 </figcaption>
               </figure>
 
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo3.jpeg" data-caption="A figure walking into the surf at dusk." aria-label="Open Photograph: Into the Water">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo3.jpeg" data-caption="A figure walking into the surf at dusk." aria-label="View Photograph: Into the Water">
                   <img src="assets/images/photo3.jpeg" width="960" height="1280" alt="A silhouetted person stepping into ocean waves under a dusk sky." loading="lazy" decoding="async" />
                 </button>
                 <figcaption class="gallery-overlay-bar">
                   <span class="gallery-caption">Into the Water 🌊</span>
-                  <span class="gallery-expand-pill">Inspect ↗</span>
+                  <span class="gallery-cam-icon" aria-hidden="true">📷</span>
                 </figcaption>
               </figure>
 
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo4.jpeg" data-caption="A cold drink on a ledge above a beach at sunset." aria-label="Open Photograph: Shoreline">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo4.jpeg" data-caption="A cold drink on a ledge above a beach at sunset." aria-label="View Photograph: Shoreline">
                   <img src="assets/images/photo4.jpeg" width="960" height="1280" alt="A mason jar drink with wafers on a wooden ledge, overlooking a busy beach at sunset." loading="lazy" decoding="async" />
                 </button>
                 <figcaption class="gallery-overlay-bar">
                   <span class="gallery-caption">Shoreline 🌅</span>
-                  <span class="gallery-expand-pill">Inspect ↗</span>
+                  <span class="gallery-cam-icon" aria-hidden="true">📷</span>
                 </figcaption>
               </figure>
 
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo5.jpeg" data-caption="Houses and trees spread across a steep, forested hillside." aria-label="Open Photograph: Hillside">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo5.jpeg" data-caption="Houses and trees spread across a steep, forested hillside." aria-label="View Photograph: Hillside">
                   <img src="assets/images/photo5.jpeg" width="1280" height="960" alt="A wide view of a forested hillside with scattered houses under a clear sky." loading="lazy" decoding="async" />
                 </button>
                 <figcaption class="gallery-overlay-bar">
                   <span class="gallery-caption">Hillside ⛰️</span>
-                  <span class="gallery-expand-pill">Inspect ↗</span>
+                  <span class="gallery-cam-icon" aria-hidden="true">📷</span>
                 </figcaption>
               </figure>
 
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo6.jpeg" data-caption="A wheeled cannon on a paved plaza at sunset with a solar tree and railway coach behind." aria-label="Open Photograph: Plaza Cannon">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo6.jpeg" data-caption="A wheeled cannon on a paved plaza at sunset with a solar tree and railway coach behind." aria-label="View Photograph: Plaza Cannon">
                   <img src="assets/images/photo6.jpeg" width="960" height="1280" alt="A vintage wheeled cannon on a circular stone pad in a tiled plaza at sunset, with a branching solar structure and a red-and-cream rail coach in the background." loading="lazy" decoding="async" />
                 </button>
                 <figcaption class="gallery-overlay-bar">
                   <span class="gallery-caption">Plaza Cannon 🌇</span>
-                  <span class="gallery-expand-pill">Inspect ↗</span>
+                  <span class="gallery-cam-icon" aria-hidden="true">📷</span>
                 </figcaption>
               </figure>
             </div>
