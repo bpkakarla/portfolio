@@ -1205,7 +1205,7 @@
     .spot:hover::after { opacity: 1; }
 
     /* =========================================================
-       PHOTOBOOTH STUDIO & BORDERLESS INTERACTIVE GALLERY
+       MERGED POLAROID & LARGER BORDERLESS INTERACTIVE GALLERY
     ========================================================= */
     .booth-stage {
       position: relative;
@@ -1213,49 +1213,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(2.75rem, 5vw, 4rem);
-    }
-
-    .photobooth-enclosure {
-      position: relative;
-      width: 100%;
-      max-width: 680px;
-      padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 3.5vw, 2.25rem);
-      border-radius: 28px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.98), rgba(255, 251, 242, 0.86) 65%, rgba(244, 244, 246, 0.92) 100%);
-      border: 1px solid rgba(17, 24, 39, 0.12);
-      box-shadow:
-        0 24px 60px rgba(17, 24, 39, 0.08),
-        inset 0 1px 0 #ffffff,
-        inset 0 0 0 6px rgba(255, 255, 255, 0.55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .booth-curtain-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.35rem 0.95rem;
-      margin-bottom: 1.5rem;
-      border-radius: var(--radius-pill);
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-xs);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-primary);
-    }
-    .booth-bulb {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #f59e0b;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+      gap: clamp(3rem, 5.5vw, 4.5rem);
     }
 
     .camera-console {
@@ -1272,13 +1230,17 @@
       width: 100%;
       max-width: 360px;
       border-radius: 22px;
-      background: linear-gradient(165deg, #ffffff 0%, #f4f4f5 65%, #e4e4e7 100%);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 244, 245, 0.9) 65%, rgba(228, 228, 231, 0.86) 100%);
+      backdrop-filter: blur(12px);
       padding: 0 0 18px;
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg), inset 0 1px 0 #ffffff;
+      border: 1px solid rgba(17, 24, 39, 0.14);
+      box-shadow: 0 18px 44px rgba(17, 24, 39, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       user-select: none;
-      transition: transform 0.25s var(--ease-spring);
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.3s ease;
       z-index: 4;
+    }
+    .polaroid-camera:hover {
+      box-shadow: 0 24px 56px rgba(17, 24, 39, 0.14), inset 0 1px 0 #ffffff;
     }
     .polaroid-camera.is-snapping { transform: scale(0.975) translateY(1px); }
 
@@ -1526,7 +1488,8 @@
       margin-top: 1rem;
       padding: 0.95rem;
       border-radius: var(--radius-md);
-      background: var(--bg-surface);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-lg);
     }
@@ -1619,14 +1582,14 @@
     }
     .download-once-btn:hover { background: #27272a; }
 
-    /* Medium Borderless Interactive Gallery */
+    /* Larger Borderless Interactive Gallery (No Captions) */
     .open-gallery-wrap { width: 100%; }
     .gallery-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 1.6rem;
+      margin-bottom: 1.75rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -1649,7 +1612,7 @@
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
+      gap: 1.4rem;
     }
 
     .gallery-card {
@@ -1667,7 +1630,7 @@
       will-change: transform;
     }
     .gallery-card:hover {
-      filter: drop-shadow(0 16px 28px rgba(17, 24, 39, 0.14));
+      filter: drop-shadow(0 18px 32px rgba(17, 24, 39, 0.15));
       z-index: 2;
     }
 
@@ -1683,7 +1646,7 @@
     }
     .photo-trigger img {
       width: 100%;
-      height: 235px;
+      height: 330px;
       object-fit: cover;
       border: none;
       outline: none;
@@ -1854,7 +1817,7 @@
       .portrait-wrap { max-width: 390px; }
       .pillars-grid { grid-template-columns: 1fr; }
       .open-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .photo-trigger img { height: 215px; }
+      .photo-trigger img { height: 290px; }
     }
 
     @media (max-width: 780px) {
@@ -1899,8 +1862,8 @@
       .skills-grid { grid-template-columns: 1fr; }
       .project-card { grid-template-columns: 1fr; gap: 0.75rem; }
       .paper-item { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-      .open-gallery-grid { grid-template-columns: 1fr; gap: 1.15rem; }
-      .photo-trigger img { height: 210px; }
+      .open-gallery-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .photo-trigger img { height: 260px; }
       .lightbox-stage { grid-template-columns: 1fr; }
       .lightbox-nav { justify-self: center; }
     }
@@ -1999,7 +1962,7 @@
                 <p class="greeting-title">Hey, Welcome to My Portfolio!</p>
                 <button type="button" class="greeting-close" id="greeting-close" aria-label="Close Greeting">✕</button>
               </div>
-              <p class="greeting-body">Glad you stopped by — explore my AI builds, IEEE research, or step into the photobooth below.</p>
+              <p class="greeting-body">Glad you stopped by — explore my AI builds, IEEE research, or snap a live Polaroid below.</p>
             </div>
 
             <img
@@ -2144,7 +2107,7 @@
     <section id="work" class="section section-tinted" data-glow="rgba(99, 102, 241, 0.13)" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-header reveal">
-          <h2 id="work-heading" class="section-title">Projects, Research &amp; Credentials</h2>
+          <h2 id="work-heading" class="section-title">Work &amp; Research</h2>
           <p class="section-desc">Systems built from scratch, peer-reviewed research, and credentials earned along the way.</p>
         </div>
 
@@ -2279,82 +2242,75 @@
       </div>
     </section>
 
-    <!-- PHOTOGRAPHY PHOTOBOOTH -->
+    <!-- PHOTOGRAPHY -->
     <section id="photography" class="section" data-glow="rgba(245, 158, 11, 0.16)" aria-labelledby="photo-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="photo-heading" class="section-title">Photography</h2>
-          <p class="section-desc">Step inside the booth, hit Capture for a live Polaroid print, or click any frame to open the viewer.</p>
+          <p class="section-desc">Hit Capture for a live Polaroid print, or move your cursor and scroll across the frames below.</p>
         </div>
 
         <div class="booth-stage reveal">
-          <div class="photobooth-enclosure">
-            <div class="booth-curtain-bar">
-              <span class="booth-bulb" aria-hidden="true"></span>
-              <span>Photobooth Studio · Live Polaroid</span>
+          <div class="camera-console">
+            <div class="polaroid-camera" id="polaroid-camera">
+              <div class="camera-top-deck">
+                <div class="camera-flash" id="camera-flash" aria-hidden="true"></div>
+                <span class="camera-brand-badge">BPK · 35MM</span>
+                <div class="camera-top-right">
+                  <span class="camera-led" aria-hidden="true"></span>
+                  <div class="camera-viewfinder" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="camera-face">
+                <div class="polaroid-rainbow" aria-hidden="true"></div>
+
+                <div class="camera-dial-col">
+                  <span class="camera-mode-tag">Live Cam</span>
+                  <span class="camera-spec-mark">ASA 100 · f/2.8</span>
+                </div>
+
+                <div class="camera-lens" aria-hidden="true">
+                  <div class="camera-lens-barrel">
+                    <div class="camera-lens-ring">
+                      <div class="camera-lens-glass"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="shutter-wrap">
+                  <div class="shutter-collar">
+                    <button
+                      class="shutter-btn"
+                      type="button"
+                      id="capture-btn"
+                      aria-label="Open Live Camera to Capture Polaroid"
+                      title="Click to open live camera">
+                    </button>
+                  </div>
+                  <span class="shutter-label">Capture</span>
+                </div>
+              </div>
+
+              <div class="camera-slot-housing" aria-hidden="true">
+                <div class="camera-slot"></div>
+              </div>
             </div>
 
-            <div class="camera-console">
-              <div class="polaroid-camera" id="polaroid-camera">
-                <div class="camera-top-deck">
-                  <div class="camera-flash" id="camera-flash" aria-hidden="true"></div>
-                  <span class="camera-brand-badge">BPK · 35MM</span>
-                  <div class="camera-top-right">
-                    <span class="camera-led" aria-hidden="true"></span>
-                    <div class="camera-viewfinder" aria-hidden="true"></div>
-                  </div>
-                </div>
+            <div class="ejection-chute" id="selfie-strip" aria-live="polite"></div>
 
-                <div class="camera-face">
-                  <div class="polaroid-rainbow" aria-hidden="true"></div>
+            <p class="camera-hint">Press <strong>Capture</strong> to open camera · One-time download only (not saved)</p>
 
-                  <div class="camera-dial-col">
-                    <span class="camera-mode-tag">Live Cam</span>
-                    <span class="camera-spec-mark">ASA 100 · f/2.8</span>
-                  </div>
-
-                  <div class="camera-lens" aria-hidden="true">
-                    <div class="camera-lens-barrel">
-                      <div class="camera-lens-ring">
-                        <div class="camera-lens-glass"></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="shutter-wrap">
-                    <div class="shutter-collar">
-                      <button
-                        class="shutter-btn"
-                        type="button"
-                        id="capture-btn"
-                        aria-label="Open Live Camera to Capture Polaroid"
-                        title="Click to open live camera">
-                      </button>
-                    </div>
-                    <span class="shutter-label">Capture</span>
-                  </div>
-                </div>
-
-                <div class="camera-slot-housing" aria-hidden="true">
-                  <div class="camera-slot"></div>
-                </div>
+            <div class="webcam-panel" id="webcam-panel">
+              <div class="webcam-video-wrap">
+                <video id="webcam-video" autoplay playsinline muted></video>
               </div>
-
-              <div class="ejection-chute" id="selfie-strip" aria-live="polite"></div>
-
-              <p class="camera-hint">Press <strong>Capture</strong> to open camera · One-time download only (not saved)</p>
-
-              <div class="webcam-panel" id="webcam-panel">
-                <div class="webcam-video-wrap">
-                  <video id="webcam-video" autoplay playsinline muted></video>
-                </div>
-                <canvas id="webcam-canvas" hidden></canvas>
-                <div class="webcam-actions">
-                  <button type="button" class="btn-mini" id="snap-webcam-btn">Snap Polaroid 📸</button>
-                  <button type="button" class="btn-mini" id="close-webcam-btn">Close Camera</button>
-                </div>
-                <p class="webcam-error" id="webcam-error" hidden></p>
+              <canvas id="webcam-canvas" hidden></canvas>
+              <div class="webcam-actions">
+                <button type="button" class="btn-mini" id="snap-webcam-btn">Snap Polaroid 📸</button>
+                <button type="button" class="btn-mini" id="close-webcam-btn">Close Camera</button>
               </div>
+              <p class="webcam-error" id="webcam-error" hidden></p>
             </div>
           </div>
 
@@ -2504,8 +2460,6 @@
       const photoSection = document.getElementById("photography");
       const galleryCards = Array.from(document.querySelectorAll("#interactive-photo-grid .gallery-card"));
 
-      let lastScrollY = window.scrollY || window.pageYOffset;
-
       const updateScrollEffects = () => {
         const scrollTop = window.scrollY || window.pageYOffset;
         const vh = window.innerHeight || 800;
@@ -2540,7 +2494,6 @@
             orb3.style.setProperty("--orb3-s", `${(1 + Math.sin(ratio * Math.PI) * 0.22).toFixed(3)}`);
           }
 
-          /* Per-section scroll glow & active orb color shift */
           const viewportCenter = scrollTop + vh * 0.45;
           allSections.forEach((sec) => {
             const top = sec.offsetTop;
@@ -2557,7 +2510,6 @@
             }
           });
 
-          /* Scroll-reactive depth & tilt on borderless gallery frames */
           if (photoSection) {
             const rect = photoSection.getBoundingClientRect();
             const progressInPhoto = Math.max(-1, Math.min(1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh));
@@ -2571,14 +2523,11 @@
             });
           }
         }
-
-        lastScrollY = scrollTop;
       };
 
       window.addEventListener("scroll", updateScrollEffects, { passive: true });
       updateScrollEffects();
 
-      /* Interactive cursor response across photography background & borderless frames */
       if (photoSection && !reduceMotion) {
         photoSection.addEventListener("pointermove", (e) => {
           const rect = photoSection.getBoundingClientRect();
