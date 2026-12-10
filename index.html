@@ -62,7 +62,7 @@
       --bg-canvas: #fafafa;
       --bg-surface: #ffffff;
       --bg-subtle: #f4f4f6;
-      --bg-glass: rgba(255, 255, 255, 0.86);
+      --bg-glass: rgba(255, 255, 255, 0.88);
 
       --text-primary: #111827;
       --text-secondary: #4b5563;
@@ -70,15 +70,17 @@
 
       --accent-ink: #111113;
       --accent-emerald: #059669;
-      --accent-emerald-soft: rgba(16, 185, 129, 0.12);
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+
+      --section-glow: rgba(59, 130, 246, 0.11);
 
       --border-subtle: rgba(17, 24, 39, 0.08);
-      --border-strong: rgba(17, 24, 39, 0.15);
+      --border-strong: rgba(17, 24, 39, 0.16);
 
       --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
       --shadow-sm: 0 4px 14px rgba(17, 24, 39, 0.05);
       --shadow-md: 0 12px 32px rgba(17, 24, 39, 0.08);
-      --shadow-lg: 0 24px 54px rgba(17, 24, 39, 0.12);
+      --shadow-lg: 0 24px 54px rgba(17, 24, 39, 0.13);
 
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-serif: "Instrument Serif", Georgia, serif;
@@ -101,7 +103,7 @@
     *, *::before, *::after { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 104px;
+      scroll-padding-top: 98px;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -117,7 +119,7 @@
     }
 
     /* =========================================================
-       INTERACTIVE SCROLL BACKGROUND EFFECTS
+       INTERACTIVE SCROLL BACKGROUND & SECTION EFFECTS
     ========================================================= */
     .scroll-bg-stage {
       position: fixed;
@@ -125,46 +127,48 @@
       pointer-events: none;
       z-index: -1;
       overflow: hidden;
+      transition: background 0.6s var(--ease-out);
     }
     .scroll-grid-layer {
       position: absolute;
-      inset: -120px;
+      inset: -140px;
       background-image:
-        linear-gradient(to right, rgba(17, 24, 39, 0.032) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 24, 39, 0.032) 1px, transparent 1px);
-      background-size: 44px 44px;
-      transform: translate3d(0, var(--grid-y, 0px), 0);
+        linear-gradient(to right, rgba(17, 24, 39, 0.036) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.036) 1px, transparent 1px);
+      background-size: 42px 42px;
+      transform: translate3d(0, var(--grid-y, 0px), 0) rotate(var(--grid-r, 0deg));
       will-change: transform;
     }
     .scroll-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.55;
+      filter: blur(85px);
+      opacity: 0.65;
       will-change: transform;
+      transition: background 0.6s ease;
     }
     .scroll-orb-1 {
-      width: 440px;
-      height: 440px;
+      width: 480px;
+      height: 480px;
       top: -120px;
-      left: 8%;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.14), transparent 70%);
+      left: 6%;
+      background: radial-gradient(circle, var(--section-glow), transparent 72%);
       transform: translate3d(var(--orb1-x, 0px), var(--orb1-y, 0px), 0) scale(var(--orb1-s, 1));
     }
     .scroll-orb-2 {
-      width: 480px;
-      height: 480px;
-      top: 28%;
-      right: -90px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.13), transparent 70%);
+      width: 520px;
+      height: 520px;
+      top: 26%;
+      right: -100px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14), transparent 72%);
       transform: translate3d(var(--orb2-x, 0px), var(--orb2-y, 0px), 0) scale(var(--orb2-s, 1));
     }
     .scroll-orb-3 {
-      width: 420px;
-      height: 420px;
+      width: 460px;
+      height: 460px;
       bottom: -140px;
-      left: 32%;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.12), transparent 70%);
+      left: 28%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.13), transparent 72%);
       transform: translate3d(var(--orb3-x, 0px), var(--orb3-y, 0px), 0) scale(var(--orb3-s, 1));
     }
 
@@ -177,7 +181,7 @@
       z-index: 999;
       transition: opacity 0.4s ease-out;
     }
-    .camera-flash-overlay.is-flashing { opacity: 0.85; transition: none; }
+    .camera-flash-overlay.is-flashing { opacity: 0.88; transition: none; }
 
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; text-decoration: none; }
@@ -193,9 +197,9 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(18px) scale(0.99);
+      transform: translateY(20px) scale(0.988);
       transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
-      transition-delay: calc(var(--i, 0) * 60ms);
+      transition-delay: calc(var(--i, 0) * 55ms);
     }
     .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
 
@@ -206,7 +210,7 @@
       height: 2.5px;
       width: 0%;
       z-index: 120;
-      background: linear-gradient(90deg, var(--accent-emerald), #3b82f6, var(--accent-ink));
+      background: linear-gradient(90deg, var(--accent-emerald), #3b82f6, #f59e0b, var(--accent-ink));
     }
 
     .skip-link {
@@ -224,14 +228,18 @@
     .skip-link:focus { top: 1rem; }
 
     /* =========================================================
-       FLOATING CAPSULE DASHBOARD HEADER
+       SHRINKING FLOATING CAPSULE DASHBOARD HEADER
     ========================================================= */
     .site-header {
       position: sticky;
-      top: 0.85rem;
+      top: 0.9rem;
       z-index: 90;
       padding-inline: var(--gutter);
       pointer-events: none;
+      transition: top 0.3s var(--ease-out);
+    }
+    .site-header.is-scrolled {
+      top: 0.5rem;
     }
 
     .dashboard-capsule {
@@ -242,20 +250,30 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(1rem, 2.5vw, 2.25rem);
-      padding: 0.42rem 0.5rem 0.42rem 0.65rem;
+      gap: clamp(1rem, 2.4vw, 2.1rem);
+      padding: 0.44rem 0.52rem 0.44rem 0.65rem;
       border-radius: var(--radius-pill);
       background: var(--bg-glass);
       backdrop-filter: blur(18px) saturate(180%);
       -webkit-backdrop-filter: blur(18px) saturate(180%);
       border: 1px solid var(--border-subtle);
       box-shadow: 0 10px 28px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04);
-      transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+      transition:
+        padding 0.32s var(--ease-out),
+        gap 0.32s var(--ease-out),
+        transform 0.32s var(--ease-out),
+        box-shadow 0.32s ease,
+        border-color 0.32s ease,
+        background-color 0.32s ease;
     }
+
     .site-header.is-scrolled .dashboard-capsule {
-      background: rgba(255, 255, 255, 0.94);
+      padding: 0.28rem 0.38rem 0.28rem 0.48rem;
+      gap: clamp(0.65rem, 1.5vw, 1.25rem);
+      transform: scale(0.955);
+      background: rgba(255, 255, 255, 0.95);
       border-color: var(--border-strong);
-      box-shadow: 0 14px 36px rgba(17, 24, 39, 0.1);
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.11);
     }
 
     .dash-left {
@@ -263,14 +281,18 @@
       align-items: center;
       gap: 0.55rem;
       flex-shrink: 0;
+      transition: gap 0.3s var(--ease-out);
     }
+    .site-header.is-scrolled .dash-left { gap: 0.4rem; }
 
     .dash-right {
       display: flex;
       align-items: center;
       gap: 0.45rem;
       flex-shrink: 0;
+      transition: gap 0.3s var(--ease-out);
     }
+    .site-header.is-scrolled .dash-right { gap: 0.3rem; }
 
     .dash-logo-link {
       display: inline-flex;
@@ -283,7 +305,11 @@
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       box-shadow: var(--shadow-xs);
-      transition: transform 0.25s var(--ease-spring);
+      transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), transform 0.25s var(--ease-spring);
+    }
+    .site-header.is-scrolled .dash-logo-link {
+      width: 28px;
+      height: 28px;
     }
     .dash-logo-link:hover { transform: scale(1.06); }
     .dash-logo-link img { width: 100%; height: 100%; object-fit: cover; }
@@ -300,7 +326,14 @@
       font-size: 0.76rem;
       color: var(--text-primary);
       white-space: nowrap;
+      transition: padding 0.3s var(--ease-out), font-size 0.3s var(--ease-out), gap 0.3s var(--ease-out);
     }
+    .site-header.is-scrolled .dash-status-pill {
+      padding: 0.24rem 0.62rem;
+      font-size: 0.7rem;
+      gap: 0.4rem;
+    }
+
     .dash-time-wrap {
       display: inline-flex;
       align-items: baseline;
@@ -346,7 +379,11 @@
       font-size: 0.88rem;
       font-weight: 450;
       color: var(--text-secondary);
-      transition: color 0.2s ease, background-color 0.2s ease;
+      transition: padding 0.3s var(--ease-out), font-size 0.3s var(--ease-out), color 0.2s ease, background-color 0.2s ease;
+    }
+    .site-header.is-scrolled .dash-link {
+      padding: 0.3rem 0.68rem;
+      font-size: 0.81rem;
     }
     .dash-link:hover, .dash-link:focus-visible {
       color: var(--text-primary);
@@ -370,7 +407,11 @@
       font-weight: 500;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+      transition: padding 0.3s var(--ease-out), font-size 0.3s var(--ease-out), transform 0.2s var(--ease-spring), background-color 0.2s ease;
+    }
+    .site-header.is-scrolled .dash-cta {
+      padding: 0.36rem 0.92rem;
+      font-size: 0.79rem;
     }
     .dash-cta:hover {
       background: #27272a;
@@ -407,6 +448,7 @@
     ========================================================= */
     .hero {
       padding-block: clamp(3rem, 6.5vw, 5.25rem);
+      position: relative;
     }
     .hero-grid {
       display: grid;
@@ -505,27 +547,31 @@
       border-color: rgba(17, 24, 39, 0.28);
     }
 
-    /* Portrait Card */
+    /* Crisp, Vibrant Portrait Card */
     .portrait-wrap { margin: 0; width: 100%; position: relative; }
     .portrait-card {
       position: relative;
-      border-radius: var(--radius-lg);
+      border-radius: 18px;
       overflow: hidden;
-      background: var(--bg-surface);
-      padding: 8px;
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-lg);
-      transition: transform 0.5s var(--ease-spring), border-color 0.3s ease;
+      background: #ffffff;
+      padding: 6px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 20px 44px rgba(17, 24, 39, 0.12);
+      transition: transform 0.5s var(--ease-spring), border-color 0.3s ease, box-shadow 0.35s ease;
     }
     .portrait-card img {
       width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: calc(var(--radius-lg) - 6px);
+      aspect-ratio: 4 / 5;
+      border-radius: 13px;
       object-fit: cover;
       object-position: center top;
-      transition: transform 0.6s var(--ease-out);
+      filter: contrast(1.05) saturate(1.08) brightness(1.02);
+      transition: transform 0.6s var(--ease-out), filter 0.4s ease;
     }
-    .portrait-card:hover img { transform: scale(1.02); }
+    .portrait-card:hover img {
+      transform: scale(1.025);
+      filter: contrast(1.08) saturate(1.14) brightness(1.03);
+    }
     .portrait-wrap.is-greeting .portrait-card {
       transform: perspective(900px) rotateY(-6deg) scale(1.015);
       border-color: var(--accent-emerald);
@@ -533,18 +579,18 @@
 
     .wave-hand-badge {
       position: absolute;
-      top: 20px;
-      left: 20px;
-      width: 44px;
-      height: 44px;
+      top: 18px;
+      left: 18px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-sm);
       display: grid;
       place-items: center;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       opacity: 0;
       transform: scale(0.5);
       pointer-events: none;
@@ -564,12 +610,12 @@
 
     .greeting-below-chin {
       position: absolute;
-      bottom: 20px;
-      left: 20px;
-      right: 20px;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
       padding: 0.9rem 1rem;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-strong);
@@ -618,7 +664,7 @@
       justify-content: center;
       gap: 0.55rem;
       margin-top: 0.85rem;
-      padding: 0.5rem 1rem;
+      padding: 0.48rem 1rem;
       border-radius: var(--radius-pill);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -636,17 +682,44 @@
     }
 
     /* =========================================================
-       SECTIONS & HEADINGS
+       SECTIONS & SCROLL-REACTIVE BACKDROPS
     ========================================================= */
     .section {
       padding-block: var(--section-space);
       border-top: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: clip;
     }
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: var(--sec-glow, 0.35);
+      transition: opacity 0.5s ease;
+    }
+    #about.section::before {
+      background: radial-gradient(ellipse 75% 55% at 15% 20%, rgba(59, 130, 246, 0.08), transparent 70%);
+    }
+    #skills.section::before {
+      background: radial-gradient(ellipse 75% 55% at 85% 25%, rgba(16, 185, 129, 0.08), transparent 70%);
+    }
+    #work.section::before {
+      background: radial-gradient(ellipse 80% 60% at 50% 15%, rgba(99, 102, 241, 0.08), transparent 70%);
+    }
+    #photography.section::before {
+      background: radial-gradient(ellipse 85% 65% at 50% 20%, rgba(251, 191, 36, 0.11), rgba(244, 63, 94, 0.05) 55%, transparent 78%);
+    }
+    #contact.section::before {
+      background: radial-gradient(ellipse 70% 55% at 80% 70%, rgba(16, 185, 129, 0.09), transparent 70%);
+    }
+
     .section-tinted {
       background-color: rgba(244, 244, 246, 0.72);
-      backdrop-filter: blur(4px);
     }
     .section-header {
+      position: relative;
+      z-index: 1;
       margin-bottom: clamp(2rem, 3.8vw, 3rem);
       max-width: 62ch;
     }
@@ -669,6 +742,8 @@
        ABOUT & TIMELINE
     ========================================================= */
     .about-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
       gap: clamp(2rem, 4.5vw, 3.75rem);
@@ -790,6 +865,8 @@
        SKILLS GRID
     ========================================================= */
     .skills-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
@@ -856,6 +933,8 @@
        PROJECTS, RESEARCH & CERTIFICATIONS
     ========================================================= */
     .filter-bar {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
@@ -880,6 +959,7 @@
       border-color: var(--accent-ink);
     }
 
+    .work-group { position: relative; z-index: 1; }
     .work-group[hidden] { display: none; }
     .projects-stack { display: grid; gap: 1.25rem; }
 
@@ -1125,13 +1205,59 @@
     .spot:hover::after { opacity: 1; }
 
     /* =========================================================
-       PHOTOGRAPHY & INTERACTIVE POLAROID CAMERA
+       PHOTOBOOTH STUDIO & VIBRANT GALLERY
     ========================================================= */
-    .polaroid-studio {
+    .booth-stage {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: clamp(3rem, 5.5vw, 4.5rem);
+    }
+
+    /* Stepping into a Photobooth Enclosure */
+    .photobooth-enclosure {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 3.5vw, 2.25rem);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.98), rgba(255, 251, 242, 0.86) 65%, rgba(244, 244, 246, 0.92) 100%);
+      border: 1px solid rgba(17, 24, 39, 0.12);
+      box-shadow:
+        0 24px 60px rgba(17, 24, 39, 0.08),
+        inset 0 1px 0 #ffffff,
+        inset 0 0 0 6px rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Soft booth marquee header strip */
+    .booth-curtain-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 0.95rem;
+      margin-bottom: 1.5rem;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-xs);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+    .booth-bulb {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
     }
 
     .camera-console {
@@ -1451,7 +1577,7 @@
       width: min(268px, 88vw);
       background: #ffffff;
       padding: 10px 10px 14px;
-      border-radius: 4px;
+      border-radius: 6px;
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-lg);
       transform: rotate(var(--selfie-tilt, -1.5deg));
@@ -1466,11 +1592,11 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
-      border-radius: 2px;
+      border-radius: 4px;
       transition: filter 2.2s ease-out;
     }
     .selfie-polaroid.is-developing img { filter: brightness(0.22) contrast(0.75) sepia(0.6) blur(1.5px); }
-    .selfie-polaroid.is-developed img { filter: brightness(1.02) contrast(1.02) sepia(0) blur(0); }
+    .selfie-polaroid.is-developed img { filter: brightness(1.04) contrast(1.06) saturate(1.12) sepia(0) blur(0); }
     .selfie-footer {
       display: flex;
       align-items: center;
@@ -1495,7 +1621,7 @@
     }
     .download-once-btn:hover { background: #27272a; }
 
-    /* Gallery */
+    /* Gallery with Crisp, Vibrant Frames */
     .open-gallery-wrap { width: 100%; }
     .gallery-header-bar {
       display: flex;
@@ -1531,64 +1657,71 @@
     .gallery-card {
       position: relative;
       margin: 0;
-      border-radius: var(--radius-md);
+      border-radius: 14px;
       overflow: hidden;
-      background: var(--bg-surface);
-      padding: 6px;
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.35s ease;
+      background: #ffffff;
+      padding: 5px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.07);
+      transition: transform 0.32s var(--ease-out), border-color 0.3s ease, box-shadow 0.32s ease;
     }
     .gallery-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-lg);
+      transform: translateY(-5px);
+      border-color: rgba(17, 24, 39, 0.28);
+      box-shadow: 0 18px 38px rgba(17, 24, 39, 0.13);
     }
     .photo-trigger {
       position: relative;
       display: block;
       width: 100%;
       height: 100%;
-      border-radius: calc(var(--radius-md) - 4px);
+      border-radius: 10px;
       overflow: hidden;
+      background: #f4f4f6;
     }
     .photo-trigger img {
       width: 100%;
-      height: 350px;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
-      transition: transform 0.6s var(--ease-out);
+      filter: contrast(1.06) saturate(1.14) brightness(1.02);
+      transition: transform 0.55s var(--ease-out), filter 0.35s ease;
     }
     .gallery-card:nth-child(6) .photo-trigger img { object-position: center 62%; }
-    .gallery-card:hover .photo-trigger img { transform: scale(1.04); }
+    .gallery-card:hover .photo-trigger img {
+      transform: scale(1.045);
+      filter: contrast(1.08) saturate(1.2) brightness(1.04);
+    }
 
     .gallery-overlay-bar {
       position: absolute;
-      inset-inline: 16px;
-      bottom: 16px;
+      inset-inline: 14px;
+      bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.48rem 0.85rem;
+      padding: 0.42rem 0.8rem;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(17, 24, 39, 0.08);
       box-shadow: var(--shadow-xs);
       pointer-events: none;
     }
     .gallery-caption {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--text-primary);
     }
-    .gallery-cam-icon { font-size: 0.9rem; color: var(--text-muted); }
+    .gallery-cam-icon { font-size: 0.88rem; color: var(--text-muted); }
 
     /* =========================================================
        CONTACT & FOOTER
     ========================================================= */
     .contact-inner {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1740,11 +1873,11 @@
       .portrait-wrap { max-width: 390px; }
       .pillars-grid { grid-template-columns: 1fr; }
       .open-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .photo-trigger img { height: 310px; }
     }
 
     @media (max-width: 780px) {
       .site-header { top: 0.5rem; }
+      .site-header.is-scrolled .dashboard-capsule { transform: none; }
       .dashboard-capsule {
         width: 100%;
         justify-content: space-between;
@@ -1785,7 +1918,6 @@
       .project-card { grid-template-columns: 1fr; gap: 0.75rem; }
       .paper-item { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
       .open-gallery-grid { grid-template-columns: 1fr; gap: 1.25rem; }
-      .photo-trigger img { height: 290px; }
       .lightbox-stage { grid-template-columns: 1fr; }
       .lightbox-nav { justify-self: center; }
     }
@@ -1802,7 +1934,7 @@
 </head>
 <body id="top">
   <!-- Interactive Scroll Background Stage -->
-  <div class="scroll-bg-stage" aria-hidden="true">
+  <div class="scroll-bg-stage" id="scroll-bg-stage" aria-hidden="true">
     <div class="scroll-grid-layer" id="scroll-grid"></div>
     <div class="scroll-orb scroll-orb-1" id="orb-1"></div>
     <div class="scroll-orb scroll-orb-2" id="orb-2"></div>
@@ -1813,7 +1945,7 @@
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to Content</a>
 
-  <!-- FLOATING CAPSULE DASHBOARD -->
+  <!-- SHRINKING FLOATING CAPSULE DASHBOARD -->
   <header class="site-header" data-header>
     <div class="dashboard-capsule">
       <div class="dash-left">
@@ -1851,7 +1983,7 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-heading">
+    <section class="hero" data-glow="rgba(59, 130, 246, 0.12)" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div>
           <h1 id="hero-heading" class="hero-title">
@@ -1884,7 +2016,7 @@
                 <p class="greeting-title">Hey, Welcome to My Portfolio!</p>
                 <button type="button" class="greeting-close" id="greeting-close" aria-label="Close Greeting">✕</button>
               </div>
-              <p class="greeting-body">Glad you stopped by — explore my AI builds, IEEE research, or snap a live Polaroid below.</p>
+              <p class="greeting-body">Glad you stopped by — explore my AI builds, IEEE research, or step into the photobooth below.</p>
             </div>
 
             <img
@@ -1905,7 +2037,7 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="section section-tinted" aria-labelledby="about-heading">
+    <section id="about" class="section section-tinted" data-glow="rgba(14, 165, 233, 0.13)" aria-labelledby="about-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="about-heading" class="section-title">About</h2>
@@ -1961,7 +2093,7 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="section" aria-labelledby="skills-heading">
+    <section id="skills" class="section" data-glow="rgba(16, 185, 129, 0.13)" aria-labelledby="skills-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="skills-heading" class="section-title">Skills &amp; Core Competencies</h2>
@@ -2026,7 +2158,7 @@
     </section>
 
     <!-- WORK -->
-    <section id="work" class="section section-tinted" aria-labelledby="work-heading">
+    <section id="work" class="section section-tinted" data-glow="rgba(99, 102, 241, 0.13)" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="work-heading" class="section-title">Projects, Research &amp; Credentials</h2>
@@ -2164,75 +2296,82 @@
       </div>
     </section>
 
-    <!-- PHOTOGRAPHY -->
-    <section id="photography" class="section" aria-labelledby="photo-heading">
+    <!-- PHOTOGRAPHY PHOTOBOOTH -->
+    <section id="photography" class="section" data-glow="rgba(245, 158, 11, 0.16)" aria-labelledby="photo-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="photo-heading" class="section-title">Photography</h2>
-          <p class="section-desc">Press Capture to open your live camera, snap a Polaroid, and watch the print feed out with a one-time download — or explore my unedited frames in the gallery below.</p>
+          <p class="section-desc">Step inside the booth, hit Capture for a live Polaroid print, or browse the framed prints below.</p>
         </div>
 
-        <div class="polaroid-studio reveal">
-          <div class="camera-console">
-            <div class="polaroid-camera" id="polaroid-camera">
-              <div class="camera-top-deck">
-                <div class="camera-flash" id="camera-flash" aria-hidden="true"></div>
-                <span class="camera-brand-badge">BPK · 35MM</span>
-                <div class="camera-top-right">
-                  <span class="camera-led" aria-hidden="true"></span>
-                  <div class="camera-viewfinder" aria-hidden="true"></div>
-                </div>
-              </div>
-
-              <div class="camera-face">
-                <div class="polaroid-rainbow" aria-hidden="true"></div>
-
-                <div class="camera-dial-col">
-                  <span class="camera-mode-tag">Live Cam</span>
-                  <span class="camera-spec-mark">ASA 100 · f/2.8</span>
-                </div>
-
-                <div class="camera-lens" aria-hidden="true">
-                  <div class="camera-lens-barrel">
-                    <div class="camera-lens-ring">
-                      <div class="camera-lens-glass"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="shutter-wrap">
-                  <div class="shutter-collar">
-                    <button
-                      class="shutter-btn"
-                      type="button"
-                      id="capture-btn"
-                      aria-label="Open Live Camera to Capture Polaroid"
-                      title="Click to open live camera">
-                    </button>
-                  </div>
-                  <span class="shutter-label">Capture</span>
-                </div>
-              </div>
-
-              <div class="camera-slot-housing" aria-hidden="true">
-                <div class="camera-slot"></div>
-              </div>
+        <div class="booth-stage reveal">
+          <div class="photobooth-enclosure">
+            <div class="booth-curtain-bar">
+              <span class="booth-bulb" aria-hidden="true"></span>
+              <span>Photobooth Studio · Live Polaroid</span>
             </div>
 
-            <div class="ejection-chute" id="selfie-strip" aria-live="polite"></div>
+            <div class="camera-console">
+              <div class="polaroid-camera" id="polaroid-camera">
+                <div class="camera-top-deck">
+                  <div class="camera-flash" id="camera-flash" aria-hidden="true"></div>
+                  <span class="camera-brand-badge">BPK · 35MM</span>
+                  <div class="camera-top-right">
+                    <span class="camera-led" aria-hidden="true"></span>
+                    <div class="camera-viewfinder" aria-hidden="true"></div>
+                  </div>
+                </div>
 
-            <p class="camera-hint">Press <strong>Capture</strong> to open camera · One-time download only (not saved)</p>
+                <div class="camera-face">
+                  <div class="polaroid-rainbow" aria-hidden="true"></div>
 
-            <div class="webcam-panel" id="webcam-panel">
-              <div class="webcam-video-wrap">
-                <video id="webcam-video" autoplay playsinline muted></video>
+                  <div class="camera-dial-col">
+                    <span class="camera-mode-tag">Live Cam</span>
+                    <span class="camera-spec-mark">ASA 100 · f/2.8</span>
+                  </div>
+
+                  <div class="camera-lens" aria-hidden="true">
+                    <div class="camera-lens-barrel">
+                      <div class="camera-lens-ring">
+                        <div class="camera-lens-glass"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="shutter-wrap">
+                    <div class="shutter-collar">
+                      <button
+                        class="shutter-btn"
+                        type="button"
+                        id="capture-btn"
+                        aria-label="Open Live Camera to Capture Polaroid"
+                        title="Click to open live camera">
+                      </button>
+                    </div>
+                    <span class="shutter-label">Capture</span>
+                  </div>
+                </div>
+
+                <div class="camera-slot-housing" aria-hidden="true">
+                  <div class="camera-slot"></div>
+                </div>
               </div>
-              <canvas id="webcam-canvas" hidden></canvas>
-              <div class="webcam-actions">
-                <button type="button" class="btn-mini" id="snap-webcam-btn">Snap Polaroid 📸</button>
-                <button type="button" class="btn-mini" id="close-webcam-btn">Close Camera</button>
+
+              <div class="ejection-chute" id="selfie-strip" aria-live="polite"></div>
+
+              <p class="camera-hint">Press <strong>Capture</strong> to open camera · One-time download only (not saved)</p>
+
+              <div class="webcam-panel" id="webcam-panel">
+                <div class="webcam-video-wrap">
+                  <video id="webcam-video" autoplay playsinline muted></video>
+                </div>
+                <canvas id="webcam-canvas" hidden></canvas>
+                <div class="webcam-actions">
+                  <button type="button" class="btn-mini" id="snap-webcam-btn">Snap Polaroid 📸</button>
+                  <button type="button" class="btn-mini" id="close-webcam-btn">Close Camera</button>
+                </div>
+                <p class="webcam-error" id="webcam-error" hidden></p>
               </div>
-              <p class="webcam-error" id="webcam-error" hidden></p>
             </div>
           </div>
 
@@ -2309,7 +2448,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section section-tinted" aria-labelledby="contact-heading">
+    <section id="contact" class="section section-tinted" data-glow="rgba(16, 185, 129, 0.14)" aria-labelledby="contact-heading">
       <div class="container contact-inner">
         <div class="reveal">
           <h2 id="contact-heading" class="contact-title">Let's Connect</h2>
@@ -2392,7 +2531,7 @@
       };
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      /* 1. Year, Scroll Progress & Interactive Scroll Parallax Background */
+      /* 1. Year, Shrinking Dashboard, Scroll Progress & Section Glow Effects */
       const yearEl = document.getElementById("current-year");
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -2402,38 +2541,58 @@
       const orb1 = document.getElementById("orb-1");
       const orb2 = document.getElementById("orb-2");
       const orb3 = document.getElementById("orb-3");
+      const allSections = Array.from(document.querySelectorAll("main > section"));
 
       const updateScrollEffects = () => {
         const scrollTop = window.scrollY || window.pageYOffset;
-        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const vh = window.innerHeight || 800;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - vh);
         const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
 
         if (progressBar) {
           progressBar.style.width = (ratio * 100) + "%";
         }
         if (header) {
-          header.classList.toggle("is-scrolled", scrollTop > 12);
+          header.classList.toggle("is-scrolled", scrollTop > 45);
         }
 
         if (!reduceMotion) {
           if (gridLayer) {
-            gridLayer.style.setProperty("--grid-y", `${-(scrollTop * 0.14).toFixed(1)}px`);
+            gridLayer.style.setProperty("--grid-y", `${-(scrollTop * 0.16).toFixed(1)}px`);
+            gridLayer.style.setProperty("--grid-r", `${(Math.sin(ratio * Math.PI) * 1.1).toFixed(2)}deg`);
           }
           if (orb1) {
-            orb1.style.setProperty("--orb1-x", `${(Math.sin(ratio * Math.PI * 2) * 45).toFixed(1)}px`);
-            orb1.style.setProperty("--orb1-y", `${(scrollTop * 0.22).toFixed(1)}px`);
-            orb1.style.setProperty("--orb1-s", `${(1 + ratio * 0.18).toFixed(3)}`);
+            orb1.style.setProperty("--orb1-x", `${(Math.sin(ratio * Math.PI * 2) * 55).toFixed(1)}px`);
+            orb1.style.setProperty("--orb1-y", `${(scrollTop * 0.24).toFixed(1)}px`);
+            orb1.style.setProperty("--orb1-s", `${(1 + ratio * 0.22).toFixed(3)}`);
           }
           if (orb2) {
-            orb2.style.setProperty("--orb2-x", `${(-Math.cos(ratio * Math.PI * 2) * 50).toFixed(1)}px`);
-            orb2.style.setProperty("--orb2-y", `${(scrollTop * 0.16 - 40).toFixed(1)}px`);
-            orb2.style.setProperty("--orb2-s", `${(1.1 - ratio * 0.15).toFixed(3)}`);
+            orb2.style.setProperty("--orb2-x", `${(-Math.cos(ratio * Math.PI * 2) * 60).toFixed(1)}px`);
+            orb2.style.setProperty("--orb2-y", `${(scrollTop * 0.18 - 40).toFixed(1)}px`);
+            orb2.style.setProperty("--orb2-s", `${(1.12 - ratio * 0.16).toFixed(3)}`);
           }
           if (orb3) {
-            orb3.style.setProperty("--orb3-x", `${(Math.sin(ratio * Math.PI * 1.5) * 40).toFixed(1)}px`);
-            orb3.style.setProperty("--orb3-y", `${(-scrollTop * 0.12).toFixed(1)}px`);
-            orb3.style.setProperty("--orb3-s", `${(1 + Math.sin(ratio * Math.PI) * 0.2).toFixed(3)}`);
+            orb3.style.setProperty("--orb3-x", `${(Math.sin(ratio * Math.PI * 1.5) * 48).toFixed(1)}px`);
+            orb3.style.setProperty("--orb3-y", `${(-scrollTop * 0.14).toFixed(1)}px`);
+            orb3.style.setProperty("--orb3-s", `${(1 + Math.sin(ratio * Math.PI) * 0.22).toFixed(3)}`);
           }
+
+          /* Per-section scroll glow & active orb color shift */
+          const viewportCenter = scrollTop + vh * 0.45;
+          allSections.forEach((sec) => {
+            const top = sec.offsetTop;
+            const height = sec.offsetHeight || 1;
+            const dist = Math.abs(viewportCenter - (top + height * 0.5));
+            const proximity = Math.max(0.15, Math.min(1, 1 - dist / (vh * 1.1)));
+            sec.style.setProperty("--sec-glow", proximity.toFixed(2));
+
+            if (viewportCenter >= top && viewportCenter <= top + height) {
+              const glowColor = sec.getAttribute("data-glow");
+              if (glowColor && orb1) {
+                orb1.style.background = `radial-gradient(circle, ${glowColor}, transparent 72%)`;
+              }
+            }
+          });
         }
       };
 
