@@ -136,7 +136,7 @@
         linear-gradient(to right, rgba(17, 24, 39, 0.036) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(17, 24, 39, 0.036) 1px, transparent 1px);
       background-size: 42px 42px;
-      transform: translate3d(0, var(--grid-y, 0px), 0) rotate(var(--grid-r, 0deg));
+      transform: translate3d(var(--grid-x, 0px), var(--grid-y, 0px), 0) rotate(var(--grid-r, 0deg));
       will-change: transform;
     }
     .scroll-orb {
@@ -547,7 +547,7 @@
       border-color: rgba(17, 24, 39, 0.28);
     }
 
-    /* Crisp, Vibrant Portrait Card */
+    /* Portrait Card */
     .portrait-wrap { margin: 0; width: 100%; position: relative; }
     .portrait-card {
       position: relative;
@@ -708,7 +708,7 @@
       background: radial-gradient(ellipse 80% 60% at 50% 15%, rgba(99, 102, 241, 0.08), transparent 70%);
     }
     #photography.section::before {
-      background: radial-gradient(ellipse 85% 65% at 50% 20%, rgba(251, 191, 36, 0.11), rgba(244, 63, 94, 0.05) 55%, transparent 78%);
+      background: radial-gradient(ellipse 90% 70% at var(--booth-gx, 50%) var(--booth-gy, 25%), rgba(245, 158, 11, 0.14), rgba(59, 130, 246, 0.08) 50%, transparent 78%);
     }
     #contact.section::before {
       background: radial-gradient(ellipse 70% 55% at 80% 70%, rgba(16, 185, 129, 0.09), transparent 70%);
@@ -1205,7 +1205,7 @@
     .spot:hover::after { opacity: 1; }
 
     /* =========================================================
-       PHOTOBOOTH STUDIO & VIBRANT GALLERY
+       PHOTOBOOTH STUDIO & BORDERLESS INTERACTIVE GALLERY
     ========================================================= */
     .booth-stage {
       position: relative;
@@ -1213,10 +1213,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(3rem, 5.5vw, 4.5rem);
+      gap: clamp(2.75rem, 5vw, 4rem);
     }
 
-    /* Stepping into a Photobooth Enclosure */
     .photobooth-enclosure {
       position: relative;
       width: 100%;
@@ -1235,7 +1234,6 @@
       align-items: center;
     }
 
-    /* Soft booth marquee header strip */
     .booth-curtain-bar {
       display: inline-flex;
       align-items: center;
@@ -1621,15 +1619,15 @@
     }
     .download-once-btn:hover { background: #27272a; }
 
-    /* Gallery with Crisp, Vibrant Frames */
+    /* Medium Borderless Interactive Gallery */
     .open-gallery-wrap { width: 100%; }
     .gallery-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 2rem;
-      padding-bottom: 0.8rem;
+      margin-bottom: 1.6rem;
+      padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border-subtle);
     }
     .open-gallery-heading {
@@ -1651,70 +1649,53 @@
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
     .gallery-card {
       position: relative;
       margin: 0;
-      border-radius: 14px;
+      border: none;
+      outline: none;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      border-radius: 12px;
       overflow: hidden;
-      background: #ffffff;
-      padding: 5px;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.07);
-      transition: transform 0.32s var(--ease-out), border-color 0.3s ease, box-shadow 0.32s ease;
+      transform: translate3d(var(--img-px, 0px), var(--img-py, 0px), 0) rotate(var(--img-rot, 0deg));
+      transition: transform 0.28s var(--ease-out), filter 0.3s ease;
+      will-change: transform;
     }
     .gallery-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(17, 24, 39, 0.28);
-      box-shadow: 0 18px 38px rgba(17, 24, 39, 0.13);
+      filter: drop-shadow(0 16px 28px rgba(17, 24, 39, 0.14));
+      z-index: 2;
     }
+
     .photo-trigger {
-      position: relative;
       display: block;
       width: 100%;
       height: 100%;
-      border-radius: 10px;
+      border: none;
+      outline: none;
+      padding: 0;
+      border-radius: 12px;
       overflow: hidden;
-      background: #f4f4f6;
     }
     .photo-trigger img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 235px;
       object-fit: cover;
-      filter: contrast(1.06) saturate(1.14) brightness(1.02);
-      transition: transform 0.55s var(--ease-out), filter 0.35s ease;
+      border: none;
+      outline: none;
+      border-radius: 12px;
+      filter: contrast(1.05) saturate(1.12) brightness(1.01);
+      transition: transform 0.45s var(--ease-out), filter 0.35s ease;
     }
     .gallery-card:nth-child(6) .photo-trigger img { object-position: center 62%; }
     .gallery-card:hover .photo-trigger img {
-      transform: scale(1.045);
-      filter: contrast(1.08) saturate(1.2) brightness(1.04);
+      transform: scale(1.05);
+      filter: contrast(1.08) saturate(1.18) brightness(1.03);
     }
-
-    .gallery-overlay-bar {
-      position: absolute;
-      inset-inline: 14px;
-      bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.42rem 0.8rem;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      box-shadow: var(--shadow-xs);
-      pointer-events: none;
-    }
-    .gallery-caption {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-    .gallery-cam-icon { font-size: 0.88rem; color: var(--text-muted); }
 
     /* =========================================================
        CONTACT & FOOTER
@@ -1873,6 +1854,7 @@
       .portrait-wrap { max-width: 390px; }
       .pillars-grid { grid-template-columns: 1fr; }
       .open-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .photo-trigger img { height: 215px; }
     }
 
     @media (max-width: 780px) {
@@ -1917,7 +1899,8 @@
       .skills-grid { grid-template-columns: 1fr; }
       .project-card { grid-template-columns: 1fr; gap: 0.75rem; }
       .paper-item { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-      .open-gallery-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .open-gallery-grid { grid-template-columns: 1fr; gap: 1.15rem; }
+      .photo-trigger img { height: 210px; }
       .lightbox-stage { grid-template-columns: 1fr; }
       .lightbox-nav { justify-self: center; }
     }
@@ -2301,7 +2284,7 @@
       <div class="container">
         <div class="section-header reveal">
           <h2 id="photo-heading" class="section-title">Photography</h2>
-          <p class="section-desc">Step inside the booth, hit Capture for a live Polaroid print, or browse the framed prints below.</p>
+          <p class="section-desc">Step inside the booth, hit Capture for a live Polaroid print, or click any frame to open the viewer.</p>
         </div>
 
         <div class="booth-stage reveal">
@@ -2377,69 +2360,45 @@
 
           <div class="open-gallery-wrap">
             <div class="gallery-header-bar">
-              <h3 class="open-gallery-heading">Selected Frames</h3>
-              <span class="open-gallery-sub">Unedited · Original Aspect Ratios</span>
+              <h3 class="open-gallery-heading">Frames</h3>
+              <span class="open-gallery-sub">Move cursor or scroll</span>
             </div>
 
-            <div class="open-gallery-grid" data-gallery>
+            <div class="open-gallery-grid" data-gallery id="interactive-photo-grid">
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo1.jpeg" data-caption="A coral rose photographed up close." aria-label="View Photograph: Coral Rose">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo1.jpeg" data-caption="A coral rose photographed up close." aria-label="View Photograph 1">
                   <img src="assets/images/photo1.jpeg" width="960" height="1280" alt="A coral-pink rose in bloom, photographed close against dark leaves." loading="lazy" decoding="async" />
                 </button>
-                <figcaption class="gallery-overlay-bar">
-                  <span class="gallery-caption">Coral Rose</span>
-                  <span class="gallery-cam-icon" aria-hidden="true">↗</span>
-                </figcaption>
               </figure>
 
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo2.jpeg" data-caption="The sun ringed by a halo in a bright sky." aria-label="View Photograph: Solar Halo">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo2.jpeg" data-caption="The sun ringed by a halo in a bright sky." aria-label="View Photograph 2">
                   <img src="assets/images/photo2.jpeg" width="960" height="1280" alt="The sun surrounded by a faint circular halo in a blue, lightly clouded sky." loading="lazy" decoding="async" />
                 </button>
-                <figcaption class="gallery-overlay-bar">
-                  <span class="gallery-caption">Solar Halo</span>
-                  <span class="gallery-cam-icon" aria-hidden="true">↗</span>
-                </figcaption>
               </figure>
 
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo3.jpeg" data-caption="A figure walking into the surf at dusk." aria-label="View Photograph: Into the Water">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo3.jpeg" data-caption="A figure walking into the surf at dusk." aria-label="View Photograph 3">
                   <img src="assets/images/photo3.jpeg" width="960" height="1280" alt="A silhouetted person stepping into ocean waves under a dusk sky." loading="lazy" decoding="async" />
                 </button>
-                <figcaption class="gallery-overlay-bar">
-                  <span class="gallery-caption">Into the Water</span>
-                  <span class="gallery-cam-icon" aria-hidden="true">↗</span>
-                </figcaption>
               </figure>
 
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo4.jpeg" data-caption="A cold drink on a ledge above a beach at sunset." aria-label="View Photograph: Shoreline">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo4.jpeg" data-caption="A cold drink on a ledge above a beach at sunset." aria-label="View Photograph 4">
                   <img src="assets/images/photo4.jpeg" width="960" height="1280" alt="A mason jar drink with wafers on a wooden ledge, overlooking a busy beach at sunset." loading="lazy" decoding="async" />
                 </button>
-                <figcaption class="gallery-overlay-bar">
-                  <span class="gallery-caption">Shoreline</span>
-                  <span class="gallery-cam-icon" aria-hidden="true">↗</span>
-                </figcaption>
               </figure>
 
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo5.jpeg" data-caption="Houses and trees spread across a steep, forested hillside." aria-label="View Photograph: Hillside">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo5.jpeg" data-caption="Houses and trees spread across a steep, forested hillside." aria-label="View Photograph 5">
                   <img src="assets/images/photo5.jpeg" width="1280" height="960" alt="A wide view of a forested hillside with scattered houses under a clear sky." loading="lazy" decoding="async" />
                 </button>
-                <figcaption class="gallery-overlay-bar">
-                  <span class="gallery-caption">Hillside</span>
-                  <span class="gallery-cam-icon" aria-hidden="true">↗</span>
-                </figcaption>
               </figure>
 
               <figure class="gallery-card">
-                <button class="photo-trigger" type="button" data-src="assets/images/photo6.jpeg" data-caption="A wheeled cannon on a paved plaza at sunset with a solar tree and railway coach behind." aria-label="View Photograph: Plaza Cannon">
+                <button class="photo-trigger" type="button" data-src="assets/images/photo6.jpeg" data-caption="A wheeled cannon on a paved plaza at sunset with a solar tree and railway coach behind." aria-label="View Photograph 6">
                   <img src="assets/images/photo6.jpeg" width="960" height="1280" alt="A vintage wheeled cannon on a circular stone pad in a tiled plaza at sunset, with a branching solar structure and a red-and-cream rail coach in the background." loading="lazy" decoding="async" />
                 </button>
-                <figcaption class="gallery-overlay-bar">
-                  <span class="gallery-caption">Plaza Cannon</span>
-                  <span class="gallery-cam-icon" aria-hidden="true">↗</span>
-                </figcaption>
               </figure>
             </div>
           </div>
@@ -2542,6 +2501,10 @@
       const orb2 = document.getElementById("orb-2");
       const orb3 = document.getElementById("orb-3");
       const allSections = Array.from(document.querySelectorAll("main > section"));
+      const photoSection = document.getElementById("photography");
+      const galleryCards = Array.from(document.querySelectorAll("#interactive-photo-grid .gallery-card"));
+
+      let lastScrollY = window.scrollY || window.pageYOffset;
 
       const updateScrollEffects = () => {
         const scrollTop = window.scrollY || window.pageYOffset;
@@ -2593,11 +2556,68 @@
               }
             }
           });
+
+          /* Scroll-reactive depth & tilt on borderless gallery frames */
+          if (photoSection) {
+            const rect = photoSection.getBoundingClientRect();
+            const progressInPhoto = Math.max(-1, Math.min(1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh));
+            galleryCards.forEach((card, idx) => {
+              const dir = idx % 2 === 0 ? 1 : -1;
+              const scrollShiftY = progressInPhoto * 10 * dir;
+              const scrollRot = progressInPhoto * 1.2 * dir;
+              card.style.setProperty("--img-scroll-y", `${scrollShiftY.toFixed(1)}px`);
+              card.style.setProperty("--img-scroll-rot", `${scrollRot.toFixed(2)}deg`);
+              card.style.transform = `translate3d(var(--img-px, 0px), calc(var(--img-py, 0px) + var(--img-scroll-y, 0px)), 0) rotate(calc(var(--img-rot, 0deg) + var(--img-scroll-rot, 0deg)))`;
+            });
+          }
         }
+
+        lastScrollY = scrollTop;
       };
 
       window.addEventListener("scroll", updateScrollEffects, { passive: true });
       updateScrollEffects();
+
+      /* Interactive cursor response across photography background & borderless frames */
+      if (photoSection && !reduceMotion) {
+        photoSection.addEventListener("pointermove", (e) => {
+          const rect = photoSection.getBoundingClientRect();
+          const relX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100));
+          const relY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100));
+          photoSection.style.setProperty("--booth-gx", `${relX.toFixed(1)}%`);
+          photoSection.style.setProperty("--booth-gy", `${relY.toFixed(1)}%`);
+
+          if (gridLayer) {
+            const gx = ((relX - 50) * -0.35).toFixed(1);
+            gridLayer.style.setProperty("--grid-x", `${gx}px`);
+          }
+
+          galleryCards.forEach((card, idx) => {
+            const cRect = card.getBoundingClientRect();
+            const cx = cRect.left + cRect.width * 0.5;
+            const cy = cRect.top + cRect.height * 0.5;
+            const dx = (e.clientX - cx) / Math.max(120, window.innerWidth * 0.5);
+            const dy = (e.clientY - cy) / Math.max(120, window.innerHeight * 0.5);
+            const clampDx = Math.max(-1, Math.min(1, dx));
+            const clampDy = Math.max(-1, Math.min(1, dy));
+            const depth = idx % 2 === 0 ? 9 : -9;
+
+            card.style.setProperty("--img-px", `${(clampDx * depth).toFixed(1)}px`);
+            card.style.setProperty("--img-py", `${(clampDy * depth * 0.75).toFixed(1)}px`);
+            card.style.setProperty("--img-rot", `${(clampDx * 1.4).toFixed(2)}deg`);
+          });
+        });
+
+        photoSection.addEventListener("pointerleave", () => {
+          photoSection.style.setProperty("--booth-gx", "50%");
+          photoSection.style.setProperty("--booth-gy", "25%");
+          galleryCards.forEach((card) => {
+            card.style.setProperty("--img-px", "0px");
+            card.style.setProperty("--img-py", "0px");
+            card.style.setProperty("--img-rot", "0deg");
+          });
+        });
+      }
 
       /* 2. Live Time, Timezone & Weather in Dashboard Pill */
       const timeEl = document.getElementById("dash-time");
