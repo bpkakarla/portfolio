@@ -224,7 +224,7 @@
     .skip-link:focus { top: 1rem; }
 
     /* =========================================================
-       FLOATING CAPSULE DASHBOARD HEADER (IMAGE REFERENCE)
+       FLOATING CAPSULE DASHBOARD HEADER
     ========================================================= */
     .site-header {
       position: sticky;
@@ -236,13 +236,14 @@
 
     .dashboard-capsule {
       pointer-events: auto;
-      max-width: 980px;
+      width: fit-content;
+      max-width: calc(100% - var(--gutter) * 2);
       margin-inline: auto;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.45rem 0.55rem 0.45rem 0.85rem;
+      justify-content: center;
+      gap: clamp(1rem, 2.5vw, 2.25rem);
+      padding: 0.42rem 0.5rem 0.42rem 0.65rem;
       border-radius: var(--radius-pill);
       background: var(--bg-glass);
       backdrop-filter: blur(18px) saturate(180%);
@@ -260,7 +261,14 @@
     .dash-left {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .dash-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
       flex-shrink: 0;
     }
 
@@ -280,7 +288,6 @@
     .dash-logo-link:hover { transform: scale(1.06); }
     .dash-logo-link img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Inner Time + Weather Pill inside Dashboard */
     .dash-status-pill {
       display: inline-flex;
       align-items: center;
@@ -351,7 +358,6 @@
       background: rgba(17, 24, 39, 0.06);
     }
 
-    /* Dark Pill CTA on Right ("Contact") */
     .dash-cta {
       display: inline-flex;
       align-items: center;
@@ -1580,33 +1586,6 @@
     .gallery-cam-icon { font-size: 0.9rem; color: var(--text-muted); }
 
     /* =========================================================
-       RESUME CALLOUT
-    ========================================================= */
-    .resume-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem 2.5rem;
-      padding: clamp(1.85rem, 3.8vw, 2.6rem);
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-md);
-    }
-    .resume-box h2 {
-      margin: 0 0 0.4rem;
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-    .resume-box p {
-      margin: 0;
-      color: var(--text-secondary);
-      max-width: 52ch;
-    }
-
-    /* =========================================================
        CONTACT & FOOTER
     ========================================================= */
     .contact-inner {
@@ -1767,21 +1746,26 @@
     @media (max-width: 780px) {
       .site-header { top: 0.5rem; }
       .dashboard-capsule {
+        width: 100%;
+        justify-content: space-between;
         flex-wrap: wrap;
         border-radius: 24px;
         padding: 0.5rem 0.7rem;
       }
       .nav-toggle { display: inline-flex; order: 2; }
-      .dash-cta { display: none; }
-      .dash-nav {
-        display: none;
+      .dash-right { display: none; }
+      .dash-right.is-open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
         width: 100%;
         order: 3;
         padding-top: 0.5rem;
         border-top: 1px solid var(--border-subtle);
         margin-top: 0.25rem;
       }
-      .dash-nav.is-open { display: block; }
+      .dash-nav { width: 100%; }
       .dash-nav-list {
         flex-direction: column;
         align-items: stretch;
@@ -1791,6 +1775,10 @@
         display: block;
         padding: 0.55rem 0.85rem;
         border-radius: var(--radius-sm);
+      }
+      .dash-right.is-open .dash-cta {
+        text-align: center;
+        padding: 0.65rem 1rem;
       }
 
       .skills-grid { grid-template-columns: 1fr; }
@@ -1843,19 +1831,21 @@
         </div>
       </div>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Navigation Menu">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="dash-right-menu" aria-label="Toggle Navigation Menu">
         <span class="hamburger" aria-hidden="true"></span>
       </button>
 
-      <nav id="primary-nav" class="dash-nav" aria-label="Primary Navigation">
-        <ul class="dash-nav-list">
-          <li><a class="dash-link" href="#about">About</a></li>
-          <li><a class="dash-link" href="#work">Work</a></li>
-          <li><a class="dash-link" href="#photography">Photography</a></li>
-        </ul>
-      </nav>
+      <div id="dash-right-menu" class="dash-right">
+        <nav id="primary-nav" class="dash-nav" aria-label="Primary Navigation">
+          <ul class="dash-nav-list">
+            <li><a class="dash-link" href="#about">About</a></li>
+            <li><a class="dash-link" href="#work">Work</a></li>
+            <li><a class="dash-link" href="#photography">Photography</a></li>
+          </ul>
+        </nav>
 
-      <a class="dash-cta" href="#contact">Contact</a>
+        <a class="dash-cta" href="#contact">Contact</a>
+      </div>
     </div>
   </header>
 
@@ -2318,27 +2308,8 @@
       </div>
     </section>
 
-    <!-- RESUME -->
-    <section id="resume" class="section section-tinted" aria-labelledby="resume-heading">
-      <div class="container">
-        <div class="resume-box reveal">
-          <div>
-            <h2 id="resume-heading">Resume</h2>
-            <p>A concise overview of my engineering background, technical stack, published research, and credentials.</p>
-          </div>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="assets/documents/Bhanu Prakash Kakarla.pdf" download="Bhanu-Prakash-Kakarla-Resume.pdf">
-              <svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Download PDF
-            </a>
-            <a class="btn btn-ghost" href="assets/documents/Bhanu Prakash Kakarla.pdf" target="_blank" rel="noopener">Open in a New Tab</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CONTACT -->
-    <section id="contact" class="section" aria-labelledby="contact-heading">
+    <section id="contact" class="section section-tinted" aria-labelledby="contact-heading">
       <div class="container contact-inner">
         <div class="reveal">
           <h2 id="contact-heading" class="contact-title">Let's Connect</h2>
@@ -2605,18 +2576,18 @@
 
       /* 7. Mobile Navigation & Active Scroll Spy */
       const navToggle = document.querySelector(".nav-toggle");
-      const navEl = document.getElementById("primary-nav");
+      const dashRight = document.getElementById("dash-right-menu");
       const navLinks = Array.from(document.querySelectorAll(".dash-link"));
-      if (navToggle && navEl) {
+      if (navToggle && dashRight) {
         navToggle.addEventListener("click", () => {
           const expanded = navToggle.getAttribute("aria-expanded") === "true";
           navToggle.setAttribute("aria-expanded", String(!expanded));
-          navEl.classList.toggle("is-open", !expanded);
+          dashRight.classList.toggle("is-open", !expanded);
         });
-        navLinks.forEach((link) => {
+        dashRight.querySelectorAll("a").forEach((link) => {
           link.addEventListener("click", () => {
             navToggle.setAttribute("aria-expanded", "false");
-            navEl.classList.remove("is-open");
+            dashRight.classList.remove("is-open");
           });
         });
       }
