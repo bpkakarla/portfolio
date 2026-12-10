@@ -59,29 +59,26 @@
 
   <style>
     :root {
-      /* Crisp Light Editorial & Modern Bento Palette */
       --bg-canvas: #fafafa;
       --bg-surface: #ffffff;
-      --bg-subtle: #f4f4f5;
-      --bg-glass: rgba(250, 250, 250, 0.82);
+      --bg-subtle: #f4f4f6;
+      --bg-glass: rgba(255, 255, 255, 0.86);
 
       --text-primary: #111827;
       --text-secondary: #4b5563;
       --text-muted: #6b7280;
 
-      --accent-ink: #18181b;
+      --accent-ink: #111113;
       --accent-emerald: #059669;
-      --accent-emerald-soft: rgba(16, 185, 129, 0.1);
-      --accent-blue: #2563eb;
-      --accent-amber: #d97706;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.12);
 
       --border-subtle: rgba(17, 24, 39, 0.08);
       --border-strong: rgba(17, 24, 39, 0.15);
 
       --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
-      --shadow-sm: 0 4px 14px rgba(17, 24, 39, 0.04);
-      --shadow-md: 0 12px 32px rgba(17, 24, 39, 0.07);
-      --shadow-lg: 0 24px 54px rgba(17, 24, 39, 0.11);
+      --shadow-sm: 0 4px 14px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 12px 32px rgba(17, 24, 39, 0.08);
+      --shadow-lg: 0 24px 54px rgba(17, 24, 39, 0.12);
 
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-serif: "Instrument Serif", Georgia, serif;
@@ -89,7 +86,7 @@
       --font-hand: "Caveat", cursive;
 
       --container-max: 1120px;
-      --gutter: clamp(1.15rem, 4vw, 2.5rem);
+      --gutter: clamp(1rem, 4vw, 2.5rem);
       --section-space: clamp(4.25rem, 7.5vw, 6.75rem);
 
       --radius-sm: 10px;
@@ -104,7 +101,7 @@
     *, *::before, *::after { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 92px;
+      scroll-padding-top: 104px;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -119,18 +116,56 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle Architectural Dot Matrix & Soft Warm Light Aura */
-    body::before {
-      content: "";
+    /* =========================================================
+       INTERACTIVE SCROLL BACKGROUND EFFECTS
+    ========================================================= */
+    .scroll-bg-stage {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: -1;
+      overflow: hidden;
+    }
+    .scroll-grid-layer {
+      position: absolute;
+      inset: -120px;
       background-image:
-        radial-gradient(rgba(17, 24, 39, 0.075) 1px, transparent 1px),
-        radial-gradient(circle at 82% 8%, rgba(37, 99, 235, 0.05), transparent 42%),
-        radial-gradient(circle at 14% 28%, rgba(16, 185, 129, 0.05), transparent 44%);
-      background-size: 24px 24px, 100% 100%, 100% 100%;
+        linear-gradient(to right, rgba(17, 24, 39, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.032) 1px, transparent 1px);
+      background-size: 44px 44px;
+      transform: translate3d(0, var(--grid-y, 0px), 0);
+      will-change: transform;
+    }
+    .scroll-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      will-change: transform;
+    }
+    .scroll-orb-1 {
+      width: 440px;
+      height: 440px;
+      top: -120px;
+      left: 8%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.14), transparent 70%);
+      transform: translate3d(var(--orb1-x, 0px), var(--orb1-y, 0px), 0) scale(var(--orb1-s, 1));
+    }
+    .scroll-orb-2 {
+      width: 480px;
+      height: 480px;
+      top: 28%;
+      right: -90px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.13), transparent 70%);
+      transform: translate3d(var(--orb2-x, 0px), var(--orb2-y, 0px), 0) scale(var(--orb2-s, 1));
+    }
+    .scroll-orb-3 {
+      width: 420px;
+      height: 420px;
+      bottom: -140px;
+      left: 32%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.12), transparent 70%);
+      transform: translate3d(var(--orb3-x, 0px), var(--orb3-y, 0px), 0) scale(var(--orb3-s, 1));
     }
 
     .camera-flash-overlay {
@@ -158,11 +193,11 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(18px) scale(0.99);
       transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
       transition-delay: calc(var(--i, 0) * 60ms);
     }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
 
     .scroll-progress {
       position: fixed;
@@ -171,7 +206,7 @@
       height: 2.5px;
       width: 0%;
       z-index: 120;
-      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-blue), var(--accent-ink));
+      background: linear-gradient(90deg, var(--accent-emerald), #3b82f6, var(--accent-ink));
     }
 
     .skip-link {
@@ -189,39 +224,50 @@
     .skip-link:focus { top: 1rem; }
 
     /* =========================================================
-       FLOATING LIGHT GLASS HEADER & PILL DOCK
+       FLOATING CAPSULE DASHBOARD HEADER (IMAGE REFERENCE)
     ========================================================= */
     .site-header {
       position: sticky;
-      top: 0;
+      top: 0.85rem;
       z-index: 90;
-      padding-block: 0.75rem;
-      background: var(--bg-glass);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+      padding-inline: var(--gutter);
+      pointer-events: none;
     }
-    .site-header.is-scrolled {
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: var(--shadow-sm);
-    }
-    .header-inner {
+
+    .dashboard-capsule {
+      pointer-events: auto;
+      max-width: 980px;
+      margin-inline: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.75rem;
+      padding: 0.45rem 0.55rem 0.45rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 28px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .site-header.is-scrolled .dashboard-capsule {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 36px rgba(17, 24, 39, 0.1);
     }
 
-    .brand {
-      display: inline-flex;
+    .dash-left {
+      display: flex;
       align-items: center;
-      gap: 0.65rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      gap: 0.7rem;
       flex-shrink: 0;
     }
-    .brand-mark {
+
+    .dash-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -229,163 +275,138 @@
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       box-shadow: var(--shadow-xs);
+      transition: transform 0.25s var(--ease-spring);
     }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-name { font-size: 0.96rem; color: var(--text-primary); }
+    .dash-logo-link:hover { transform: scale(1.06); }
+    .dash-logo-link img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Pill Navigation Dock */
-    .nav-list {
+    /* Inner Time + Weather Pill inside Dashboard */
+    .dash-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.34rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: #f3f4f6;
+      border: 1px solid rgba(17, 24, 39, 0.06);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .dash-time-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.28rem;
+      font-weight: 600;
+    }
+    .dash-tz {
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .dash-divider {
+      width: 1px;
+      height: 12px;
+      background: rgba(17, 24, 39, 0.14);
+    }
+    .dash-weather-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .dash-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .dash-nav-list {
       display: flex;
       align-items: center;
       list-style: none;
       margin: 0;
-      padding: 0.24rem;
+      padding: 0;
       gap: 0.15rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-pill);
-      box-shadow: var(--shadow-xs);
     }
-    .nav-link {
+    .dash-link {
       display: inline-block;
-      padding: 0.36rem 0.85rem;
+      padding: 0.42rem 0.85rem;
       border-radius: var(--radius-pill);
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 450;
       color: var(--text-secondary);
       transition: color 0.2s ease, background-color 0.2s ease;
     }
-    .nav-link:hover, .nav-link:focus-visible {
+    .dash-link:hover, .dash-link:focus-visible {
       color: var(--text-primary);
-      background: var(--bg-subtle);
+      background: rgba(17, 24, 39, 0.04);
     }
-    .nav-link.is-active {
-      color: #ffffff;
+    .dash-link.is-active {
+      color: var(--text-primary);
+      font-weight: 600;
+      background: rgba(17, 24, 39, 0.06);
+    }
+
+    /* Dark Pill CTA on Right ("Contact") */
+    .dash-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1.15rem;
+      border-radius: var(--radius-pill);
       background: var(--accent-ink);
+      color: #ffffff;
+      font-size: 0.86rem;
       font-weight: 500;
-    }
-
-    /* Right Header Controls: Telemetry + Cmd+K Trigger */
-    .header-utils {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-shrink: 0;
-    }
-    .telemetry-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.36rem 0.8rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-xs);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-secondary);
       white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
     }
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      box-shadow: 0 0 0 3px var(--accent-emerald-soft);
-      animation: pulse 2.2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
-    .telemetry-sep { color: var(--border-strong); }
-
-    .cmd-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.36rem 0.75rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-xs);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    }
-    .cmd-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
+    .dash-cta:hover {
+      background: #27272a;
       transform: translateY(-1px);
-    }
-    .cmd-kbd {
-      padding: 0.08rem 0.38rem;
-      border-radius: 5px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.66rem;
-      color: var(--text-primary);
     }
 
     .nav-toggle {
       display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-pill);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
       align-items: center;
       justify-content: center;
+      background: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-xs);
     }
     .hamburger, .hamburger::before, .hamburger::after {
       display: block;
-      width: 17px;
+      width: 16px;
       height: 1.6px;
       background: var(--text-primary);
       transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
     }
     .hamburger { position: relative; }
     .hamburger::before, .hamburger::after { content: ""; position: absolute; left: 0; }
-    .hamburger::before { top: -5.5px; }
-    .hamburger::after { top: 5.5px; }
+    .hamburger::before { top: -5px; }
+    .hamburger::after { top: 5px; }
     .nav-toggle[aria-expanded="true"] .hamburger { background: transparent; }
-    .nav-toggle[aria-expanded="true"] .hamburger::before { transform: translateY(5.5px) rotate(45deg); }
-    .nav-toggle[aria-expanded="true"] .hamburger::after { transform: translateY(-5.5px) rotate(-45deg); }
+    .nav-toggle[aria-expanded="true"] .hamburger::before { transform: translateY(5px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .hamburger::after { transform: translateY(-5px) rotate(-45deg); }
 
     /* =========================================================
-       HERO SECTION (LIGHT EDITORIAL + BENTO STATUS)
+       HERO SECTION
     ========================================================= */
     .hero {
-      padding-block: clamp(3.25rem, 6.5vw, 5.5rem);
+      padding-block: clamp(3rem, 6.5vw, 5.25rem);
     }
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.78fr);
       align-items: center;
       gap: clamp(2.25rem, 5vw, 4.25rem);
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-      margin-bottom: 1.25rem;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-xs);
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      color: var(--text-secondary);
     }
 
     .hero-title {
@@ -478,7 +499,7 @@
       border-color: rgba(17, 24, 39, 0.28);
     }
 
-    /* Clean Light Portrait Card */
+    /* Portrait Card */
     .portrait-wrap { margin: 0; width: 100%; position: relative; }
     .portrait-card {
       position: relative;
@@ -600,6 +621,13 @@
       font-size: 0.73rem;
       color: var(--text-secondary);
     }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 3px var(--accent-emerald-soft);
+    }
 
     /* =========================================================
        SECTIONS & HEADINGS
@@ -609,21 +637,12 @@
       border-top: 1px solid var(--border-subtle);
     }
     .section-tinted {
-      background-color: #f4f4f6;
+      background-color: rgba(244, 244, 246, 0.72);
+      backdrop-filter: blur(4px);
     }
     .section-header {
-      margin-bottom: clamp(2.15rem, 4vw, 3.1rem);
+      margin-bottom: clamp(2rem, 3.8vw, 3rem);
       max-width: 62ch;
-    }
-    .eyebrow {
-      display: inline-block;
-      margin: 0 0 0.6rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
     }
     .section-title {
       margin: 0;
@@ -641,7 +660,7 @@
     }
 
     /* =========================================================
-       ABOUT & TIMELINE BENTO
+       ABOUT & TIMELINE
     ========================================================= */
     .about-grid {
       display: grid;
@@ -762,7 +781,7 @@
     }
 
     /* =========================================================
-       SKILLS BENTO GRID
+       SKILLS GRID
     ========================================================= */
     .skills-grid {
       display: grid;
@@ -1100,7 +1119,7 @@
     .spot:hover::after { opacity: 1; }
 
     /* =========================================================
-       PHOTOGRAPHY & INTERACTIVE POLAROID CAMERA (CRISP WHITE/SILVER)
+       PHOTOGRAPHY & INTERACTIVE POLAROID CAMERA
     ========================================================= */
     .polaroid-studio {
       display: flex;
@@ -1205,7 +1224,6 @@
       gap: 0.5rem;
       padding: 18px 18px 10px;
     }
-    /* Classic Retro Polaroid Spectrum Stripe */
     .polaroid-rainbow {
       position: absolute;
       left: 50%;
@@ -1471,7 +1489,7 @@
     }
     .download-once-btn:hover { background: #27272a; }
 
-    /* Light Editorial Gallery */
+    /* Gallery */
     .open-gallery-wrap { width: 100%; }
     .gallery-header-bar {
       display: flex;
@@ -1661,79 +1679,6 @@
     .footer-inner a:hover { color: var(--text-primary); }
 
     /* =========================================================
-       COMMAND PALETTE MODAL (⌘K / Ctrl+K)
-    ========================================================= */
-    .cmd-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 160;
-      display: grid;
-      place-items: start center;
-      padding: min(14vh, 6rem) 1rem 1rem;
-      background: rgba(17, 24, 39, 0.35);
-      backdrop-filter: blur(6px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
-    }
-    .cmd-backdrop.is-open { opacity: 1; visibility: visible; }
-    .cmd-dialog {
-      width: min(94vw, 520px);
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      transform: scale(0.97) translateY(-6px);
-      transition: transform 0.22s var(--ease-out);
-    }
-    .cmd-backdrop.is-open .cmd-dialog { transform: scale(1) translateY(0); }
-    .cmd-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.85rem 1.1rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .cmd-input {
-      width: 100%;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      color: var(--text-primary);
-    }
-    .cmd-list {
-      list-style: none;
-      margin: 0;
-      padding: 0.45rem;
-      max-height: 310px;
-      overflow-y: auto;
-    }
-    .cmd-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 0.6rem 0.85rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      text-align: left;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-    .cmd-item:hover, .cmd-item.is-selected {
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-    }
-    .cmd-item-tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    /* =========================================================
        LIGHTBOX
     ========================================================= */
     .lightbox-backdrop {
@@ -1811,12 +1756,6 @@
     /* =========================================================
        RESPONSIVE BREAKPOINTS (DESKTOP, TABLET, MOBILE)
     ========================================================= */
-    @media (max-width: 1040px) {
-      .nav-link { padding: 0.34rem 0.68rem; font-size: 0.82rem; }
-      .telemetry-pill { font-size: 0.68rem; padding: 0.34rem 0.7rem; }
-      .cmd-btn span:not(.cmd-kbd) { display: none; }
-    }
-
     @media (max-width: 900px) {
       .hero-grid, .about-grid { grid-template-columns: 1fr; }
       .portrait-wrap { max-width: 390px; }
@@ -1825,42 +1764,32 @@
       .photo-trigger img { height: 310px; }
     }
 
-    @media (max-width: 768px) {
-      .header-inner { flex-wrap: wrap; }
+    @media (max-width: 780px) {
+      .site-header { top: 0.5rem; }
+      .dashboard-capsule {
+        flex-wrap: wrap;
+        border-radius: 24px;
+        padding: 0.5rem 0.7rem;
+      }
       .nav-toggle { display: inline-flex; order: 2; }
-      .header-utils {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-      }
-      .telemetry-pill {
-        flex: 1;
-        justify-content: center;
-      }
-      .site-nav {
+      .dash-cta { display: none; }
+      .dash-nav {
         display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--bg-surface);
-        border-bottom: 1px solid var(--border-strong);
-        box-shadow: var(--shadow-md);
-        padding: 1rem var(--gutter) 1.4rem;
+        width: 100%;
+        order: 3;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border-subtle);
+        margin-top: 0.25rem;
       }
-      .site-nav.is-open { display: block; }
-      .nav-list {
+      .dash-nav.is-open { display: block; }
+      .dash-nav-list {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.35rem;
-        background: transparent;
-        border: 0;
-        box-shadow: none;
-        padding: 0;
+        gap: 0.25rem;
       }
-      .nav-link {
+      .dash-link {
         display: block;
-        padding: 0.6rem 0.9rem;
+        padding: 0.55rem 0.85rem;
         border-radius: var(--radius-sm);
       }
 
@@ -1884,49 +1813,49 @@
   </style>
 </head>
 <body id="top">
+  <!-- Interactive Scroll Background Stage -->
+  <div class="scroll-bg-stage" aria-hidden="true">
+    <div class="scroll-grid-layer" id="scroll-grid"></div>
+    <div class="scroll-orb scroll-orb-1" id="orb-1"></div>
+    <div class="scroll-orb scroll-orb-2" id="orb-2"></div>
+    <div class="scroll-orb scroll-orb-3" id="orb-3"></div>
+  </div>
+
   <div class="camera-flash-overlay" id="flash-overlay" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to Content</a>
 
+  <!-- FLOATING CAPSULE DASHBOARD -->
   <header class="site-header" data-header>
-    <div class="container header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="assets/images/icon.jpeg" alt="" width="34" height="34" />
-        </span>
-        <span class="brand-name">Bhanu Prakash</span>
-      </a>
+    <div class="dashboard-capsule">
+      <div class="dash-left">
+        <a class="dash-logo-link" href="#top" aria-label="Bhanu Prakash Home">
+          <img src="assets/images/icon.jpeg" alt="Bhanu Prakash Logo" width="34" height="34" />
+        </a>
+
+        <div class="dash-status-pill" aria-label="Current Time, Timezone, and Weather">
+          <span class="dash-time-wrap">
+            <span id="dash-time">--:--</span>
+            <span class="dash-tz" id="dash-tz">IST</span>
+          </span>
+          <span class="dash-divider" aria-hidden="true"></span>
+          <span class="dash-weather-wrap" id="dash-weather">☀️ 28°</span>
+        </div>
+      </div>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Navigation Menu">
         <span class="hamburger" aria-hidden="true"></span>
       </button>
 
-      <nav id="primary-nav" class="site-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="#about">About</a></li>
-          <li><a class="nav-link" href="#skills">Skills</a></li>
-          <li><a class="nav-link" href="#work">Work</a></li>
-          <li><a class="nav-link" href="#photography">Photography</a></li>
-          <li><a class="nav-link" href="#resume">Resume</a></li>
-          <li><a class="nav-link" href="#contact">Contact</a></li>
+      <nav id="primary-nav" class="dash-nav" aria-label="Primary Navigation">
+        <ul class="dash-nav-list">
+          <li><a class="dash-link" href="#about">About</a></li>
+          <li><a class="dash-link" href="#work">Work</a></li>
+          <li><a class="dash-link" href="#photography">Photography</a></li>
         </ul>
       </nav>
 
-      <div class="header-utils">
-        <div class="telemetry-pill" aria-label="Live Local Time, Date, and Weather">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span id="dash-time">--:--</span>
-          <span class="telemetry-sep" aria-hidden="true">·</span>
-          <span id="dash-date">--- --</span>
-          <span class="telemetry-sep" aria-hidden="true">·</span>
-          <span id="dash-weather">☀️ 28°C</span>
-        </div>
-
-        <button class="cmd-btn" type="button" id="open-cmd-btn" aria-label="Open Quick Command Menu">
-          <span>Menu</span>
-          <kbd class="cmd-kbd">⌘K</kbd>
-        </button>
-      </div>
+      <a class="dash-cta" href="#contact">Contact</a>
     </div>
   </header>
 
@@ -1935,14 +1864,6 @@
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div>
-          <div class="hero-badges">
-            <span class="status-pill">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span>Open to Engineering &amp; AI Roles</span>
-            </span>
-            <span class="status-pill">📍 Hyderabad, IN</span>
-          </div>
-
           <h1 id="hero-heading" class="hero-title">
             Bhanu Prakash <span class="hero-title-serif">Kakarla</span>
           </h1>
@@ -1961,7 +1882,6 @@
               Download Resume
             </a>
             <button class="btn btn-ghost" type="button" id="say-hello-btn">Say Hello 👋</button>
-            <button class="btn btn-ghost" type="button" id="copy-email-btn" data-email="bpkakarla@gmail.com">Copy Email</button>
           </div>
         </div>
 
@@ -1998,7 +1918,6 @@
     <section id="about" class="section section-tinted" aria-labelledby="about-heading">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">01 / Background</p>
           <h2 id="about-heading" class="section-title">About</h2>
         </div>
 
@@ -2055,7 +1974,6 @@
     <section id="skills" class="section" aria-labelledby="skills-heading">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">02 / Technical Stack</p>
           <h2 id="skills-heading" class="section-title">Skills &amp; Core Competencies</h2>
           <p class="section-desc">The core languages, coursework, libraries, and developer tools I use to turn ideas into working systems.</p>
         </div>
@@ -2121,7 +2039,6 @@
     <section id="work" class="section section-tinted" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">03 / Selected Output</p>
           <h2 id="work-heading" class="section-title">Projects, Research &amp; Credentials</h2>
           <p class="section-desc">Systems built from scratch, peer-reviewed research, and credentials earned along the way.</p>
         </div>
@@ -2261,7 +2178,6 @@
     <section id="photography" class="section" aria-labelledby="photo-heading">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">04 / Visual Journal</p>
           <h2 id="photo-heading" class="section-title">Photography</h2>
           <p class="section-desc">Press Capture to open your live camera, snap a Polaroid, and watch the print feed out with a one-time download — or explore my unedited frames in the gallery below.</p>
         </div>
@@ -2407,7 +2323,6 @@
       <div class="container">
         <div class="resume-box reveal">
           <div>
-            <p class="eyebrow">05 / Curriculum Vitae</p>
             <h2 id="resume-heading">Resume</h2>
             <p>A concise overview of my engineering background, technical stack, published research, and credentials.</p>
           </div>
@@ -2426,7 +2341,6 @@
     <section id="contact" class="section" aria-labelledby="contact-heading">
       <div class="container contact-inner">
         <div class="reveal">
-          <p class="eyebrow">06 / Get In Touch</p>
           <h2 id="contact-heading" class="contact-title">Let's Connect</h2>
           <p class="contact-lead">Open to full-time engineering roles, technical collaborations, and conversations worth having. Reach out directly on any platform below.</p>
         </div>
@@ -2482,26 +2396,6 @@
     </div>
   </footer>
 
-  <!-- COMMAND PALETTE MODAL (⌘K) -->
-  <div class="cmd-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Command Menu" hidden>
-    <div class="cmd-dialog">
-      <div class="cmd-input-wrap">
-        <span aria-hidden="true">⌘</span>
-        <input type="text" class="cmd-input" id="cmd-input" placeholder="Type a command or search sections..." autocomplete="off" />
-      </div>
-      <ul class="cmd-list" id="cmd-list">
-        <li><button type="button" class="cmd-item" data-action="scroll" data-target="#about"><span>Go to About</span><span class="cmd-item-tag">Section</span></button></li>
-        <li><button type="button" class="cmd-item" data-action="scroll" data-target="#skills"><span>Go to Skills &amp; Stack</span><span class="cmd-item-tag">Section</span></button></li>
-        <li><button type="button" class="cmd-item" data-action="scroll" data-target="#work"><span>Go to Projects &amp; IEEE Papers</span><span class="cmd-item-tag">Section</span></button></li>
-        <li><button type="button" class="cmd-item" data-action="scroll" data-target="#photography"><span>Open Polaroid Studio &amp; Gallery</span><span class="cmd-item-tag">Section</span></button></li>
-        <li><button type="button" class="cmd-item" data-action="copy-email"><span>Copy Email (bpkakarla@gmail.com)</span><span class="cmd-item-tag">Action</span></button></li>
-        <li><button type="button" class="cmd-item" data-action="link" data-url="assets/documents/Bhanu Prakash Kakarla.pdf"><span>Open Resume PDF</span><span class="cmd-item-tag">Document</span></button></li>
-        <li><button type="button" class="cmd-item" data-action="link" data-url="https://scholar.google.com/citations?hl=en&user=Jo6OC0cAAAAJ"><span>Open Google Scholar</span><span class="cmd-item-tag">External</span></button></li>
-        <li><button type="button" class="cmd-item" data-action="link" data-url="https://github.com/bpkakarla"><span>Open GitHub (@bpkakarla)</span><span class="cmd-item-tag">External</span></button></li>
-      </ul>
-    </div>
-  </div>
-
   <!-- LIGHTBOX -->
   <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph Viewer" hidden>
     <div class="lightbox-panel">
@@ -2527,33 +2421,79 @@
       };
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      /* 1. Year & Scroll Progress */
+      /* 1. Year, Scroll Progress & Interactive Scroll Parallax Background */
       const yearEl = document.getElementById("current-year");
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
       const progressBar = document.querySelector(".scroll-progress");
       const header = document.querySelector("[data-header]");
-      const updateScroll = () => {
-        const scrollTop = window.scrollY || window.pageYOffset;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        if (progressBar) {
-          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-          progressBar.style.width = pct + "%";
-        }
-        if (header) header.classList.toggle("is-scrolled", scrollTop > 12);
-      };
-      window.addEventListener("scroll", updateScroll, { passive: true });
-      updateScroll();
+      const gridLayer = document.getElementById("scroll-grid");
+      const orb1 = document.getElementById("orb-1");
+      const orb2 = document.getElementById("orb-2");
+      const orb3 = document.getElementById("orb-3");
 
-      /* 2. Live Time, Date & Weather */
+      const updateScrollEffects = () => {
+        const scrollTop = window.scrollY || window.pageYOffset;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
+
+        if (progressBar) {
+          progressBar.style.width = (ratio * 100) + "%";
+        }
+        if (header) {
+          header.classList.toggle("is-scrolled", scrollTop > 12);
+        }
+
+        if (!reduceMotion) {
+          if (gridLayer) {
+            gridLayer.style.setProperty("--grid-y", `${-(scrollTop * 0.14).toFixed(1)}px`);
+          }
+          if (orb1) {
+            orb1.style.setProperty("--orb1-x", `${(Math.sin(ratio * Math.PI * 2) * 45).toFixed(1)}px`);
+            orb1.style.setProperty("--orb1-y", `${(scrollTop * 0.22).toFixed(1)}px`);
+            orb1.style.setProperty("--orb1-s", `${(1 + ratio * 0.18).toFixed(3)}`);
+          }
+          if (orb2) {
+            orb2.style.setProperty("--orb2-x", `${(-Math.cos(ratio * Math.PI * 2) * 50).toFixed(1)}px`);
+            orb2.style.setProperty("--orb2-y", `${(scrollTop * 0.16 - 40).toFixed(1)}px`);
+            orb2.style.setProperty("--orb2-s", `${(1.1 - ratio * 0.15).toFixed(3)}`);
+          }
+          if (orb3) {
+            orb3.style.setProperty("--orb3-x", `${(Math.sin(ratio * Math.PI * 1.5) * 40).toFixed(1)}px`);
+            orb3.style.setProperty("--orb3-y", `${(-scrollTop * 0.12).toFixed(1)}px`);
+            orb3.style.setProperty("--orb3-s", `${(1 + Math.sin(ratio * Math.PI) * 0.2).toFixed(3)}`);
+          }
+        }
+      };
+
+      window.addEventListener("scroll", updateScrollEffects, { passive: true });
+      updateScrollEffects();
+
+      /* 2. Live Time, Timezone & Weather in Dashboard Pill */
       const timeEl = document.getElementById("dash-time");
-      const dateEl = document.getElementById("dash-date");
+      const tzEl = document.getElementById("dash-tz");
       const weatherEl = document.getElementById("dash-weather");
+
+      const getShortTimezone = (date) => {
+        try {
+          const parts = new Intl.DateTimeFormat("en", { timeZoneName: "short" }).formatToParts(date);
+          const tzPart = parts.find((p) => p.type === "timeZoneName");
+          if (tzPart && tzPart.value) {
+            if (tzPart.value.includes("+5:30") || tzPart.value === "GMT+5:30") return "IST";
+            return tzPart.value;
+          }
+        } catch (e) {}
+        return "IST";
+      };
 
       const updateClock = () => {
         const now = new Date();
-        if (timeEl) timeEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        if (dateEl) dateEl.textContent = now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+        if (timeEl) {
+          timeEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+        }
+        if (tzEl) {
+          tzEl.textContent = getShortTimezone(now);
+        }
       };
       updateClock();
       setInterval(updateClock, 15000);
@@ -2574,7 +2514,7 @@
           .then((data) => {
             if (data && data.current_weather && weatherEl) {
               const temp = Math.round(data.current_weather.temperature);
-              weatherEl.textContent = `${weatherIcon(data.current_weather.weathercode)} ${temp}°C`;
+              weatherEl.textContent = `${weatherIcon(data.current_weather.weathercode)} ${temp}°`;
             }
           })
           .catch(() => {});
@@ -2590,7 +2530,7 @@
         fetchWeather(17.38, 78.48);
       }
 
-      /* 3. "Say Hello" Greeting & Copy Email */
+      /* 3. "Say Hello" Greeting */
       const sayHelloBtn = document.getElementById("say-hello-btn");
       const portraitWrap = document.getElementById("portrait-wrap");
       const greetingClose = document.getElementById("greeting-close");
@@ -2612,79 +2552,7 @@
         });
       }
 
-      const copyEmailBtn = document.getElementById("copy-email-btn");
-      const copyEmailToClipboard = () => {
-        const email = "bpkakarla@gmail.com";
-        if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
-        if (copyEmailBtn) {
-          const orig = copyEmailBtn.textContent;
-          copyEmailBtn.textContent = "Copied ✓";
-          setTimeout(() => { copyEmailBtn.textContent = orig; }, 2000);
-        }
-      };
-      if (copyEmailBtn) copyEmailBtn.addEventListener("click", copyEmailToClipboard);
-
-      /* 4. Command Palette (⌘K / Ctrl+K) */
-      const cmdModal = document.getElementById("cmd-modal");
-      const openCmdBtn = document.getElementById("open-cmd-btn");
-      const cmdInput = document.getElementById("cmd-input");
-      const cmdItems = Array.from(document.querySelectorAll(".cmd-item"));
-
-      const openCmd = () => {
-        if (!cmdModal) return;
-        cmdModal.hidden = false;
-        requestAnimationFrame(() => cmdModal.classList.add("is-open"));
-        if (cmdInput) {
-          cmdInput.value = "";
-          cmdItems.forEach((item) => item.parentElement.hidden = false);
-          setTimeout(() => cmdInput.focus(), 50);
-        }
-      };
-
-      const closeCmd = () => {
-        if (!cmdModal) return;
-        cmdModal.classList.remove("is-open");
-        setTimeout(() => { cmdModal.hidden = true; }, 180);
-      };
-
-      if (openCmdBtn) openCmdBtn.addEventListener("click", openCmd);
-      if (cmdModal) cmdModal.addEventListener("click", (e) => { if (e.target === cmdModal) closeCmd(); });
-
-      if (cmdInput) {
-        cmdInput.addEventListener("input", () => {
-          const q = cmdInput.value.toLowerCase().trim();
-          cmdItems.forEach((btn) => {
-            const match = btn.textContent.toLowerCase().includes(q);
-            btn.parentElement.hidden = !match;
-          });
-        });
-      }
-
-      cmdItems.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const action = btn.getAttribute("data-action");
-          closeCmd();
-          if (action === "scroll") {
-            const target = document.querySelector(btn.getAttribute("data-target"));
-            if (target) target.scrollIntoView({ behavior: "smooth" });
-          } else if (action === "copy-email") {
-            copyEmailToClipboard();
-          } else if (action === "link") {
-            window.open(btn.getAttribute("data-url"), "_blank", "noopener");
-          }
-        });
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-          e.preventDefault();
-          if (cmdModal && !cmdModal.hidden) closeCmd();
-          else openCmd();
-        }
-        if (e.key === "Escape" && cmdModal && !cmdModal.hidden) closeCmd();
-      });
-
-      /* 5. Staggered Delays + Scroll Reveal */
+      /* 4. Staggered Delays + Scroll Reveal */
       document.querySelectorAll(".skills-grid, .projects-stack, .cert-grid, .pillars-grid, .paper-list, .open-gallery-grid").forEach((grid) => {
         Array.from(grid.children).forEach((child, i) => child.style.setProperty("--i", i));
       });
@@ -2704,7 +2572,7 @@
         revealEls.forEach((el) => el.classList.add("is-visible"));
       }
 
-      /* 6. Dynamic Roles */
+      /* 5. Dynamic Roles */
       const roleEl = document.getElementById("role-word");
       const rolePrefixEl = document.getElementById("role-prefix");
       const roles = [
@@ -2725,7 +2593,7 @@
         }, 2600);
       }
 
-      /* 7. Cursor Spotlight on Cards */
+      /* 6. Cursor Spotlight on Cards */
       document.querySelectorAll(".project-card, .skill-card, .pillar-card, .cert-card, .paper-item").forEach((card) => {
         card.classList.add("spot");
         card.addEventListener("pointermove", (e) => {
@@ -2735,10 +2603,10 @@
         });
       });
 
-      /* 8. Mobile Navigation & Scroll Spy */
+      /* 7. Mobile Navigation & Active Scroll Spy */
       const navToggle = document.querySelector(".nav-toggle");
       const navEl = document.getElementById("primary-nav");
-      const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+      const navLinks = Array.from(document.querySelectorAll(".dash-link"));
       if (navToggle && navEl) {
         navToggle.addEventListener("click", () => {
           const expanded = navToggle.getAttribute("aria-expanded") === "true";
@@ -2769,7 +2637,7 @@
         sections.forEach((sec) => spyObserver.observe(sec));
       }
 
-      /* 9. Work Category Filter */
+      /* 8. Work Category Filter */
       const filterBtns = document.querySelectorAll(".filter-btn");
       const workGroups = document.querySelectorAll(".work-group");
       filterBtns.forEach((btn) => {
@@ -2783,7 +2651,7 @@
         });
       });
 
-      /* 10. Polaroid Live Camera */
+      /* 9. Polaroid Live Camera */
       const captureBtn = document.getElementById("capture-btn");
       const cameraBody = document.getElementById("polaroid-camera");
       const cameraFlash = document.getElementById("camera-flash");
@@ -2958,7 +2826,7 @@
 
       if (closeWebcamBtn) closeWebcamBtn.addEventListener("click", stopWebcam);
 
-      /* 11. Lightbox */
+      /* 10. Lightbox */
       const triggers = Array.from(document.querySelectorAll(".photo-trigger"));
       const lightbox = document.getElementById("lightbox");
       const lbImg = lightbox ? lightbox.querySelector("[data-lightbox-img]") : null;
