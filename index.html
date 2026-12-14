@@ -54,1212 +54,6 @@
         iconLink.href = canvas.toDataURL("image/png");
       };
       img.src = iconLink.href;
-
-      /* =========================================================
-         AUTHENTIC GEOMETRY DASH ENGINE (SPACEBAR-ONLY + WEB AUDIO SFX)
-      ========================================================= */
-      (function () {
-        const canvas = document.getElementById("gd-canvas");
-        const stage = document.getElementById("gd-stage");
-        const overlay = document.getElementById("gd-overlay");
-        const startBtn = document.getElementById("gd-start-btn");
-        const soundBtn = document.getElementById("gd-sound-btn");
-        const modalTag = document.getElementById("gd-modal-tag");
-        const modalTitle = document.getElementById("gd-modal-title");
-        const modalDesc = document.getElementById("gd-modal-desc");
-        const progressVal = document.getElementById("gd-progress-val");
-        const attemptVal = document.getElementById("gd-attempt-val");
-        const starsVal = document.getElementById("gd-stars-val");
-        const bestVal = document.getElementById("gd-best-val");
-        const modeTabs = document.querySelectorAll("[data-gd-mode]");
-        const skinBtns = document.querySelectorAll("[data-skin]");
-
-        if (!canvas || !stage) return;
-        const ctx = canvas.getContext("2d");
-
-        /* Authentic Geometry Dash Cube Skins */
-        const SKINS = [
-          { primary: "#4ade80", secondary: "#22d3ee", outline: "#052e16", glow: "rgba(74, 222, 128, 0.45)" },
-          { primary: "#facc15", secondary: "#fb923c", outline: "#422006", glow: "rgba(250, 204, 21, 0.45)" },
-          { primary: "#f472b6", secondary: "#a78bfa", outline: "#3b0764", glow: "rgba(244, 114, 182, 0.45)" },
-          { primary: "#38bdf8", secondary: "#818cf8", outline: "#0c4a6e", glow: "rgba(56, 189, 248, 0.45)" }
-        ];
-
-        /* Dynamic Color Phases (like Stereo Madness transitions) */
-        const BG_PHASES = [
-          { top: "#0c1445", bottom: "#1d4ed8", ground: "#090f33", line: "#60a5fa", pulse: "rgba(96, 165, 250, 0.16)" },
-          { top: "#2e1065", bottom: "#7e22ce", ground: "#1e0a45", line: "#c084fc", pulse: "rgba(192, 132, 252, 0.16)" },
-          { top: "#4c0519", bottom: "#be123c", ground: "#310411", line: "#fb7185", pulse: "rgba(251, 113, 133, 0.16)" },
-          { top: "#022c22", bottom: "#047857", ground: "#011c16", line: "#34d399", pulse: "rgba(52, 211, 153, 0.16)" }
-        ];
-
-        let viewW = 900;
-        let viewH = 380;
-        let groundY = 312;
-
-        let mode = "level"; // "level" | "endless"
-        let state = "idle"; // "idle" | "playing" | "gameover" | "victory"
-        let selectedSkin = 0;
-        let soundEnabled = true;
-        let attempts = 1;
-        let starsCollected = 0;
-        let bestLevelPct = Number(localStorage.getItem("gd_chill_best_pct") || 0);
-        let bestEndlessScore = Number(localStorage.getItem("gd_chill_best_endless") || 0);
-
-        /* Physics Constants Tuned to Real Geometry Dash Feel */
-        const TILE = 42;
-        const BASE_SPEED = 395;
-        const GRAVITY = 2850;
-        const JUMP_VEL = -820;
-        const PAD_VEL = -1140;
-        const ORB_VEL = -840;
-
-        const player = {
-          x: 165,
-          y: 0,
-          size: 36,
-          vy: 0,
-          angle: 0,
-          onGround: true,
-          scaleX: 1,
-          scaleY: 1,
-          trail: []
-        };
-
-        let distance = 0;
-        let currentSpeed = BASE_SPEED;
-        let jumpHeld = false;
-        let orbBuffer = false;
-        let beatPulse = 0;
-        let screenShake = 0;
-        let particles = [];
-        let popups = [];
-        let obstacles = [];
-        let collectibles = [];
-        let levelEndX = 9600;
-        let endlessSpawnX = 900;
-        let lastTime = 0;
-
-        /* =========================================================
-           WEB AUDIO SYNTHESIZER (SFX + STEREO-STYLE RHYTHM TRACK)
-        ========================================================= */
-        let audioCtx = null;
-        let beatTimer = null;
-        let stepIdx = 0;
-
-        const ensureAudio = () => {
-          if (!soundEnabled) return null;
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) audioCtx = new Ctx();
-          }
-          if (audioCtx && audioCtx.state === "suspended") {
-            audioCtx.resume().catch(() => {});
-          }
-          return audioCtx;
-        };
-
-        const playJumpSfx = () => {
-          const ac = ensureAudio();
-          if (!ac) return;
-          const now = ac.currentTime;
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(240, now);
-          osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(now);
-          osc.stop(now + 0.12);
-        };
-
-        const playPadOrOrbSfx = (isOrb) => {
-          const ac = ensureAudio();
-          if (!ac) return;
-          const now = ac.currentTime;
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(isOrb ? 480 : 360, now);
-          osc.frequency.exponentialRampToValueAtTime(isOrb ? 1120 : 980, now + 0.16);
-          gain.gain.setValueAtTime(0.18, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(now);
-          osc.stop(now + 0.19);
-        };
-
-        const playStarSfx = () => {
-          const ac = ensureAudio();
-          if (!ac) return;
-          const now = ac.currentTime;
-          [880, 1174.66, 1396.91].forEach((freq, i) => {
-            const osc = ac.createOscillator();
-            const gain = ac.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(freq, now + i * 0.045);
-            gain.gain.setValueAtTime(0.11, now + i * 0.045);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.14);
-            osc.connect(gain);
-            gain.connect(ac.destination);
-            osc.start(now + i * 0.045);
-            osc.stop(now + i * 0.045 + 0.15);
-          });
-        };
-
-        const playCrashSfx = () => {
-          const ac = ensureAudio();
-          if (!ac) return;
-          const now = ac.currentTime;
-          // White noise burst for shatter
-          const bufferSize = Math.floor(ac.sampleRate * 0.28);
-          const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.08));
-          }
-          const noise = ac.createBufferSource();
-          noise.buffer = buffer;
-
-          const filter = ac.createBiquadFilter();
-          filter.type = "lowpass";
-          filter.frequency.setValueAtTime(1400, now);
-          filter.frequency.exponentialRampToValueAtTime(140, now + 0.26);
-
-          const nGain = ac.createGain();
-          nGain.gain.setValueAtTime(0.28, now);
-          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-
-          noise.connect(filter);
-          filter.connect(nGain);
-          nGain.connect(ac.destination);
-          noise.start(now);
-
-          // Sub-bass thud
-          const sub = ac.createOscillator();
-          const sGain = ac.createGain();
-          sub.type = "sawtooth";
-          sub.frequency.setValueAtTime(135, now);
-          sub.frequency.exponentialRampToValueAtTime(34, now + 0.26);
-          sGain.gain.setValueAtTime(0.22, now);
-          sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
-          sub.connect(sGain);
-          sGain.connect(ac.destination);
-          sub.start(now);
-          sub.stop(now + 0.28);
-        };
-
-        const playVictorySfx = () => {
-          const ac = ensureAudio();
-          if (!ac) return;
-          const now = ac.currentTime;
-          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-          notes.forEach((freq, idx) => {
-            const osc = ac.createOscillator();
-            const gain = ac.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-            gain.gain.setValueAtTime(0.15, now + idx * 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.34);
-            osc.connect(gain);
-            gain.connect(ac.destination);
-            osc.start(now + idx * 0.08);
-            osc.stop(now + idx * 0.08 + 0.36);
-          });
-        };
-
-        const stopBeatLoop = () => {
-          if (beatTimer) {
-            clearInterval(beatTimer);
-            beatTimer = null;
-          }
-        };
-
-        const startBeatLoop = () => {
-          stopBeatLoop();
-          if (!soundEnabled) return;
-          const ac = ensureAudio();
-          if (!ac) return;
-
-          // Stereo Madness inspired 140 BPM chiptune bassline & kick
-          const melody = [
-            261.63, 0, 329.63, 392.00, 523.25, 0, 392.00, 329.63,
-            293.66, 0, 349.23, 440.00, 587.33, 0, 440.00, 349.23,
-            246.94, 0, 293.66, 392.00, 493.88, 0, 392.00, 293.66,
-            261.63, 329.63, 392.00, 523.25, 659.25, 523.25, 392.00, 329.63
-          ];
-          const bass = [
-            130.81, 130.81, 130.81, 130.81, 130.81, 130.81, 130.81, 130.81,
-            146.83, 146.83, 146.83, 146.83, 146.83, 146.83, 146.83, 146.83,
-            123.47, 123.47, 123.47, 123.47, 123.47, 123.47, 123.47, 123.47,
-            130.81, 130.81, 130.81, 130.81, 196.00, 196.00, 130.81, 130.81
-          ];
-
-          stepIdx = 0;
-          beatTimer = setInterval(() => {
-            if (state !== "playing" || !soundEnabled || !audioCtx) return;
-            const now = audioCtx.currentTime;
-            const idx = stepIdx % melody.length;
-
-            // Kick on every 4th 16th-note
-            if (idx % 4 === 0) {
-              beatPulse = 1;
-              const kick = audioCtx.createOscillator();
-              const kGain = audioCtx.createGain();
-              kick.type = "sine";
-              kick.frequency.setValueAtTime(145, now);
-              kick.frequency.exponentialRampToValueAtTime(42, now + 0.09);
-              kGain.gain.setValueAtTime(0.16, now);
-              kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-              kick.connect(kGain);
-              kGain.connect(audioCtx.destination);
-              kick.start(now);
-              kick.stop(now + 0.11);
-            }
-
-            // Off-beat hi-hat
-            if (idx % 2 === 1) {
-              const hat = audioCtx.createOscillator();
-              const hGain = audioCtx.createGain();
-              hat.type = "square";
-              hat.frequency.setValueAtTime(6200, now);
-              hGain.gain.setValueAtTime(0.022, now);
-              hGain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
-              hat.connect(hGain);
-              hGain.connect(audioCtx.destination);
-              hat.start(now);
-              hat.stop(now + 0.035);
-            }
-
-            // Bass pulse
-            const bFreq = bass[idx];
-            if (bFreq > 0) {
-              const bOsc = audioCtx.createOscillator();
-              const bGain = audioCtx.createGain();
-              bOsc.type = "sawtooth";
-              bOsc.frequency.setValueAtTime(bFreq, now);
-              bGain.gain.setValueAtTime(0.045, now);
-              bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-              bOsc.connect(bGain);
-              bGain.connect(audioCtx.destination);
-              bOsc.start(now);
-              bOsc.stop(now + 0.1);
-            }
-
-            // Lead synth arp
-            const mFreq = melody[idx];
-            if (mFreq > 0) {
-              const mOsc = audioCtx.createOscillator();
-              const mGain = audioCtx.createGain();
-              mOsc.type = "square";
-              mOsc.frequency.setValueAtTime(mFreq, now);
-              mGain.gain.setValueAtTime(0.05, now);
-              mGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-              mOsc.connect(mGain);
-              mGain.connect(audioCtx.destination);
-              mOsc.start(now);
-              mOsc.stop(now + 0.11);
-            }
-
-            stepIdx++;
-          }, 108); // ~138 BPM 16th-note pulse
-        };
-
-        if (soundBtn) {
-          soundBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            soundEnabled = !soundEnabled;
-            soundBtn.setAttribute("aria-pressed", String(soundEnabled));
-            soundBtn.textContent = soundEnabled ? "🔊 SFX On" : "🔇 SFX Off";
-            if (!soundEnabled) {
-              stopBeatLoop();
-            } else if (state === "playing") {
-              startBeatLoop();
-            }
-          });
-        }
-
-        /* =========================================================
-           HANDCRAFTED LEVEL 01 (STEREO MADNESS STYLE) + ENDLESS GENERATOR
-        ========================================================= */
-        const buildLevel01 = () => {
-          obstacles = [];
-          collectibles = [];
-          const U = TILE;
-
-          const addSpike = (gx, gy = 0) => {
-            obstacles.push({
-              type: "spike",
-              x: gx * U,
-              y: groundY - (gy + 1) * U,
-              w: U,
-              h: U
-            });
-          };
-
-          const addBlock = (gx, gy, gw = 1, gh = 1) => {
-            obstacles.push({
-              type: "block",
-              x: gx * U,
-              y: groundY - (gy + gh) * U,
-              w: gw * U,
-              h: gh * U
-            });
-          };
-
-          const addPad = (gx, gy = 0) => {
-            obstacles.push({
-              type: "pad",
-              x: gx * U + 6,
-              y: groundY - gy * U - 10,
-              w: U - 12,
-              h: 10
-            });
-          };
-
-          const addOrb = (gx, gy) => {
-            obstacles.push({
-              type: "orb",
-              x: gx * U + U * 0.5,
-              y: groundY - gy * U - U * 0.5,
-              r: 16,
-              used: false
-            });
-          };
-
-          const addStar = (gx, gy) => {
-            collectibles.push({
-              x: gx * U + U * 0.5,
-              y: groundY - gy * U - U * 0.5,
-              r: 13,
-              collected: false
-            });
-          };
-
-          // Section 1: Classic warm-up spikes & single block steps
-          addSpike(16);
-          addStar(16, 2.3);
-
-          addSpike(26);
-          addSpike(27);
-          addStar(26.5, 2.5);
-
-          // Staircase blocks
-          addBlock(37, 0, 2, 1);
-          addBlock(41, 0, 2, 2);
-          addBlock(45, 0, 3, 3);
-          addStar(46, 4.2);
-          addSpike(48);
-          addSpike(49);
-          addSpike(50);
-
-          // Section 2: Yellow Jump Pad Launch onto High Skybridge
-          addPad(58, 0);
-          addSpike(59);
-          addSpike(60);
-          addSpike(61);
-          addBlock(63, 2, 6, 1);
-          addStar(65.5, 4.2);
-          addSpike(66, 3); // Spike on top of bridge!
-          addBlock(72, 1, 4, 1);
-          addStar(73.5, 3.2);
-
-          // Section 3: Floating Ring Orb Challenge (Press Space mid-air!)
-          addSpike(82);
-          addSpike(83);
-          addSpike(84);
-          addOrb(83.5, 2.2);
-          addBlock(87, 2, 4, 1);
-          addStar(88.5, 4.2);
-
-          // Triple spike gauntlet
-          addSpike(98);
-          addSpike(99);
-          addSpike(100);
-          addStar(99, 2.7);
-
-          // Section 4: Rhythm Platform Hopping
-          addBlock(109, 0, 2, 1);
-          addSpike(111);
-          addSpike(112);
-          addBlock(113, 1, 2, 1);
-          addSpike(115);
-          addSpike(116);
-          addBlock(117, 2, 3, 1);
-          addStar(118, 4.2);
-          addOrb(122, 2.6);
-          addBlock(125, 2, 4, 1);
-          addStar(126.5, 4.2);
-
-          // Section 5: Finale Pad + Triple Spike Finale
-          addPad(136, 0);
-          addSpike(137);
-          addSpike(138);
-          addSpike(139);
-          addSpike(140);
-          addBlock(142, 2, 5, 1);
-          addStar(144, 4.3);
-
-          addSpike(154);
-          addSpike(155);
-          addSpike(156);
-          addStar(155, 2.7);
-
-          // Finish portal
-          levelEndX = 168 * U;
-        };
-
-        const spawnEndlessChunk = () => {
-          const U = TILE;
-          const pattern = Math.floor(Math.random() * 5);
-          const gx = Math.floor(endlessSpawnX / U);
-
-          if (pattern === 0) {
-            // Double/triple spike + star arc
-            const count = Math.random() > 0.45 ? 3 : 2;
-            for (let i = 0; i < count; i++) {
-              obstacles.push({ type: "spike", x: (gx + i) * U, y: groundY - U, w: U, h: U });
-            }
-            collectibles.push({ x: (gx + 1) * U, y: groundY - U * 2.6, r: 13, collected: false });
-            endlessSpawnX += (count + 9) * U;
-          } else if (pattern === 1) {
-            // Elevated block bridge + spike underneath
-            obstacles.push({ type: "block", x: gx * U, y: groundY - U, w: U * 2, h: U });
-            obstacles.push({ type: "spike", x: (gx + 2) * U, y: groundY - U, w: U, h: U });
-            obstacles.push({ type: "spike", x: (gx + 3) * U, y: groundY - U, w: U, h: U });
-            obstacles.push({ type: "block", x: (gx + 4) * U, y: groundY - U * 2, w: U * 3, h: U });
-            collectibles.push({ x: (gx + 5.5) * U, y: groundY - U * 3.4, r: 13, collected: false });
-            endlessSpawnX += 14 * U;
-          } else if (pattern === 2) {
-            // Jump pad over 4 spikes
-            obstacles.push({ type: "pad", x: gx * U + 6, y: groundY - 10, w: U - 12, h: 10 });
-            for (let i = 1; i <= 4; i++) {
-              obstacles.push({ type: "spike", x: (gx + i) * U, y: groundY - U, w: U, h: U });
-            }
-            collectibles.push({ x: (gx + 2.5) * U, y: groundY - U * 3.5, r: 13, collected: false });
-            endlessSpawnX += 12 * U;
-          } else if (pattern === 3) {
-            // Air orb jump over spikes onto platform
-            obstacles.push({ type: "spike", x: gx * U, y: groundY - U, w: U, h: U });
-            obstacles.push({ type: "spike", x: (gx + 1) * U, y: groundY - U, w: U, h: U });
-            obstacles.push({ type: "orb", x: (gx + 1.5) * U, y: groundY - U * 2.4, r: 16, used: false });
-            obstacles.push({ type: "block", x: (gx + 4) * U, y: groundY - U * 2, w: U * 3, h: U });
-            collectibles.push({ x: (gx + 5.5) * U, y: groundY - U * 3.4, r: 13, collected: false });
-            endlessSpawnX += 14 * U;
-          } else {
-            // Double step blocks
-            obstacles.push({ type: "block", x: gx * U, y: groundY - U, w: U * 2, h: U });
-            obstacles.push({ type: "block", x: (gx + 5) * U, y: groundY - U * 2, w: U * 2, h: U * 2 });
-            collectibles.push({ x: (gx + 6) * U, y: groundY - U * 3.3, r: 13, collected: false });
-            endlessSpawnX += 13 * U;
-          }
-        };
-
-        /* =========================================================
-           PARTICLES & HUD HELPERS
-        ========================================================= */
-        const spawnExplosion = (x, y, color1, color2) => {
-          for (let i = 0; i < 34; i++) {
-            const ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.3;
-            const spd = 120 + Math.random() * 380;
-            particles.push({
-              x,
-              y,
-              vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd - 90,
-              size: 4 + Math.random() * 7,
-              rot: Math.random() * Math.PI,
-              vrot: (Math.random() - 0.5) * 14,
-              life: 0.55 + Math.random() * 0.35,
-              maxLife: 0.9,
-              color: i % 2 === 0 ? color1 : color2
-            });
-          }
-        };
-
-        const spawnSparks = (x, y, count, color) => {
-          for (let i = 0; i < count; i++) {
-            particles.push({
-              x,
-              y,
-              vx: -90 - Math.random() * 140,
-              vy: -30 - Math.random() * 130,
-              size: 3 + Math.random() * 3.5,
-              rot: 0,
-              vrot: 6,
-              life: 0.25 + Math.random() * 0.18,
-              maxLife: 0.43,
-              color
-            });
-          }
-        };
-
-        const updateHud = () => {
-          if (attemptVal) attemptVal.textContent = `#${attempts}`;
-          if (starsVal) starsVal.textContent = String(starsCollected);
-          if (mode === "level") {
-            const pct = Math.min(100, Math.max(0, Math.round((distance / levelEndX) * 100)));
-            if (progressVal) progressVal.textContent = `${pct}%`;
-            if (bestVal) bestVal.textContent = `${bestLevelPct}%`;
-          } else {
-            const score = Math.floor(distance / 42);
-            if (progressVal) progressVal.textContent = `${score}m`;
-            if (bestVal) bestVal.textContent = `${bestEndlessScore}m`;
-          }
-        };
-
-        const resetRun = (autoStart = true) => {
-          distance = 0;
-          currentSpeed = BASE_SPEED;
-          player.y = groundY - player.size;
-          player.vy = 0;
-          player.angle = 0;
-          player.onGround = true;
-          player.scaleX = 1;
-          player.scaleY = 1;
-          player.trail = [];
-          particles = [];
-          popups = [];
-          screenShake = 0;
-          orbBuffer = false;
-
-          if (mode === "level") {
-            buildLevel01();
-          } else {
-            obstacles = [];
-            collectibles = [];
-            endlessSpawnX = 680;
-            for (let i = 0; i < 6; i++) spawnEndlessChunk();
-          }
-
-          updateHud();
-
-          if (autoStart) {
-            state = "playing";
-            if (overlay) overlay.classList.add("is-hidden");
-            startBeatLoop();
-          }
-        };
-
-        const triggerCrash = () => {
-          if (state !== "playing") return;
-          state = "gameover";
-          stopBeatLoop();
-          playCrashSfx();
-          screenShake = 14;
-          const skin = SKINS[selectedSkin];
-          spawnExplosion(player.x + player.size * 0.5, player.y + player.size * 0.5, skin.primary, skin.secondary);
-
-          const pct = Math.min(100, Math.max(0, Math.round((distance / levelEndX) * 100)));
-          const score = Math.floor(distance / 42);
-          if (mode === "level" && pct > bestLevelPct) {
-            bestLevelPct = pct;
-            localStorage.setItem("gd_chill_best_pct", String(bestLevelPct));
-          } else if (mode === "endless" && score > bestEndlessScore) {
-            bestEndlessScore = score;
-            localStorage.setItem("gd_chill_best_endless", String(bestEndlessScore));
-          }
-          updateHud();
-
-          setTimeout(() => {
-            if (state !== "gameover") return;
-            attempts++;
-            updateHud();
-            if (modalTag) modalTag.textContent = `Attempt #${attempts}`;
-            if (modalTitle) {
-              modalTitle.textContent = mode === "level" ? `Crashed at ${pct}%` : `Run Ended · ${score}m`;
-            }
-            if (modalDesc) {
-              modalDesc.textContent = "Press Spacebar to retry immediately — time your jumps to the beat!";
-            }
-            if (startBtn) startBtn.innerHTML = "<span>↻ Retry (Spacebar)</span>";
-            if (overlay) overlay.classList.remove("is-hidden");
-          }, 420);
-        };
-
-        const triggerVictory = () => {
-          if (state !== "playing") return;
-          state = "victory";
-          stopBeatLoop();
-          playVictorySfx();
-          bestLevelPct = 100;
-          localStorage.setItem("gd_chill_best_pct", "100");
-          updateHud();
-
-          const skin = SKINS[selectedSkin];
-          spawnExplosion(player.x + player.size * 0.5, player.y + player.size * 0.5, "#facc15", skin.primary);
-
-          if (modalTag) modalTag.textContent = `Level Complete · Attempt #${attempts}`;
-          if (modalTitle) modalTitle.textContent = "100% Stereo Madness Cleared!";
-          if (modalDesc) {
-            modalDesc.textContent = `Awesome reflexes! You collected ${starsCollected} star${starsCollected === 1 ? "" : "s"}. Press Spacebar to play again or switch to Endless Dash.`;
-          }
-          if (startBtn) startBtn.innerHTML = "<span>▶ Play Again (Spacebar)</span>";
-          if (overlay) overlay.classList.remove("is-hidden");
-        };
-
-        /* Spacebar Jump & Mid-Air Ring Orb Activation */
-        const handleSpaceJump = (isInitialPress) => {
-          if (state !== "playing") return;
-
-          // 1. Check mid-air yellow jump orb on fresh Spacebar press
-          if (isInitialPress && !player.onGround) {
-            const pCenterX = distance + player.x + player.size * 0.5;
-            const pCenterY = player.y + player.size * 0.5;
-            for (const ob of obstacles) {
-              if (ob.type === "orb" && !ob.used) {
-                const dist = Math.hypot(pCenterX - ob.x, pCenterY - ob.y);
-                if (dist <= ob.r + 36) {
-                  ob.used = true;
-                  player.vy = ORB_VEL;
-                  player.onGround = false;
-                  player.scaleX = 0.82;
-                  player.scaleY = 1.22;
-                  playPadOrOrbSfx(true);
-                  spawnSparks(player.x + player.size * 0.5, player.y + player.size * 0.5, 12, "#facc15");
-                  return;
-                }
-              }
-            }
-          }
-
-          // 2. Standard ground / block-top jump (also works when holding Spacebar)
-          if (player.onGround) {
-            player.vy = JUMP_VEL;
-            player.onGround = false;
-            player.scaleX = 0.84;
-            player.scaleY = 1.18;
-            playJumpSfx();
-            spawnSparks(player.x + 4, player.y + player.size, 6, "#ffffff");
-          }
-        };
-
-        /* =========================================================
-           MAIN SIMULATION UPDATE
-        ========================================================= */
-        const updateGame = (dt) => {
-          beatPulse = Math.max(0, beatPulse - dt * 4.5);
-          screenShake = Math.max(0, screenShake - dt * 45);
-          player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 16);
-          player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 16);
-
-          // Update particles
-          for (let i = particles.length - 1; i >= 0; i--) {
-            const p = particles[i];
-            p.x += p.vx * dt;
-            p.y += p.vy * dt;
-            p.vy += 880 * dt;
-            p.rot += p.vrot * dt;
-            p.life -= dt;
-            if (p.life <= 0) particles.splice(i, 1);
-          }
-
-          for (let i = popups.length - 1; i >= 0; i--) {
-            const pop = popups[i];
-            pop.y -= 42 * dt;
-            pop.life -= dt;
-            if (pop.life <= 0) popups.splice(i, 1);
-          }
-
-          if (state !== "playing") return;
-
-          if (mode === "endless") {
-            currentSpeed = Math.min(585, BASE_SPEED + distance * 0.0065);
-          }
-
-          const prevY = player.y;
-          distance += currentSpeed * dt;
-
-          // Hold-to-auto-hop on ground
-          if (jumpHeld && player.onGround) {
-            handleSpaceJump(false);
-          }
-
-          // Apply gravity
-          player.vy += GRAVITY * dt;
-          player.y += player.vy * dt;
-
-          // Cube rotation in air vs 90-deg snap on ground
-          if (!player.onGround) {
-            player.angle += 6.7 * dt;
-          } else {
-            const nearest90 = Math.round(player.angle / (Math.PI / 2)) * (Math.PI / 2);
-            player.angle += (nearest90 - player.angle) * Math.min(1, dt * 24);
-          }
-
-          // Trail history
-          player.trail.push({ x: player.x + player.size * 0.5, y: player.y + player.size * 0.5, alpha: 0.55 });
-          if (player.trail.length > 14) player.trail.shift();
-          for (const t of player.trail) {
-            t.x -= currentSpeed * dt * 0.65;
-            t.alpha *= 0.9;
-          }
-
-          // Ground contact check
-          let landedSurfaceY = null;
-          if (player.y + player.size >= groundY) {
-            landedSurfaceY = groundY;
-          }
-
-          // Player world hitboxes (forgiving spike hitbox just like real GD)
-          const pLeft = distance + player.x + 4;
-          const pRight = distance + player.x + player.size - 4;
-          const pTop = player.y + 4;
-          const pBottom = player.y + player.size;
-
-          for (const ob of obstacles) {
-            if (ob.type === "orb") continue;
-            const oLeft = ob.x;
-            const oRight = ob.x + ob.w;
-            const oTop = ob.y;
-            const oBottom = ob.y + ob.h;
-
-            if (ob.type === "pad") {
-              if (pRight > oLeft && pLeft < oRight && pBottom >= oTop && pTop <= oBottom) {
-                player.vy = PAD_VEL;
-                player.onGround = false;
-                player.scaleX = 0.78;
-                player.scaleY = 1.26;
-                playPadOrOrbSfx(false);
-                spawnSparks(player.x + player.size * 0.5, groundY, 12, "#facc15");
-              }
-              continue;
-            }
-
-            if (ob.type === "spike") {
-              // Inner triangular forgiving hitbox
-              const sLeft = oLeft + ob.w * 0.28;
-              const sRight = oRight - ob.w * 0.28;
-              const sTop = oTop + ob.h * 0.26;
-              const sBottom = oBottom - 3;
-              if (pRight > sLeft && pLeft < sRight && pBottom > sTop && pTop < sBottom) {
-                triggerCrash();
-                return;
-              }
-              continue;
-            }
-
-            if (ob.type === "block") {
-              if (pRight > oLeft && pLeft < oRight && pBottom > oTop && pTop < oBottom) {
-                const prevBottom = prevY + player.size;
-                // Safe top landing tolerance
-                if (prevBottom <= oTop + 16 && player.vy >= 0) {
-                  if (landedSurfaceY === null || oTop < landedSurfaceY) {
-                    landedSurfaceY = oTop;
-                  }
-                } else {
-                  triggerCrash();
-                  return;
-                }
-              }
-            }
-          }
-
-          if (landedSurfaceY !== null) {
-            if (!player.onGround && player.vy > 260) {
-              player.scaleX = 1.18;
-              player.scaleY = 0.84;
-              spawnSparks(player.x + 6, landedSurfaceY, 4, "#e2e8f0");
-            }
-            player.y = landedSurfaceY - player.size;
-            player.vy = 0;
-            player.onGround = true;
-          } else {
-            player.onGround = false;
-          }
-
-          // Collect Stars
-          const cX = distance + player.x + player.size * 0.5;
-          const cY = player.y + player.size * 0.5;
-          for (const star of collectibles) {
-            if (!star.collected && Math.hypot(cX - star.x, cY - star.y) < star.r + 20) {
-              star.collected = true;
-              starsCollected++;
-              playStarSfx();
-              spawnSparks(star.x - distance, star.y, 12, "#facc15");
-              popups.push({ x: star.x - distance, y: star.y - 10, text: "+1 ★", life: 0.75 });
-            }
-          }
-
-          // Endless spawning & cleanup
-          if (mode === "endless") {
-            while (endlessSpawnX < distance + viewW + 600) {
-              spawnEndlessChunk();
-            }
-            obstacles = obstacles.filter((o) => (o.x + (o.w || 30)) > distance - 200);
-            collectibles = collectibles.filter((s) => !s.collected && s.x > distance - 200);
-          } else if (distance >= levelEndX) {
-            triggerVictory();
-            return;
-          }
-
-          updateHud();
-        };
-
-        /* =========================================================
-           CANVAS RENDERING (GEOMETRY DASH VISUAL STYLE)
-        ========================================================= */
-        const drawStarShape = (cx, cy, spikes, outerR, innerR) => {
-          let rot = (Math.PI / 2) * 3;
-          const step = Math.PI / spikes;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy - outerR);
-          for (let i = 0; i < spikes; i++) {
-            ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
-            rot += step;
-            ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
-            rot += step;
-          }
-          ctx.closePath();
-        };
-
-        const renderGame = () => {
-          ctx.save();
-          if (screenShake > 0.5) {
-            ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
-          }
-
-          const phaseIndex = Math.floor(distance / 2400) % BG_PHASES.length;
-          const phase = BG_PHASES[phaseIndex];
-
-          // 1. Deep Gradient Sky Backdrop
-          const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
-          skyGrad.addColorStop(0, phase.top);
-          skyGrad.addColorStop(1, phase.bottom);
-          ctx.fillStyle = skyGrad;
-          ctx.fillRect(0, 0, viewW, groundY);
-
-          // Beat-reactive ambient pulse
-          if (beatPulse > 0.01) {
-            ctx.fillStyle = phase.pulse;
-            ctx.globalAlpha = beatPulse;
-            ctx.fillRect(0, 0, viewW, groundY);
-            ctx.globalAlpha = 1;
-          }
-
-          // 2. Parallax Geometric Background Squares (Authentic GD Style)
-          const bgTile = 96;
-          const bgOffset = -(distance * 0.22) % bgTile;
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
-          ctx.lineWidth = 1.5;
-          for (let x = bgOffset - bgTile; x < viewW + bgTile; x += bgTile) {
-            for (let y = 18; y < groundY - 20; y += bgTile) {
-              ctx.strokeRect(x + 8, y + 8, bgTile - 16, bgTile - 16);
-              ctx.strokeRect(x + 24, y + 24, bgTile - 48, bgTile - 48);
-            }
-          }
-
-          // 3. Level Progress Bar at Top of Canvas
-          if (mode === "level") {
-            const barW = Math.min(340, viewW * 0.48);
-            const barH = 8;
-            const barX = (viewW - barW) * 0.5;
-            const barY = 16;
-            const pct = Math.min(1, Math.max(0, distance / levelEndX));
-
-            ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
-            ctx.beginPath();
-            ctx.roundRect(barX, barY, barW, barH, 999);
-            ctx.fill();
-
-            ctx.fillStyle = "#4ade80";
-            ctx.beginPath();
-            ctx.roundRect(barX, barY, Math.max(8, barW * pct), barH, 999);
-            ctx.fill();
-
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-
-          // 4. Finish Portal Gate in Level Mode
-          if (mode === "level") {
-            const portalX = levelEndX - distance;
-            if (portalX > -80 && portalX < viewW + 120) {
-              const pGrad = ctx.createLinearGradient(portalX, groundY - 170, portalX + 36, groundY);
-              pGrad.addColorStop(0, "#38bdf8");
-              pGrad.addColorStop(0.5, "#a855f7");
-              pGrad.addColorStop(1, "#4ade80");
-              ctx.fillStyle = pGrad;
-              ctx.beginPath();
-              ctx.roundRect(portalX, groundY - 175, 32, 175, 16);
-              ctx.fill();
-              ctx.strokeStyle = "#ffffff";
-              ctx.lineWidth = 2.5;
-              ctx.stroke();
-            }
-          }
-
-          // 5. Render Obstacles (Blocks, Spikes, Pads, Orbs)
-          for (const ob of obstacles) {
-            const sx = ob.x - distance;
-            if (sx > viewW + 90 || sx + (ob.w || 40) < -90) continue;
-
-            if (ob.type === "block") {
-              ctx.fillStyle = "#090d16";
-              ctx.fillRect(sx, ob.y, ob.w, ob.h);
-              ctx.strokeStyle = "#ffffff";
-              ctx.lineWidth = 2;
-              ctx.strokeRect(sx + 1, ob.y + 1, ob.w - 2, ob.h - 2);
-
-              // Inner neon bevel grid
-              ctx.strokeStyle = phase.line;
-              ctx.lineWidth = 1.2;
-              ctx.strokeRect(sx + 6, ob.y + 6, ob.w - 12, ob.h - 12);
-            } else if (ob.type === "spike") {
-              ctx.beginPath();
-              ctx.moveTo(sx + ob.w * 0.5, ob.y + 2);
-              ctx.lineTo(sx + ob.w - 2, ob.y + ob.h);
-              ctx.lineTo(sx + 2, ob.y + ob.h);
-              ctx.closePath();
-              ctx.fillStyle = "#090d16";
-              ctx.fill();
-              ctx.strokeStyle = "#ffffff";
-              ctx.lineWidth = 2;
-              ctx.stroke();
-
-              // Inner spike highlight
-              ctx.beginPath();
-              ctx.moveTo(sx + ob.w * 0.5, ob.y + 11);
-              ctx.lineTo(sx + ob.w - 9, ob.y + ob.h - 4);
-              ctx.lineTo(sx + 9, ob.y + ob.h - 4);
-              ctx.closePath();
-              ctx.strokeStyle = "#f43f5e";
-              ctx.lineWidth = 1.2;
-              ctx.stroke();
-            } else if (ob.type === "pad") {
-              ctx.fillStyle = "#facc15";
-              ctx.beginPath();
-              ctx.roundRect(sx, ob.y, ob.w, ob.h, 5);
-              ctx.fill();
-              ctx.strokeStyle = "#ffffff";
-              ctx.lineWidth = 1.5;
-              ctx.stroke();
-            } else if (ob.type === "orb") {
-              const pulseR = ob.r + Math.sin(performance.now() * 0.01) * 2.5;
-              ctx.beginPath();
-              ctx.arc(sx, ob.y, pulseR + 5, 0, Math.PI * 2);
-              ctx.strokeStyle = ob.used ? "rgba(255,255,255,0.25)" : "rgba(250, 204, 21, 0.55)";
-              ctx.lineWidth = 2;
-              ctx.stroke();
-
-              ctx.beginPath();
-              ctx.arc(sx, ob.y, ob.r - 2, 0, Math.PI * 2);
-              ctx.fillStyle = ob.used ? "#94a3b8" : "#facc15";
-              ctx.fill();
-              ctx.strokeStyle = "#ffffff";
-              ctx.lineWidth = 2;
-              ctx.stroke();
-            }
-          }
-
-          // 6. Render Collectible Stars
-          for (const star of collectibles) {
-            if (star.collected) continue;
-            const sx = star.x - distance;
-            if (sx < -40 || sx > viewW + 40) continue;
-            const bob = Math.sin(performance.now() * 0.006 + star.x * 0.02) * 4;
-            drawStarShape(sx, star.y + bob, 5, star.r, star.r * 0.48);
-            ctx.fillStyle = "#facc15";
-            ctx.fill();
-            ctx.strokeStyle = "#ffffff";
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
-          }
-
-          // 7. Ground Floor & Scrolling Geometric Tiles
-          ctx.fillStyle = phase.ground;
-          ctx.fillRect(0, groundY, viewW, viewH - groundY);
-
-          const gTile = 48;
-          const gOffset = -(distance % gTile);
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-          ctx.lineWidth = 1.5;
-          for (let x = gOffset - gTile; x < viewW + gTile; x += gTile) {
-            ctx.strokeRect(x, groundY + 6, gTile, viewH - groundY);
-            ctx.beginPath();
-            ctx.moveTo(x, groundY + 6);
-            ctx.lineTo(x + gTile * 0.5, groundY + 26);
-            ctx.lineTo(x + gTile, groundY + 6);
-            ctx.stroke();
-          }
-
-          // Bright white ground horizon line
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(0, groundY);
-          ctx.lineTo(viewW, groundY);
-          ctx.stroke();
-
-          // 8. Player Trail & Iconic Geometry Dash Cube Face
-          const skin = SKINS[selectedSkin];
-          for (const t of player.trail) {
-            ctx.fillStyle = skin.glow;
-            ctx.globalAlpha = Math.max(0, t.alpha * 0.45);
-            ctx.fillRect(t.x - 10, t.y - 10, 20, 20);
-          }
-          ctx.globalAlpha = 1;
-
-          if (state !== "gameover") {
-            ctx.save();
-            const cx = player.x + player.size * 0.5;
-            const cy = player.y + player.size * 0.5;
-            ctx.translate(cx, cy);
-            ctx.rotate(player.angle);
-            ctx.scale(player.scaleX, player.scaleY);
-
-            const s = player.size;
-            const half = s * 0.5;
-
-            // Outer cube body
-            ctx.fillStyle = skin.primary;
-            ctx.fillRect(-half, -half, s, s);
-            ctx.strokeStyle = "#ffffff";
-            ctx.lineWidth = 2.2;
-            ctx.strokeRect(-half, -half, s, s);
-
-            // Inner trim square
-            ctx.fillStyle = skin.secondary;
-            ctx.fillRect(-half + 5, -half + 5, s - 10, s - 10);
-
-            // Classic GD Cube Eyes & Mouth
-            ctx.fillStyle = skin.outline;
-            ctx.fillRect(-8, -7, 6, 6);
-            ctx.fillRect(3, -7, 6, 6);
-            ctx.fillRect(-8, 4, 17, 5);
-
-            // Eye pupils
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(-6, -6, 2.5, 2.5);
-            ctx.fillRect(5, -6, 2.5, 2.5);
-
-            ctx.restore();
-          }
-
-          // 9. Shatter Particles & Score Popups
-          for (const p of particles) {
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
-            ctx.restore();
-          }
-
-          ctx.font = "600 14px 'JetBrains Mono', monospace";
-          ctx.textAlign = "center";
-          for (const pop of popups) {
-            ctx.fillStyle = `rgba(250, 204, 21, ${Math.max(0, pop.life)})`;
-            ctx.fillText(pop.text, pop.x, pop.y);
-          }
-
-          ctx.restore();
-        };
-
-        /* Responsive Canvas Resize */
-        const resizeCanvas = () => {
-          const rect = stage.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          viewW = Math.max(320, rect.width);
-          viewH = Math.max(260, rect.height);
-          canvas.width = Math.round(viewW * dpr);
-          canvas.height = Math.round(viewH * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          groundY = Math.round(viewH - 64);
-          player.x = viewW < 540 ? 96 : 165;
-          if (state !== "playing") {
-            player.y = groundY - player.size;
-          }
-        };
-
-        window.addEventListener("resize", resizeCanvas);
-        resizeCanvas();
-        resetRun(false);
-
-        /* Main Animation Loop */
-        const loop = (now) => {
-          if (!lastTime) lastTime = now;
-          const dt = Math.min(0.05, (now - lastTime) / 1000);
-          lastTime = now;
-          updateGame(dt);
-          renderGame();
-          requestAnimationFrame(loop);
-        };
-        requestAnimationFrame(loop);
-
-        /* UI Buttons */
-        if (startBtn) {
-          startBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            ensureAudio();
-            resetRun(true);
-          });
-        }
-
-        modeTabs.forEach((tab) => {
-          tab.addEventListener("click", (e) => {
-            e.stopPropagation();
-            mode = tab.getAttribute("data-gd-mode") || "level";
-            modeTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
-            attempts = 1;
-            state = "idle";
-            stopBeatLoop();
-            resetRun(false);
-            if (modalTag) modalTag.textContent = mode === "level" ? "Level 01 · Stereo Madness" : "Endless Dash";
-            if (modalTitle) modalTitle.textContent = mode === "level" ? "Geometry Dash" : "Endless Dash";
-            if (modalDesc) {
-              modalDesc.textContent = mode === "level"
-                ? "Press or hold Spacebar to jump over spikes, ride elevated blocks, and trigger yellow jump pads & orbs to the beat."
-                : "Speed increases steadily as you clear randomized Geometry Dash obstacle chunks. Press Spacebar to jump!";
-            }
-            if (startBtn) startBtn.innerHTML = "<span>▶ Play (or Press Spacebar)</span>";
-            if (overlay) overlay.classList.remove("is-hidden");
-          });
-        });
-
-        skinBtns.forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            selectedSkin = Number(btn.getAttribute("data-skin") || 0);
-            skinBtns.forEach((b) => b.classList.toggle("is-selected", b === btn));
-            renderGame();
-          });
-        });
-
-        /* STRICTLY SPACEBAR-ONLY JUMP CONTROL */
-        window.addEventListener("keydown", (e) => {
-          if (e.code !== "Space") return;
-          const activeTag = document.activeElement ? document.activeElement.tagName : "";
-          if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
-
-          const rect = stage.getBoundingClientRect();
-          const inView = rect.top < window.innerHeight && rect.bottom > 0;
-          if (!inView && state !== "playing") return;
-
-          e.preventDefault();
-          if (state === "idle" || state === "gameover" || state === "victory") {
-            ensureAudio();
-            resetRun(true);
-          } else if (state === "playing") {
-            const isFresh = !e.repeat;
-            jumpHeld = true;
-            handleSpaceJump(isFresh);
-          }
-        });
-
-        window.addEventListener("keyup", (e) => {
-          if (e.code === "Space") {
-            jumpHeld = false;
-          }
-        });
-      })();
-
     })();
   </script>
 
@@ -1695,7 +489,8 @@
       font-style: italic;
       font-size: 1.2em;
       color: var(--text-primary);
-      border-bottom: 1.5px solid var(--accent-emerald);
+      text-decoration: none;
+      border-bottom: none;
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
     .role-word.is-out { opacity: 0; transform: translateY(4px); }
@@ -1929,6 +724,15 @@
       z-index: 1;
       margin-bottom: clamp(2rem, 3.8vw, 3rem);
       max-width: 62ch;
+    }
+    .section-eyebrow {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
     .section-title {
       margin: 0;
@@ -2868,6 +1672,253 @@
     }
 
     /* =========================================================
+       GEOMETRY DASH MINI-GAME ("CHILL" IN DASHBOARD, ORIGINAL GD ENGINE)
+    ========================================================= */
+    .gd-shell {
+      position: relative;
+      z-index: 1;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .gd-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+      padding: 0.95rem 1.35rem;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .gd-mode-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gd-tab {
+      padding: 0.38rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .gd-tab:hover { color: var(--text-primary); }
+    .gd-tab.is-active {
+      background: var(--accent-ink);
+      color: #ffffff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .gd-stats-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .gd-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .gd-stat-pill span { color: var(--text-muted); font-weight: 500; }
+
+    .gd-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+    .gd-icon-btn:hover { background: var(--accent-ink); color: #ffffff; border-color: var(--accent-ink); }
+
+    .gd-stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      min-height: 330px;
+      max-height: 450px;
+      background: #0b0f19;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    #gd-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gd-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(11, 15, 25, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 10;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .gd-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gd-modal-card {
+      width: min(92%, 440px);
+      padding: 1.75rem 1.85rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .gd-badge-tag {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .gd-modal-title {
+      margin: 0 0 0.45rem;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .gd-modal-desc {
+      margin: 0 0 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .gd-skin-picker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .gd-skin-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 2px solid transparent;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
+    }
+    .gd-skin-btn:hover { transform: scale(1.1); }
+    .gd-skin-btn.is-selected {
+      border-color: var(--text-primary);
+      transform: scale(1.12);
+      box-shadow: var(--shadow-sm);
+    }
+    .gd-skin-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+    }
+
+    .gd-play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 100%;
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-ink);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+    }
+    .gd-play-btn:hover {
+      background: #27272a;
+      transform: translateY(-2px);
+    }
+
+    .gd-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 0.85rem 1.35rem;
+      background: var(--bg-canvas);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .gd-controls-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .kbd-key {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 1px 0 var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================
        CONTACT & FOOTER
     ========================================================= */
     .contact-inner {
@@ -3105,261 +2156,9 @@
       .paper-item { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
       .open-gallery-grid { grid-template-columns: 1fr; gap: 1.25rem; }
       .photo-trigger img { height: 260px; }
+      .gd-stage-wrap { aspect-ratio: 4 / 3; min-height: 290px; }
       .lightbox-stage { grid-template-columns: 1fr; }
       .lightbox-nav { justify-self: center; }
-    }
-
-
-    /* =========================================================
-       GEOMETRY DASH MINI-GAME (ORIGINAL PORTFOLIO NEUTRAL THEME)
-    ========================================================= */
-    .gd-shell {
-      position: relative;
-      z-index: 1;
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-    }
-
-    .gd-hud {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem 1.25rem;
-      padding: 0.95rem 1.35rem;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .gd-mode-tabs {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .gd-tab {
-      padding: 0.38rem 0.95rem;
-      border-radius: var(--radius-pill);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: all 0.2s ease;
-    }
-    .gd-tab:hover { color: var(--text-primary); }
-    .gd-tab.is-active {
-      background: var(--accent-ink);
-      color: #ffffff;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .gd-stats-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .gd-stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-    .gd-stat-pill span { color: var(--text-muted); font-weight: 500; }
-
-    .gd-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding: 0.38rem 0.85rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      transition: all 0.2s ease;
-    }
-    .gd-icon-btn:hover { background: var(--accent-ink); color: #ffffff; border-color: var(--accent-ink); }
-
-    .gd-stage-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 7;
-      min-height: 330px;
-      max-height: 450px;
-      background: #0b0f19;
-      user-select: none;
-      overflow: hidden;
-    }
-
-    #gd-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Overlay Card on Start / Crash / Clear */
-    .gd-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      background: rgba(11, 15, 25, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 10;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-    }
-    .gd-overlay.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gd-modal-card {
-      width: min(92%, 440px);
-      padding: 1.75rem 1.85rem;
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg);
-      text-align: center;
-    }
-
-    .gd-badge-tag {
-      display: inline-block;
-      margin-bottom: 0.5rem;
-      padding: 0.22rem 0.7rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .gd-modal-title {
-      margin: 0 0 0.45rem;
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .gd-modal-desc {
-      margin: 0 0 1.2rem;
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--text-secondary);
-    }
-
-    .gd-skin-picker {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .gd-skin-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 2px solid transparent;
-      display: grid;
-      place-items: center;
-      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
-    }
-    .gd-skin-btn:hover { transform: scale(1.1); }
-    .gd-skin-btn.is-selected {
-      border-color: var(--text-primary);
-      transform: scale(1.12);
-      box-shadow: var(--shadow-sm);
-    }
-    .gd-skin-swatch {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-    }
-
-    .gd-play-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      width: 100%;
-      padding: 0.8rem 1.5rem;
-      border-radius: var(--radius-pill);
-      background: var(--accent-ink);
-      color: #ffffff;
-      font-size: 0.96rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
-    }
-    .gd-play-btn:hover {
-      background: #27272a;
-      transform: translateY(-2px);
-    }
-
-    .gd-footer-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.5rem;
-      padding: 0.85rem 1.35rem;
-      background: var(--bg-canvas);
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
-    .gd-controls-hint {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .kbd-key {
-      display: inline-block;
-      padding: 0.15rem 0.55rem;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 1px 0 var(--border-strong);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    @media (max-width: 780px) {
-      .gd-stage-wrap { aspect-ratio: 4 / 3; min-height: 290px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3857,13 +2656,13 @@
       </div>
     </section>
 
-    <!-- GEOMETRY DASH MINI-GAME -->
+    <!-- PLAYGROUND / CHILL (GEOMETRY DASH ENGINE) -->
     <section id="playground" class="section section-tinted" data-glow="rgba(16, 185, 129, 0.12)" aria-labelledby="game-heading">
       <div class="container">
         <div class="section-header reveal">
           <p class="section-eyebrow">05 · Take a Break</p>
           <h2 id="game-heading" class="section-title">Geometry Dash</h2>
-          <p class="section-desc">Rhythmic arcade platformer inspired by the original — press Spacebar to leap spikes, land on solid block platforms, hit yellow jump pads &amp; orbs, and sync with the beat.</p>
+          <p class="section-desc">Rhythmic arcade platformer inspired by the original Geometry Dash — press Spacebar to jump over spikes, land on solid block platforms, trigger yellow jump pads &amp; orbs, and ride to the beat.</p>
         </div>
 
         <div class="gd-shell reveal">
@@ -3879,7 +2678,7 @@
               <div class="gd-stat-pill"><span>Attempt</span> <strong id="gd-attempt-val">#1</strong></div>
               <div class="gd-stat-pill"><span>Stars</span> <strong id="gd-stars-val">0</strong></div>
               <div class="gd-stat-pill"><span>Best</span> <strong id="gd-best-val">0%</strong></div>
-              <button type="button" class="gd-icon-btn" id="gd-sound-btn" aria-pressed="true" title="Toggle Music & SFX">🔊 SFX On</button>
+              <button type="button" class="gd-icon-btn" id="gd-sound-btn" aria-pressed="true" title="Toggle Sound Effects & Rhythm Beat">🔊 SFX On</button>
             </div>
           </div>
 
@@ -3892,14 +2691,14 @@
               <div class="gd-modal-card">
                 <span class="gd-badge-tag" id="gd-modal-tag">Attempt #1</span>
                 <h3 class="gd-modal-title" id="gd-modal-title">Geometry Dash</h3>
-                <p class="gd-modal-desc" id="gd-modal-desc">Press or hold <strong>Spacebar</strong> to jump over spikes, ride elevated blocks, and trigger yellow jump pads &amp; orbs to the beat.</p>
+                <p class="gd-modal-desc" id="gd-modal-desc">Press or hold <strong>Spacebar</strong> only to jump over spikes, land on solid block platforms, and trigger yellow jump pads &amp; orbs to the beat.</p>
 
                 <!-- Cube Icon Skin Picker -->
                 <div class="gd-skin-picker" aria-label="Choose Cube Icon">
                   <button type="button" class="gd-skin-btn is-selected" data-skin="0" title="Classic Lime & Cyan">
                     <span class="gd-skin-swatch" style="background: linear-gradient(135deg, #22c55e, #06b6d4);"></span>
                   </button>
-                  <button type="button" class="gd-skin-btn" data-skin="1" title="Solar Gold & Crimson">
+                  <button type="button" class="gd-skin-btn" data-skin="1" title="Solar Gold & Orange">
                     <span class="gd-skin-swatch" style="background: linear-gradient(135deg, #facc15, #f97316);"></span>
                   </button>
                   <button type="button" class="gd-skin-btn" data-skin="2" title="Neon Magenta & Violet">
@@ -3911,7 +2710,7 @@
                 </div>
 
                 <button type="button" class="gd-play-btn" id="gd-start-btn">
-                  <span>▶ Play (or Press Spacebar)</span>
+                  <span>▶ Start (Press Spacebar)</span>
                 </button>
               </div>
             </div>
@@ -3920,11 +2719,11 @@
           <!-- Bottom Control Guide -->
           <div class="gd-footer-bar">
             <div class="gd-controls-hint">
-              <span>Jump Control:</span>
+              <span>Control:</span>
               <span>Press or Hold <kbd class="kbd-key">Spacebar</kbd> only to Jump &amp; Trigger Orbs</span>
             </div>
             <div>
-              <span>Tip: Land cleanly on top of blocks — hitting front edges or spikes shatters your cube!</span>
+              <span>Land cleanly on top of blocks — hitting front edges or spikes shatters your cube.</span>
             </div>
           </div>
         </div>
@@ -4541,6 +3340,1103 @@
         if (e.key === "ArrowLeft") showPhoto(currentIndex - 1);
         if (e.key === "ArrowRight") showPhoto(currentIndex + 1);
       });
+
+      /* =========================================================
+         11. AUTHENTIC GEOMETRY DASH ENGINE (SPACEBAR-ONLY + WEB AUDIO SFX)
+      ========================================================= */
+      (function () {
+        const canvas = document.getElementById("gd-canvas");
+        const stage = document.getElementById("gd-stage");
+        const overlay = document.getElementById("gd-overlay");
+        const startBtn = document.getElementById("gd-start-btn");
+        const soundBtn = document.getElementById("gd-sound-btn");
+        const modalTag = document.getElementById("gd-modal-tag");
+        const modalTitle = document.getElementById("gd-modal-title");
+        const modalDesc = document.getElementById("gd-modal-desc");
+        const progressVal = document.getElementById("gd-progress-val");
+        const attemptVal = document.getElementById("gd-attempt-val");
+        const starsVal = document.getElementById("gd-stars-val");
+        const bestVal = document.getElementById("gd-best-val");
+        const modeTabs = document.querySelectorAll("[data-gd-mode]");
+        const skinBtns = document.querySelectorAll("[data-skin]");
+
+        if (!canvas || !stage) return;
+        const ctx = canvas.getContext("2d");
+
+        const SKINS = [
+          { primary: "#4ade80", secondary: "#22d3ee", outline: "#052e16", glow: "rgba(74, 222, 128, 0.45)" },
+          { primary: "#facc15", secondary: "#fb923c", outline: "#422006", glow: "rgba(250, 204, 21, 0.45)" },
+          { primary: "#f472b6", secondary: "#a78bfa", outline: "#3b0764", glow: "rgba(244, 114, 182, 0.45)" },
+          { primary: "#38bdf8", secondary: "#818cf8", outline: "#0c4a6e", glow: "rgba(56, 189, 248, 0.45)" }
+        ];
+
+        const BG_PHASES = [
+          { top: "#0c1445", bottom: "#1d4ed8", ground: "#090f33", line: "#60a5fa", pulse: "rgba(96, 165, 250, 0.16)" },
+          { top: "#2e1065", bottom: "#7e22ce", ground: "#1e0a45", line: "#c084fc", pulse: "rgba(192, 132, 252, 0.16)" },
+          { top: "#4c0519", bottom: "#be123c", ground: "#310411", line: "#fb7185", pulse: "rgba(251, 113, 133, 0.16)" },
+          { top: "#022c22", bottom: "#047857", ground: "#011c16", line: "#34d399", pulse: "rgba(52, 211, 153, 0.16)" }
+        ];
+
+        let viewW = 900;
+        let viewH = 380;
+        let groundY = 312;
+
+        let mode = "level"; // "level" | "endless"
+        let state = "idle"; // "idle" | "playing" | "gameover" | "victory"
+        let selectedSkin = 0;
+        let soundEnabled = true;
+        let attempts = 1;
+        let starsCollected = 0;
+        let bestLevelPct = Number(localStorage.getItem("gd_chill_best_pct") || 0);
+        let bestEndlessScore = Number(localStorage.getItem("gd_chill_best_endless") || 0);
+
+        const TILE = 42;
+        const BASE_SPEED = 395;
+        const GRAVITY = 2850;
+        const JUMP_VEL = -820;
+        const PAD_VEL = -1140;
+        const ORB_VEL = -840;
+
+        const player = {
+          x: 165,
+          y: 0,
+          size: 36,
+          vy: 0,
+          angle: 0,
+          onGround: true,
+          scaleX: 1,
+          scaleY: 1,
+          trail: []
+        };
+
+        let distance = 0;
+        let currentSpeed = BASE_SPEED;
+        let jumpHeld = false;
+        let beatPulse = 0;
+        let screenShake = 0;
+        let particles = [];
+        let popups = [];
+        let obstacles = [];
+        let collectibles = [];
+        let levelEndX = 9600;
+        let endlessSpawnX = 900;
+        let lastTime = 0;
+
+        /* Web Audio Synthesizer (SFX + Rhythm Track) */
+        let audioCtx = null;
+        let beatTimer = null;
+        let stepIdx = 0;
+
+        const ensureAudio = () => {
+          if (!soundEnabled) return null;
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        };
+
+        const playJumpSfx = () => {
+          const ac = ensureAudio();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        };
+
+        const playPadOrOrbSfx = (isOrb) => {
+          const ac = ensureAudio();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(isOrb ? 480 : 360, now);
+          osc.frequency.exponentialRampToValueAtTime(isOrb ? 1120 : 980, now + 0.16);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        };
+
+        const playStarSfx = () => {
+          const ac = ensureAudio();
+          if (!ac) return;
+          const now = ac.currentTime;
+          [880, 1174.66, 1396.91].forEach((freq, i) => {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + i * 0.045);
+            gain.gain.setValueAtTime(0.11, now + i * 0.045);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.14);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(now + i * 0.045);
+            osc.stop(now + i * 0.045 + 0.15);
+          });
+        };
+
+        const playCrashSfx = () => {
+          const ac = ensureAudio();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const bufferSize = Math.floor(ac.sampleRate * 0.28);
+          const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.08));
+          }
+          const noise = ac.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ac.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(1400, now);
+          filter.frequency.exponentialRampToValueAtTime(140, now + 0.26);
+
+          const nGain = ac.createGain();
+          nGain.gain.setValueAtTime(0.28, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+          noise.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(ac.destination);
+          noise.start(now);
+
+          const sub = ac.createOscillator();
+          const sGain = ac.createGain();
+          sub.type = "sawtooth";
+          sub.frequency.setValueAtTime(135, now);
+          sub.frequency.exponentialRampToValueAtTime(34, now + 0.26);
+          sGain.gain.setValueAtTime(0.22, now);
+          sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+          sub.connect(sGain);
+          sGain.connect(ac.destination);
+          sub.start(now);
+          sub.stop(now + 0.28);
+        };
+
+        const playVictorySfx = () => {
+          const ac = ensureAudio();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((freq, idx) => {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.15, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.34);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.36);
+          });
+        };
+
+        const stopBeatLoop = () => {
+          if (beatTimer) {
+            clearInterval(beatTimer);
+            beatTimer = null;
+          }
+        };
+
+        const startBeatLoop = () => {
+          stopBeatLoop();
+          if (!soundEnabled) return;
+          const ac = ensureAudio();
+          if (!ac) return;
+
+          const melody = [
+            261.63, 0, 329.63, 392.00, 523.25, 0, 392.00, 329.63,
+            293.66, 0, 349.23, 440.00, 587.33, 0, 440.00, 349.23,
+            246.94, 0, 293.66, 392.00, 493.88, 0, 392.00, 293.66,
+            261.63, 329.63, 392.00, 523.25, 659.25, 523.25, 392.00, 329.63
+          ];
+          const bass = [
+            130.81, 130.81, 130.81, 130.81, 130.81, 130.81, 130.81, 130.81,
+            146.83, 146.83, 146.83, 146.83, 146.83, 146.83, 146.83, 146.83,
+            123.47, 123.47, 123.47, 123.47, 123.47, 123.47, 123.47, 123.47,
+            130.81, 130.81, 130.81, 130.81, 196.00, 196.00, 130.81, 130.81
+          ];
+
+          stepIdx = 0;
+          beatTimer = setInterval(() => {
+            if (state !== "playing" || !soundEnabled || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const idx = stepIdx % melody.length;
+
+            if (idx % 4 === 0) {
+              beatPulse = 1;
+              const kick = audioCtx.createOscillator();
+              const kGain = audioCtx.createGain();
+              kick.type = "sine";
+              kick.frequency.setValueAtTime(145, now);
+              kick.frequency.exponentialRampToValueAtTime(42, now + 0.09);
+              kGain.gain.setValueAtTime(0.16, now);
+              kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+              kick.connect(kGain);
+              kGain.connect(audioCtx.destination);
+              kick.start(now);
+              kick.stop(now + 0.11);
+            }
+
+            if (idx % 2 === 1) {
+              const hat = audioCtx.createOscillator();
+              const hGain = audioCtx.createGain();
+              hat.type = "square";
+              hat.frequency.setValueAtTime(6200, now);
+              hGain.gain.setValueAtTime(0.022, now);
+              hGain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+              hat.connect(hGain);
+              hGain.connect(audioCtx.destination);
+              hat.start(now);
+              hat.stop(now + 0.035);
+            }
+
+            const bFreq = bass[idx];
+            if (bFreq > 0) {
+              const bOsc = audioCtx.createOscillator();
+              const bGain = audioCtx.createGain();
+              bOsc.type = "sawtooth";
+              bOsc.frequency.setValueAtTime(bFreq, now);
+              bGain.gain.setValueAtTime(0.045, now);
+              bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+              bOsc.connect(bGain);
+              bGain.connect(audioCtx.destination);
+              bOsc.start(now);
+              bOsc.stop(now + 0.1);
+            }
+
+            const mFreq = melody[idx];
+            if (mFreq > 0) {
+              const mOsc = audioCtx.createOscillator();
+              const mGain = audioCtx.createGain();
+              mOsc.type = "square";
+              mOsc.frequency.setValueAtTime(mFreq, now);
+              mGain.gain.setValueAtTime(0.05, now);
+              mGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+              mOsc.connect(mGain);
+              mGain.connect(audioCtx.destination);
+              mOsc.start(now);
+              mOsc.stop(now + 0.11);
+            }
+
+            stepIdx++;
+          }, 108);
+        };
+
+        if (soundBtn) {
+          soundBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            soundEnabled = !soundEnabled;
+            soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+            soundBtn.textContent = soundEnabled ? "🔊 SFX On" : "🔇 SFX Off";
+            if (!soundEnabled) {
+              stopBeatLoop();
+            } else if (state === "playing") {
+              startBeatLoop();
+            }
+          });
+        }
+
+        /* Level 01 & Endless Generator */
+        const buildLevel01 = () => {
+          obstacles = [];
+          collectibles = [];
+          const U = TILE;
+
+          const addSpike = (gx, gy = 0) => {
+            obstacles.push({ type: "spike", x: gx * U, y: groundY - (gy + 1) * U, w: U, h: U });
+          };
+          const addBlock = (gx, gy, gw = 1, gh = 1) => {
+            obstacles.push({ type: "block", x: gx * U, y: groundY - (gy + gh) * U, w: gw * U, h: gh * U });
+          };
+          const addPad = (gx, gy = 0) => {
+            obstacles.push({ type: "pad", x: gx * U + 6, y: groundY - gy * U - 10, w: U - 12, h: 10 });
+          };
+          const addOrb = (gx, gy) => {
+            obstacles.push({ type: "orb", x: gx * U + U * 0.5, y: groundY - gy * U - U * 0.5, r: 16, used: false });
+          };
+          const addStar = (gx, gy) => {
+            collectibles.push({ x: gx * U + U * 0.5, y: groundY - gy * U - U * 0.5, r: 13, collected: false });
+          };
+
+          addSpike(16);
+          addStar(16, 2.3);
+          addSpike(26);
+          addSpike(27);
+          addStar(26.5, 2.5);
+
+          addBlock(37, 0, 2, 1);
+          addBlock(41, 0, 2, 2);
+          addBlock(45, 0, 3, 3);
+          addStar(46, 4.2);
+          addSpike(48);
+          addSpike(49);
+          addSpike(50);
+
+          addPad(58, 0);
+          addSpike(59);
+          addSpike(60);
+          addSpike(61);
+          addBlock(63, 2, 6, 1);
+          addStar(65.5, 4.2);
+          addSpike(66, 3);
+          addBlock(72, 1, 4, 1);
+          addStar(73.5, 3.2);
+
+          addSpike(82);
+          addSpike(83);
+          addSpike(84);
+          addOrb(83.5, 2.2);
+          addBlock(87, 2, 4, 1);
+          addStar(88.5, 4.2);
+
+          addSpike(98);
+          addSpike(99);
+          addSpike(100);
+          addStar(99, 2.7);
+
+          addBlock(109, 0, 2, 1);
+          addSpike(111);
+          addSpike(112);
+          addBlock(113, 1, 2, 1);
+          addSpike(115);
+          addSpike(116);
+          addBlock(117, 2, 3, 1);
+          addStar(118, 4.2);
+          addOrb(122, 2.6);
+          addBlock(125, 2, 4, 1);
+          addStar(126.5, 4.2);
+
+          addPad(136, 0);
+          addSpike(137);
+          addSpike(138);
+          addSpike(139);
+          addSpike(140);
+          addBlock(142, 2, 5, 1);
+          addStar(144, 4.3);
+
+          addSpike(154);
+          addSpike(155);
+          addSpike(156);
+          addStar(155, 2.7);
+
+          levelEndX = 168 * U;
+        };
+
+        const spawnEndlessChunk = () => {
+          const U = TILE;
+          const pattern = Math.floor(Math.random() * 5);
+          const gx = Math.floor(endlessSpawnX / U);
+
+          if (pattern === 0) {
+            const count = Math.random() > 0.45 ? 3 : 2;
+            for (let i = 0; i < count; i++) {
+              obstacles.push({ type: "spike", x: (gx + i) * U, y: groundY - U, w: U, h: U });
+            }
+            collectibles.push({ x: (gx + 1) * U, y: groundY - U * 2.6, r: 13, collected: false });
+            endlessSpawnX += (count + 9) * U;
+          } else if (pattern === 1) {
+            obstacles.push({ type: "block", x: gx * U, y: groundY - U, w: U * 2, h: U });
+            obstacles.push({ type: "spike", x: (gx + 2) * U, y: groundY - U, w: U, h: U });
+            obstacles.push({ type: "spike", x: (gx + 3) * U, y: groundY - U, w: U, h: U });
+            obstacles.push({ type: "block", x: (gx + 4) * U, y: groundY - U * 2, w: U * 3, h: U });
+            collectibles.push({ x: (gx + 5.5) * U, y: groundY - U * 3.4, r: 13, collected: false });
+            endlessSpawnX += 14 * U;
+          } else if (pattern === 2) {
+            obstacles.push({ type: "pad", x: gx * U + 6, y: groundY - 10, w: U - 12, h: 10 });
+            for (let i = 1; i <= 4; i++) {
+              obstacles.push({ type: "spike", x: (gx + i) * U, y: groundY - U, w: U, h: U });
+            }
+            collectibles.push({ x: (gx + 2.5) * U, y: groundY - U * 3.5, r: 13, collected: false });
+            endlessSpawnX += 12 * U;
+          } else if (pattern === 3) {
+            obstacles.push({ type: "spike", x: gx * U, y: groundY - U, w: U, h: U });
+            obstacles.push({ type: "spike", x: (gx + 1) * U, y: groundY - U, w: U, h: U });
+            obstacles.push({ type: "orb", x: (gx + 1.5) * U, y: groundY - U * 2.4, r: 16, used: false });
+            obstacles.push({ type: "block", x: (gx + 4) * U, y: groundY - U * 2, w: U * 3, h: U });
+            collectibles.push({ x: (gx + 5.5) * U, y: groundY - U * 3.4, r: 13, collected: false });
+            endlessSpawnX += 14 * U;
+          } else {
+            obstacles.push({ type: "block", x: gx * U, y: groundY - U, w: U * 2, h: U });
+            obstacles.push({ type: "block", x: (gx + 5) * U, y: groundY - U * 2, w: U * 2, h: U * 2 });
+            collectibles.push({ x: (gx + 6) * U, y: groundY - U * 3.3, r: 13, collected: false });
+            endlessSpawnX += 13 * U;
+          }
+        };
+
+        const spawnExplosion = (x, y, color1, color2) => {
+          for (let i = 0; i < 34; i++) {
+            const ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.3;
+            const spd = 120 + Math.random() * 380;
+            particles.push({
+              x, y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 90,
+              size: 4 + Math.random() * 7,
+              rot: Math.random() * Math.PI,
+              vrot: (Math.random() - 0.5) * 14,
+              life: 0.55 + Math.random() * 0.35,
+              maxLife: 0.9,
+              color: i % 2 === 0 ? color1 : color2
+            });
+          }
+        };
+
+        const spawnSparks = (x, y, count, color) => {
+          for (let i = 0; i < count; i++) {
+            particles.push({
+              x, y,
+              vx: -90 - Math.random() * 140,
+              vy: -30 - Math.random() * 130,
+              size: 3 + Math.random() * 3.5,
+              rot: 0,
+              vrot: 6,
+              life: 0.25 + Math.random() * 0.18,
+              maxLife: 0.43,
+              color
+            });
+          }
+        };
+
+        const updateHud = () => {
+          if (attemptVal) attemptVal.textContent = `#${attempts}`;
+          if (starsVal) starsVal.textContent = String(starsCollected);
+          if (mode === "level") {
+            const pct = Math.min(100, Math.max(0, Math.round((distance / levelEndX) * 100)));
+            if (progressVal) progressVal.textContent = `${pct}%`;
+            if (bestVal) bestVal.textContent = `${bestLevelPct}%`;
+          } else {
+            const score = Math.floor(distance / 42);
+            if (progressVal) progressVal.textContent = `${score}m`;
+            if (bestVal) bestVal.textContent = `${bestEndlessScore}m`;
+          }
+        };
+
+        const resetRun = (autoStart = true) => {
+          distance = 0;
+          currentSpeed = BASE_SPEED;
+          player.y = groundY - player.size;
+          player.vy = 0;
+          player.angle = 0;
+          player.onGround = true;
+          player.scaleX = 1;
+          player.scaleY = 1;
+          player.trail = [];
+          particles = [];
+          popups = [];
+          screenShake = 0;
+
+          if (mode === "level") {
+            buildLevel01();
+          } else {
+            obstacles = [];
+            collectibles = [];
+            endlessSpawnX = 680;
+            for (let i = 0; i < 6; i++) spawnEndlessChunk();
+          }
+
+          updateHud();
+
+          if (autoStart) {
+            state = "playing";
+            if (overlay) overlay.classList.add("is-hidden");
+            startBeatLoop();
+          }
+        };
+
+        const triggerCrash = () => {
+          if (state !== "playing") return;
+          state = "gameover";
+          stopBeatLoop();
+          playCrashSfx();
+          screenShake = 14;
+          const skin = SKINS[selectedSkin];
+          spawnExplosion(player.x + player.size * 0.5, player.y + player.size * 0.5, skin.primary, skin.secondary);
+
+          const pct = Math.min(100, Math.max(0, Math.round((distance / levelEndX) * 100)));
+          const score = Math.floor(distance / 42);
+          if (mode === "level" && pct > bestLevelPct) {
+            bestLevelPct = pct;
+            localStorage.setItem("gd_chill_best_pct", String(bestLevelPct));
+          } else if (mode === "endless" && score > bestEndlessScore) {
+            bestEndlessScore = score;
+            localStorage.setItem("gd_chill_best_endless", String(bestEndlessScore));
+          }
+          updateHud();
+
+          setTimeout(() => {
+            if (state !== "gameover") return;
+            attempts++;
+            updateHud();
+            if (modalTag) modalTag.textContent = `Attempt #${attempts}`;
+            if (modalTitle) {
+              modalTitle.textContent = mode === "level" ? `Crashed at ${pct}%` : `Run Ended · ${score}m`;
+            }
+            if (modalDesc) {
+              modalDesc.textContent = "Press Spacebar to retry immediately — time your jumps to the beat!";
+            }
+            if (startBtn) startBtn.innerHTML = "<span>↻ Retry (Press Spacebar)</span>";
+            if (overlay) overlay.classList.remove("is-hidden");
+          }, 420);
+        };
+
+        const triggerVictory = () => {
+          if (state !== "playing") return;
+          state = "victory";
+          stopBeatLoop();
+          playVictorySfx();
+          bestLevelPct = 100;
+          localStorage.setItem("gd_chill_best_pct", "100");
+          updateHud();
+
+          const skin = SKINS[selectedSkin];
+          spawnExplosion(player.x + player.size * 0.5, player.y + player.size * 0.5, "#facc15", skin.primary);
+
+          if (modalTag) modalTag.textContent = `Level Complete · Attempt #${attempts}`;
+          if (modalTitle) modalTitle.textContent = "100% Stereo Madness Cleared!";
+          if (modalDesc) {
+            modalDesc.textContent = `You collected ${starsCollected} star${starsCollected === 1 ? "" : "s"}. Press Spacebar to play again or switch to Endless Dash.`;
+          }
+          if (startBtn) startBtn.innerHTML = "<span>▶ Play Again (Press Spacebar)</span>";
+          if (overlay) overlay.classList.remove("is-hidden");
+        };
+
+        const handleSpaceJump = (isInitialPress) => {
+          if (state !== "playing") return;
+
+          if (isInitialPress && !player.onGround) {
+            const pCenterX = distance + player.x + player.size * 0.5;
+            const pCenterY = player.y + player.size * 0.5;
+            for (const ob of obstacles) {
+              if (ob.type === "orb" && !ob.used) {
+                const dist = Math.hypot(pCenterX - ob.x, pCenterY - ob.y);
+                if (dist <= ob.r + 36) {
+                  ob.used = true;
+                  player.vy = ORB_VEL;
+                  player.onGround = false;
+                  player.scaleX = 0.82;
+                  player.scaleY = 1.22;
+                  playPadOrOrbSfx(true);
+                  spawnSparks(player.x + player.size * 0.5, player.y + player.size * 0.5, 12, "#facc15");
+                  return;
+                }
+              }
+            }
+          }
+
+          if (player.onGround) {
+            player.vy = JUMP_VEL;
+            player.onGround = false;
+            player.scaleX = 0.84;
+            player.scaleY = 1.18;
+            playJumpSfx();
+            spawnSparks(player.x + 4, player.y + player.size, 6, "#ffffff");
+          }
+        };
+
+        const updateGame = (dt) => {
+          beatPulse = Math.max(0, beatPulse - dt * 4.5);
+          screenShake = Math.max(0, screenShake - dt * 45);
+          player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 16);
+          player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 16);
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 880 * dt;
+            p.rot += p.vrot * dt;
+            p.life -= dt;
+            if (p.life <= 0) particles.splice(i, 1);
+          }
+
+          for (let i = popups.length - 1; i >= 0; i--) {
+            const pop = popups[i];
+            pop.y -= 42 * dt;
+            pop.life -= dt;
+            if (pop.life <= 0) popups.splice(i, 1);
+          }
+
+          if (state !== "playing") return;
+
+          if (mode === "endless") {
+            currentSpeed = Math.min(585, BASE_SPEED + distance * 0.0065);
+          }
+
+          const prevY = player.y;
+          distance += currentSpeed * dt;
+
+          if (jumpHeld && player.onGround) {
+            handleSpaceJump(false);
+          }
+
+          player.vy += GRAVITY * dt;
+          player.y += player.vy * dt;
+
+          if (!player.onGround) {
+            player.angle += 6.7 * dt;
+          } else {
+            const nearest90 = Math.round(player.angle / (Math.PI / 2)) * (Math.PI / 2);
+            player.angle += (nearest90 - player.angle) * Math.min(1, dt * 24);
+          }
+
+          player.trail.push({ x: player.x + player.size * 0.5, y: player.y + player.size * 0.5, alpha: 0.55 });
+          if (player.trail.length > 14) player.trail.shift();
+          for (const t of player.trail) {
+            t.x -= currentSpeed * dt * 0.65;
+            t.alpha *= 0.9;
+          }
+
+          let landedSurfaceY = null;
+          if (player.y + player.size >= groundY) {
+            landedSurfaceY = groundY;
+          }
+
+          const pLeft = distance + player.x + 4;
+          const pRight = distance + player.x + player.size - 4;
+          const pTop = player.y + 4;
+          const pBottom = player.y + player.size;
+
+          for (const ob of obstacles) {
+            if (ob.type === "orb") continue;
+            const oLeft = ob.x;
+            const oRight = ob.x + ob.w;
+            const oTop = ob.y;
+            const oBottom = ob.y + ob.h;
+
+            if (ob.type === "pad") {
+              if (pRight > oLeft && pLeft < oRight && pBottom >= oTop && pTop <= oBottom) {
+                player.vy = PAD_VEL;
+                player.onGround = false;
+                player.scaleX = 0.78;
+                player.scaleY = 1.26;
+                playPadOrOrbSfx(false);
+                spawnSparks(player.x + player.size * 0.5, groundY, 12, "#facc15");
+              }
+              continue;
+            }
+
+            if (ob.type === "spike") {
+              const sLeft = oLeft + ob.w * 0.28;
+              const sRight = oRight - ob.w * 0.28;
+              const sTop = oTop + ob.h * 0.26;
+              const sBottom = oBottom - 3;
+              if (pRight > sLeft && pLeft < sRight && pBottom > sTop && pTop < sBottom) {
+                triggerCrash();
+                return;
+              }
+              continue;
+            }
+
+            if (ob.type === "block") {
+              if (pRight > oLeft && pLeft < oRight && pBottom > oTop && pTop < oBottom) {
+                const prevBottom = prevY + player.size;
+                if (prevBottom <= oTop + 16 && player.vy >= 0) {
+                  if (landedSurfaceY === null || oTop < landedSurfaceY) {
+                    landedSurfaceY = oTop;
+                  }
+                } else {
+                  triggerCrash();
+                  return;
+                }
+              }
+            }
+          }
+
+          if (landedSurfaceY !== null) {
+            if (!player.onGround && player.vy > 260) {
+              player.scaleX = 1.18;
+              player.scaleY = 0.84;
+              spawnSparks(player.x + 6, landedSurfaceY, 4, "#e2e8f0");
+            }
+            player.y = landedSurfaceY - player.size;
+            player.vy = 0;
+            player.onGround = true;
+          } else {
+            player.onGround = false;
+          }
+
+          const cX = distance + player.x + player.size * 0.5;
+          const cY = player.y + player.size * 0.5;
+          for (const star of collectibles) {
+            if (!star.collected && Math.hypot(cX - star.x, cY - star.y) < star.r + 20) {
+              star.collected = true;
+              starsCollected++;
+              playStarSfx();
+              spawnSparks(star.x - distance, star.y, 12, "#facc15");
+              popups.push({ x: star.x - distance, y: star.y - 10, text: "+1 ★", life: 0.75 });
+            }
+          }
+
+          if (mode === "endless") {
+            while (endlessSpawnX < distance + viewW + 600) {
+              spawnEndlessChunk();
+            }
+            obstacles = obstacles.filter((o) => (o.x + (o.w || 30)) > distance - 200);
+            collectibles = collectibles.filter((s) => !s.collected && s.x > distance - 200);
+          } else if (distance >= levelEndX) {
+            triggerVictory();
+            return;
+          }
+
+          updateHud();
+        };
+
+        const drawStarShape = (cx, cy, spikes, outerR, innerR) => {
+          let rot = (Math.PI / 2) * 3;
+          const step = Math.PI / spikes;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - outerR);
+          for (let i = 0; i < spikes; i++) {
+            ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+            rot += step;
+            ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+            rot += step;
+          }
+          ctx.closePath();
+        };
+
+        const renderGame = () => {
+          ctx.save();
+          if (screenShake > 0.5) {
+            ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+          }
+
+          const phaseIndex = Math.floor(distance / 2400) % BG_PHASES.length;
+          const phase = BG_PHASES[phaseIndex];
+
+          const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+          skyGrad.addColorStop(0, phase.top);
+          skyGrad.addColorStop(1, phase.bottom);
+          ctx.fillStyle = skyGrad;
+          ctx.fillRect(0, 0, viewW, groundY);
+
+          if (beatPulse > 0.01) {
+            ctx.fillStyle = phase.pulse;
+            ctx.globalAlpha = beatPulse;
+            ctx.fillRect(0, 0, viewW, groundY);
+            ctx.globalAlpha = 1;
+          }
+
+          const bgTile = 96;
+          const bgOffset = -(distance * 0.22) % bgTile;
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
+          ctx.lineWidth = 1.5;
+          for (let x = bgOffset - bgTile; x < viewW + bgTile; x += bgTile) {
+            for (let y = 18; y < groundY - 20; y += bgTile) {
+              ctx.strokeRect(x + 8, y + 8, bgTile - 16, bgTile - 16);
+              ctx.strokeRect(x + 24, y + 24, bgTile - 48, bgTile - 48);
+            }
+          }
+
+          if (mode === "level") {
+            const barW = Math.min(340, viewW * 0.48);
+            const barH = 8;
+            const barX = (viewW - barW) * 0.5;
+            const barY = 16;
+            const pct = Math.min(1, Math.max(0, distance / levelEndX));
+
+            ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+            ctx.beginPath();
+            ctx.roundRect(barX, barY, barW, barH, 999);
+            ctx.fill();
+
+            ctx.fillStyle = "#4ade80";
+            ctx.beginPath();
+            ctx.roundRect(barX, barY, Math.max(8, barW * pct), barH, 999);
+            ctx.fill();
+
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          if (mode === "level") {
+            const portalX = levelEndX - distance;
+            if (portalX > -80 && portalX < viewW + 120) {
+              const pGrad = ctx.createLinearGradient(portalX, groundY - 170, portalX + 36, groundY);
+              pGrad.addColorStop(0, "#38bdf8");
+              pGrad.addColorStop(0.5, "#a855f7");
+              pGrad.addColorStop(1, "#4ade80");
+              ctx.fillStyle = pGrad;
+              ctx.beginPath();
+              ctx.roundRect(portalX, groundY - 175, 32, 175, 16);
+              ctx.fill();
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 2.5;
+              ctx.stroke();
+            }
+          }
+
+          for (const ob of obstacles) {
+            const sx = ob.x - distance;
+            if (sx > viewW + 90 || sx + (ob.w || 40) < -90) continue;
+
+            if (ob.type === "block") {
+              ctx.fillStyle = "#090d16";
+              ctx.fillRect(sx, ob.y, ob.w, ob.h);
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 2;
+              ctx.strokeRect(sx + 1, ob.y + 1, ob.w - 2, ob.h - 2);
+
+              ctx.strokeStyle = phase.line;
+              ctx.lineWidth = 1.2;
+              ctx.strokeRect(sx + 6, ob.y + 6, ob.w - 12, ob.h - 12);
+            } else if (ob.type === "spike") {
+              ctx.beginPath();
+              ctx.moveTo(sx + ob.w * 0.5, ob.y + 2);
+              ctx.lineTo(sx + ob.w - 2, ob.y + ob.h);
+              ctx.lineTo(sx + 2, ob.y + ob.h);
+              ctx.closePath();
+              ctx.fillStyle = "#090d16";
+              ctx.fill();
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 2;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.moveTo(sx + ob.w * 0.5, ob.y + 11);
+              ctx.lineTo(sx + ob.w - 9, ob.y + ob.h - 4);
+              ctx.lineTo(sx + 9, ob.y + ob.h - 4);
+              ctx.closePath();
+              ctx.strokeStyle = "#f43f5e";
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+            } else if (ob.type === "pad") {
+              ctx.fillStyle = "#facc15";
+              ctx.beginPath();
+              ctx.roundRect(sx, ob.y, ob.w, ob.h, 5);
+              ctx.fill();
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+            } else if (ob.type === "orb") {
+              const pulseR = ob.r + Math.sin(performance.now() * 0.01) * 2.5;
+              ctx.beginPath();
+              ctx.arc(sx, ob.y, pulseR + 5, 0, Math.PI * 2);
+              ctx.strokeStyle = ob.used ? "rgba(255,255,255,0.25)" : "rgba(250, 204, 21, 0.55)";
+              ctx.lineWidth = 2;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(sx, ob.y, ob.r - 2, 0, Math.PI * 2);
+              ctx.fillStyle = ob.used ? "#94a3b8" : "#facc15";
+              ctx.fill();
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            }
+          }
+
+          for (const star of collectibles) {
+            if (star.collected) continue;
+            const sx = star.x - distance;
+            if (sx < -40 || sx > viewW + 40) continue;
+            const bob = Math.sin(performance.now() * 0.006 + star.x * 0.02) * 4;
+            drawStarShape(sx, star.y + bob, 5, star.r, star.r * 0.48);
+            ctx.fillStyle = "#facc15";
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = phase.ground;
+          ctx.fillRect(0, groundY, viewW, viewH - groundY);
+
+          const gTile = 48;
+          const gOffset = -(distance % gTile);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+          ctx.lineWidth = 1.5;
+          for (let x = gOffset - gTile; x < viewW + gTile; x += gTile) {
+            ctx.strokeRect(x, groundY + 6, gTile, viewH - groundY);
+            ctx.beginPath();
+            ctx.moveTo(x, groundY + 6);
+            ctx.lineTo(x + gTile * 0.5, groundY + 26);
+            ctx.lineTo(x + gTile, groundY + 6);
+            ctx.stroke();
+          }
+
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, groundY);
+          ctx.lineTo(viewW, groundY);
+          ctx.stroke();
+
+          const skin = SKINS[selectedSkin];
+          for (const t of player.trail) {
+            ctx.fillStyle = skin.glow;
+            ctx.globalAlpha = Math.max(0, t.alpha * 0.45);
+            ctx.fillRect(t.x - 10, t.y - 10, 20, 20);
+          }
+          ctx.globalAlpha = 1;
+
+          if (state !== "gameover") {
+            ctx.save();
+            const cx = player.x + player.size * 0.5;
+            const cy = player.y + player.size * 0.5;
+            ctx.translate(cx, cy);
+            ctx.rotate(player.angle);
+            ctx.scale(player.scaleX, player.scaleY);
+
+            const s = player.size;
+            const half = s * 0.5;
+
+            ctx.fillStyle = skin.primary;
+            ctx.fillRect(-half, -half, s, s);
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2.2;
+            ctx.strokeRect(-half, -half, s, s);
+
+            ctx.fillStyle = skin.secondary;
+            ctx.fillRect(-half + 5, -half + 5, s - 10, s - 10);
+
+            ctx.fillStyle = skin.outline;
+            ctx.fillRect(-8, -7, 6, 6);
+            ctx.fillRect(3, -7, 6, 6);
+            ctx.fillRect(-8, 4, 17, 5);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(-6, -6, 2.5, 2.5);
+            ctx.fillRect(5, -6, 2.5, 2.5);
+
+            ctx.restore();
+          }
+
+          for (const p of particles) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
+            ctx.restore();
+          }
+
+          ctx.font = "600 14px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          for (const pop of popups) {
+            ctx.fillStyle = `rgba(250, 204, 21, ${Math.max(0, pop.life)})`;
+            ctx.fillText(pop.text, pop.x, pop.y);
+          }
+
+          ctx.restore();
+        };
+
+        const resizeCanvas = () => {
+          const rect = stage.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          viewW = Math.max(320, rect.width);
+          viewH = Math.max(260, rect.height);
+          canvas.width = Math.round(viewW * dpr);
+          canvas.height = Math.round(viewH * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          groundY = Math.round(viewH - 64);
+          player.x = viewW < 540 ? 96 : 165;
+          if (state !== "playing") {
+            player.y = groundY - player.size;
+          }
+        };
+
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+        resetRun(false);
+
+        const loop = (now) => {
+          if (!lastTime) lastTime = now;
+          const dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+          updateGame(dt);
+          renderGame();
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+
+        if (startBtn) {
+          startBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            ensureAudio();
+            resetRun(true);
+          });
+        }
+
+        modeTabs.forEach((tab) => {
+          tab.addEventListener("click", (e) => {
+            e.stopPropagation();
+            mode = tab.getAttribute("data-gd-mode") || "level";
+            modeTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+            attempts = 1;
+            state = "idle";
+            stopBeatLoop();
+            resetRun(false);
+            if (modalTag) modalTag.textContent = mode === "level" ? "Level 01 · Stereo Madness" : "Endless Dash";
+            if (modalTitle) modalTitle.textContent = mode === "level" ? "Geometry Dash" : "Endless Dash";
+            if (modalDesc) {
+              modalDesc.textContent = mode === "level"
+                ? "Press or hold Spacebar only to jump over spikes, land on solid block platforms, and trigger yellow jump pads & orbs to the beat."
+                : "Speed increases steadily as you clear randomized Geometry Dash obstacle chunks. Press Spacebar to jump!";
+            }
+            if (startBtn) startBtn.innerHTML = "<span>▶ Start (Press Spacebar)</span>";
+            if (overlay) overlay.classList.remove("is-hidden");
+          });
+        });
+
+        skinBtns.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            selectedSkin = Number(btn.getAttribute("data-skin") || 0);
+            skinBtns.forEach((b) => b.classList.toggle("is-selected", b === btn));
+            renderGame();
+          });
+        });
+
+        /* STRICTLY SPACEBAR-ONLY JUMP CONTROL */
+        window.addEventListener("keydown", (e) => {
+          if (e.code !== "Space") return;
+          const activeTag = document.activeElement ? document.activeElement.tagName : "";
+          if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+
+          const rect = stage.getBoundingClientRect();
+          const inView = rect.top < window.innerHeight && rect.bottom > 0;
+          if (!inView && state !== "playing") return;
+
+          e.preventDefault();
+          if (state === "idle" || state === "gameover" || state === "victory") {
+            ensureAudio();
+            resetRun(true);
+          } else if (state === "playing") {
+            const isFresh = !e.repeat;
+            jumpHeld = true;
+            handleSpaceJump(isFresh);
+          }
+        });
+
+        window.addEventListener("keyup", (e) => {
+          if (e.code === "Space") {
+            jumpHeld = false;
+          }
+        });
+      })();
     })();
   </script>
 </body>
