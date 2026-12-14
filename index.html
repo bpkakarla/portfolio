@@ -1671,9 +1671,8 @@
       filter: contrast(1.08) saturate(1.18) brightness(1.03);
     }
 
-
     /* =========================================================
-       GEOMETRY DASH MINI-GAME ("CHILL" SECTION UPGRADE)
+       GEOMETRY DASH MINI-GAME ("CHILL" IN DASHBOARD, ORIGINAL GD ENGINE)
     ========================================================= */
     .gd-shell {
       position: relative;
@@ -1691,7 +1690,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem 1rem;
-      padding: 0.85rem 1.25rem;
+      padding: 0.9rem 1.35rem;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -1706,21 +1705,20 @@
     .gd-lvl-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
-      padding: 0.4rem 0.8rem;
+      gap: 0.38rem;
+      padding: 0.38rem 0.82rem;
       border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-secondary);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      transition: transform 0.18s var(--ease-spring), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: all 0.2s ease;
     }
-    .gd-lvl-btn:hover:not(.is-locked) {
+    .gd-lvl-btn:hover:not(:disabled) {
       color: var(--text-primary);
       border-color: var(--border-strong);
-      transform: translateY(-1px);
     }
     .gd-lvl-btn.is-active {
       background: var(--accent-ink);
@@ -1728,14 +1726,22 @@
       border-color: var(--accent-ink);
       box-shadow: var(--shadow-xs);
     }
-    .gd-lvl-btn.is-locked {
-      opacity: 0.56;
+    .gd-lvl-btn.is-locked,
+    .gd-lvl-btn:disabled {
+      opacity: 0.58;
       cursor: not-allowed;
       background: var(--bg-canvas);
+      color: var(--text-muted);
     }
-    .gd-lvl-meta {
+    .gd-lvl-badge {
       font-size: 0.68rem;
-      opacity: 0.85;
+      padding: 0.06rem 0.42rem;
+      border-radius: var(--radius-pill);
+      background: rgba(17, 24, 39, 0.08);
+    }
+    .gd-lvl-btn.is-active .gd-lvl-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
     }
 
     .gd-stats-group {
@@ -1748,8 +1754,8 @@
     .gd-stat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.34rem 0.78rem;
+      gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
       border-radius: var(--radius-pill);
       background: var(--bg-canvas);
       border: 1px solid var(--border-subtle);
@@ -1765,7 +1771,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      padding: 0.36rem 0.8rem;
+      padding: 0.38rem 0.85rem;
       border-radius: var(--radius-pill);
       background: var(--bg-subtle);
       border: 1px solid var(--border-strong);
@@ -1790,7 +1796,6 @@
       max-height: 460px;
       background: #0b0f19;
       user-select: none;
-      -webkit-user-select: none;
       touch-action: manipulation;
       overflow: hidden;
     }
@@ -1799,7 +1804,6 @@
       display: block;
       width: 100%;
       height: 100%;
-      cursor: pointer;
     }
 
     .gd-overlay {
@@ -1809,11 +1813,11 @@
       align-items: center;
       justify-content: center;
       padding: 1.15rem;
-      background: rgba(11, 15, 25, 0.74);
+      background: rgba(11, 15, 25, 0.72);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 10;
-      transition: opacity 0.22s ease, visibility 0.22s ease;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
     .gd-overlay.is-hidden {
       opacity: 0;
@@ -1823,7 +1827,9 @@
 
     .gd-modal-card {
       width: min(94%, 460px);
-      padding: 1.55rem 1.7rem;
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 1.6rem 1.7rem;
       border-radius: var(--radius-lg);
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -1834,13 +1840,13 @@
     .gd-badge-tag {
       display: inline-block;
       margin-bottom: 0.45rem;
-      padding: 0.2rem 0.68rem;
+      padding: 0.22rem 0.72rem;
       border-radius: var(--radius-pill);
       background: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       font-family: var(--font-mono);
-      font-size: 0.69rem;
+      font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -1848,113 +1854,77 @@
 
     .gd-modal-title {
       margin: 0 0 0.4rem;
-      font-size: 1.48rem;
+      font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
     }
 
     .gd-modal-desc {
-      margin: 0 0 1.15rem;
+      margin: 0 0 1.1rem;
       font-size: 0.88rem;
-      line-height: 1.52;
+      line-height: 1.55;
       color: var(--text-secondary);
     }
 
-    .gd-settings-panel {
-      display: none;
-      margin-bottom: 1.2rem;
-      padding: 1rem;
+    .gd-settings-box {
+      margin: 0 0 1.25rem;
+      padding: 0.95rem 1rem;
       border-radius: var(--radius-md);
-      background: var(--bg-canvas);
+      background: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
       text-align: left;
     }
-    .gd-settings-panel.is-open { display: block; }
+    .gd-settings-box[hidden] { display: none; }
 
-    .gd-setting-row {
-      margin-bottom: 0.85rem;
-    }
-    .gd-setting-row:last-child { margin-bottom: 0; }
-
-    .gd-setting-label {
+    .gd-settings-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .gd-settings-row:last-child { margin-bottom: 0; }
+
+    .gd-settings-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 0.45rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      color: var(--text-primary);
     }
 
     .gd-color-swatches {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
-    .gd-color-chip {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+    .gd-swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       border: 2px solid rgba(17, 24, 39, 0.16);
       transition: transform 0.18s var(--ease-spring), border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .gd-color-chip:hover { transform: scale(1.08); }
-    .gd-color-chip.is-selected {
+    .gd-swatch-btn:hover { transform: scale(1.12); }
+    .gd-swatch-btn.is-selected {
       border-color: var(--text-primary);
+      transform: scale(1.14);
       box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--text-primary);
-      transform: scale(1.08);
-    }
-
-    .gd-custom-color-input {
-      width: 30px;
-      height: 28px;
-      padding: 0;
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .gd-preview-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-top: 0.5rem;
-      border-top: 1px dashed var(--border-strong);
-    }
-
-    .gd-preview-canvas {
-      width: 54px;
-      height: 54px;
-      border-radius: 10px;
-      background: #0f172a;
-      border: 1px solid var(--border-strong);
-    }
-
-    .gd-modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
     }
 
     .gd-play-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       width: 100%;
-      padding: 0.78rem 1.45rem;
+      padding: 0.8rem 1.5rem;
       border-radius: var(--radius-pill);
       background: var(--accent-ink);
       color: #ffffff;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 600;
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
@@ -1964,36 +1934,16 @@
       transform: translateY(-2px);
     }
 
-    .gd-secondary-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      width: 100%;
-      padding: 0.62rem 1.2rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      transition: background-color 0.2s ease, transform 0.18s ease;
-    }
-    .gd-secondary-btn:hover {
-      background: #e5e7eb;
-    }
-
     .gd-footer-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem 1.25rem;
-      padding: 0.8rem 1.25rem;
+      gap: 0.75rem 1.5rem;
+      padding: 0.85rem 1.35rem;
       background: var(--bg-canvas);
       border-top: 1px solid var(--border-subtle);
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
     }
 
@@ -2001,18 +1951,18 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
     .kbd-key {
       display: inline-block;
-      padding: 0.14rem 0.5rem;
+      padding: 0.15rem 0.55rem;
       border-radius: 6px;
       background: #ffffff;
       border: 1px solid var(--border-strong);
       box-shadow: 0 1px 0 var(--border-strong);
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -2255,7 +2205,8 @@
       .paper-item { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
       .open-gallery-grid { grid-template-columns: 1fr; gap: 1.25rem; }
       .photo-trigger img { height: 260px; }
-      .gd-stage-wrap { aspect-ratio: 4 / 3; min-height: 290px; }
+      .gd-stage-wrap { aspect-ratio: 4 / 3; min-height: 310px; }
+      .gd-settings-row { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
       .lightbox-stage { grid-template-columns: 1fr; }
       .lightbox-nav { justify-self: center; }
     }
@@ -2761,20 +2712,37 @@
         <div class="section-header reveal">
           <p class="section-eyebrow">05 · Take a Break</p>
           <h2 id="game-heading" class="section-title">Geometry Dash</h2>
-          <p class="section-desc">Classic Geometry Dash physics &amp; pace — tap/click, press <strong>Spacebar</strong> or <strong>Up Arrow</strong> (hold to auto-jump) over spikes, land on solid blocks, and clear each level to unlock the next.</p>
+          <p class="section-desc">Authentic rhythmic platformer — jump over spikes, land on solid block platforms, trigger yellow jump pads &amp; orbs, customize your dash colors, and clear each level to unlock the next.</p>
         </div>
 
         <div class="gd-shell reveal">
           <!-- Top Game HUD & Progressive Level Selector -->
           <div class="gd-hud">
-            <div class="gd-level-strip" id="gd-level-strip" role="group" aria-label="Geometry Dash Levels"></div>
+            <div class="gd-level-strip" id="gd-level-strip" role="group" aria-label="Select Level">
+              <button type="button" class="gd-lvl-btn is-active" data-gd-level="0">
+                <span>1. Stereo Breeze</span>
+                <span class="gd-lvl-badge" id="gd-lvl-badge-0">0%</span>
+              </button>
+              <button type="button" class="gd-lvl-btn is-locked" data-gd-level="1" disabled aria-disabled="true">
+                <span>🔒 2. Spike Rhythm</span>
+                <span class="gd-lvl-badge" id="gd-lvl-badge-1">Locked</span>
+              </button>
+              <button type="button" class="gd-lvl-btn is-locked" data-gd-level="2" disabled aria-disabled="true">
+                <span>🔒 3. Pillar Rush</span>
+                <span class="gd-lvl-badge" id="gd-lvl-badge-2">Locked</span>
+              </button>
+              <button type="button" class="gd-lvl-btn is-locked" data-gd-level="3" disabled aria-disabled="true">
+                <span>🔒 4. Precision Dash</span>
+                <span class="gd-lvl-badge" id="gd-lvl-badge-3">Locked</span>
+              </button>
+            </div>
 
             <div class="gd-stats-group">
               <div class="gd-stat-pill"><span>Progress</span> <strong id="gd-progress-val">0%</strong></div>
               <div class="gd-stat-pill"><span>Attempt</span> <strong id="gd-attempt-val">#1</strong></div>
               <div class="gd-stat-pill"><span>Best</span> <strong id="gd-best-val">0%</strong></div>
-              <button type="button" class="gd-icon-btn" id="gd-settings-btn" aria-expanded="false" aria-controls="gd-settings-panel" title="Customize Dash Cube Colors">⚙ Settings</button>
-              <button type="button" class="gd-icon-btn" id="gd-sound-btn" aria-pressed="true" title="Toggle Sound Effects">🔊 SFX On</button>
+              <button type="button" class="gd-icon-btn" id="gd-settings-btn" aria-expanded="false" aria-controls="gd-settings-box">⚙️ Settings</button>
+              <button type="button" class="gd-icon-btn" id="gd-sound-btn" aria-pressed="true" title="Toggle Sound Effects & Rhythm Beat">🔊 SFX On</button>
             </div>
           </div>
 
@@ -2787,43 +2755,37 @@
               <div class="gd-modal-card">
                 <span class="gd-badge-tag" id="gd-modal-tag">Level 1 · Attempt #1</span>
                 <h3 class="gd-modal-title" id="gd-modal-title">Stereo Breeze</h3>
-                <p class="gd-modal-desc" id="gd-modal-desc">Reach 100% to unlock Level 2. Click/tap, press Spacebar, or hold Up Arrow to jump over spikes and land cleanly on solid blocks.</p>
+                <p class="gd-modal-desc" id="gd-modal-desc">Click/Tap, press Spacebar, or press Up Arrow to jump over spikes, land on solid block platforms, and trigger yellow pads &amp; orbs.</p>
 
-                <!-- Settings Drawer: Primary & Secondary Cube Colors -->
-                <div class="gd-settings-panel" id="gd-settings-panel" aria-label="Dash Color Settings">
-                  <div class="gd-setting-row">
-                    <div class="gd-setting-label">
-                      <span>Primary Color (Cube Body)</span>
-                      <span id="gd-primary-hex">#4ADE80</span>
+                <!-- Dash Color Settings Drawer -->
+                <div class="gd-settings-box" id="gd-settings-box" hidden>
+                  <div class="gd-settings-row">
+                    <span class="gd-settings-label">Primary Dash Color</span>
+                    <div class="gd-color-swatches" id="gd-primary-swatches" role="group" aria-label="Primary Dash Color">
+                      <button type="button" class="gd-swatch-btn is-selected" data-primary="#4ade80" style="background:#4ade80;" aria-label="Lime Green"></button>
+                      <button type="button" class="gd-swatch-btn" data-primary="#facc15" style="background:#facc15;" aria-label="Solar Yellow"></button>
+                      <button type="button" class="gd-swatch-btn" data-primary="#38bdf8" style="background:#38bdf8;" aria-label="Sky Cyan"></button>
+                      <button type="button" class="gd-swatch-btn" data-primary="#f472b6" style="background:#f472b6;" aria-label="Neon Pink"></button>
+                      <button type="button" class="gd-swatch-btn" data-primary="#fb923c" style="background:#fb923c;" aria-label="Sunset Orange"></button>
+                      <button type="button" class="gd-swatch-btn" data-primary="#a78bfa" style="background:#a78bfa;" aria-label="Electric Violet"></button>
                     </div>
-                    <div class="gd-color-swatches" id="gd-primary-swatches"></div>
                   </div>
-
-                  <div class="gd-setting-row">
-                    <div class="gd-setting-label">
-                      <span>Secondary Color (Inner &amp; Accents)</span>
-                      <span id="gd-secondary-hex">#22D3EE</span>
+                  <div class="gd-settings-row">
+                    <span class="gd-settings-label">Secondary Detail Color</span>
+                    <div class="gd-color-swatches" id="gd-secondary-swatches" role="group" aria-label="Secondary Detail Color">
+                      <button type="button" class="gd-swatch-btn is-selected" data-secondary="#22d3ee" style="background:#22d3ee;" aria-label="Cyan Detail"></button>
+                      <button type="button" class="gd-swatch-btn" data-secondary="#fb7185" style="background:#fb7185;" aria-label="Rose Detail"></button>
+                      <button type="button" class="gd-swatch-btn" data-secondary="#fde047" style="background:#fde047;" aria-label="Gold Detail"></button>
+                      <button type="button" class="gd-swatch-btn" data-secondary="#c084fc" style="background:#c084fc;" aria-label="Violet Detail"></button>
+                      <button type="button" class="gd-swatch-btn" data-secondary="#34d399" style="background:#34d399;" aria-label="Mint Detail"></button>
+                      <button type="button" class="gd-swatch-btn" data-secondary="#ffffff" style="background:#ffffff;" aria-label="Pure White Detail"></button>
                     </div>
-                    <div class="gd-color-swatches" id="gd-secondary-swatches"></div>
-                  </div>
-
-                  <div class="gd-preview-row">
-                    <div>
-                      <strong style="display:block;font-size:0.84rem;color:var(--text-primary);">Live Cube Preview</strong>
-                      <span style="font-size:0.76rem;color:var(--text-muted);">Saved automatically in your browser</span>
-                    </div>
-                    <canvas id="gd-preview-canvas" class="gd-preview-canvas" width="108" height="108"></canvas>
                   </div>
                 </div>
 
-                <div class="gd-modal-actions">
-                  <button type="button" class="gd-play-btn" id="gd-start-btn">
-                    <span>▶ Start Level</span>
-                  </button>
-                  <button type="button" class="gd-secondary-btn" id="gd-next-lvl-btn" hidden>
-                    <span>Next Level →</span>
-                  </button>
-                </div>
+                <button type="button" class="gd-play-btn" id="gd-start-btn">
+                  <span>▶ Start Dash</span>
+                </button>
               </div>
             </div>
           </div>
@@ -2831,15 +2793,11 @@
           <!-- Bottom Control Guide -->
           <div class="gd-footer-bar">
             <div class="gd-controls-hint">
-              <span>Jump / Hold:</span>
-              <span>Click or Tap Canvas</span>
-              <span>·</span>
-              <span><kbd class="kbd-key">Space</kbd></span>
-              <span>·</span>
-              <span><kbd class="kbd-key">↑</kbd></span>
+              <span>Controls:</span>
+              <span>Click / Tap or Hold <kbd class="kbd-key">Space</kbd> / <kbd class="kbd-key">↑</kbd> to Jump &amp; Auto-Jump</span>
             </div>
             <div>
-              <span>Clear 100% of a level to unlock the next stage.</span>
+              <span>Reach 100% on each level to unlock the next stage.</span>
             </div>
           </div>
         </div>
@@ -3458,334 +3416,83 @@
       });
 
       /* =========================================================
-         11. GEOMETRY DASH MINI-GAME (LEVELS, LOCKS, COLOR SETTINGS, WEB AUDIO)
+         11. AUTHENTIC GEOMETRY DASH ENGINE (LEVELS, COLORS, AUDIO SFX)
       ========================================================= */
       (function () {
         const canvas = document.getElementById("gd-canvas");
         const stage = document.getElementById("gd-stage");
         const overlay = document.getElementById("gd-overlay");
         const startBtn = document.getElementById("gd-start-btn");
-        const nextLvlBtn = document.getElementById("gd-next-lvl-btn");
-        const settingsBtn = document.getElementById("gd-settings-btn");
-        const settingsPanel = document.getElementById("gd-settings-panel");
         const soundBtn = document.getElementById("gd-sound-btn");
-        const levelStrip = document.getElementById("gd-level-strip");
-        const primarySwatchesEl = document.getElementById("gd-primary-swatches");
-        const secondarySwatchesEl = document.getElementById("gd-secondary-swatches");
-        const primaryHexEl = document.getElementById("gd-primary-hex");
-        const secondaryHexEl = document.getElementById("gd-secondary-hex");
-        const previewCanvas = document.getElementById("gd-preview-canvas");
-
+        const settingsBtn = document.getElementById("gd-settings-btn");
+        const settingsBox = document.getElementById("gd-settings-box");
         const modalTag = document.getElementById("gd-modal-tag");
         const modalTitle = document.getElementById("gd-modal-title");
         const modalDesc = document.getElementById("gd-modal-desc");
         const progressVal = document.getElementById("gd-progress-val");
         const attemptVal = document.getElementById("gd-attempt-val");
         const bestVal = document.getElementById("gd-best-val");
+        const lvlBtns = Array.from(document.querySelectorAll("[data-gd-level]"));
+        const primarySwatches = Array.from(document.querySelectorAll("#gd-primary-swatches .gd-swatch-btn"));
+        const secondarySwatches = Array.from(document.querySelectorAll("#gd-secondary-swatches .gd-swatch-btn"));
 
         if (!canvas || !stage) return;
         const ctx = canvas.getContext("2d");
-        const previewCtx = previewCanvas ? previewCanvas.getContext("2d") : null;
 
-        const STORAGE_KEYS = {
-          primary: "bpk_gd_primary_color_v1",
-          secondary: "bpk_gd_secondary_color_v1",
-          unlocked: "bpk_gd_unlocked_v1",
-          best: "bpk_gd_best_pcts_v1",
-          muted: "bpk_gd_muted_v1"
-        };
-
-        const COLOR_PALETTE = [
-          "#4ade80", // Lime
-          "#22d3ee", // Cyan
-          "#3b82f6", // Cobalt
-          "#a855f7", // Purple
-          "#f472b6", // Pink
-          "#f43f5e", // Rose
-          "#f97316", // Orange
-          "#facc15", // Gold
-          "#ffffff"  // White
+        const LEVEL_META = [
+          { name: "Stereo Breeze", speedMult: 1.0, lengthTiles: 162 },
+          { name: "Spike Rhythm", speedMult: 1.04, lengthTiles: 184 },
+          { name: "Pillar Rush", speedMult: 1.08, lengthTiles: 204 },
+          { name: "Precision Dash", speedMult: 1.12, lengthTiles: 224 }
         ];
 
-        const LEVELS = [
-          {
-            id: 0,
-            name: "Stereo Breeze",
-            difficulty: "Easy",
-            speed: 410,
-            lengthUnits: 128,
-            bgTop: "#0b1947",
-            bgBottom: "#1d4ed8",
-            groundColor: "#081233",
-            accent: "#60a5fa",
-            build(U, groundY) {
-              const obs = [];
-              const spike = (gx, gy = 0) => obs.push({ type: "spike", x: gx * U, y: groundY - (gy + 1) * U, w: U, h: U });
-              const block = (gx, gy, gw = 1, gh = 1) => obs.push({ type: "block", x: gx * U, y: groundY - (gy + gh) * U, w: gw * U, h: gh * U });
-              const pad = (gx, gy = 0) => obs.push({ type: "pad", x: gx * U + 6, y: groundY - gy * U - 10, w: U - 12, h: 10 });
-              const orb = (gx, gy) => obs.push({ type: "orb", x: gx * U + U * 0.5, y: groundY - gy * U - U * 0.5, r: 16, used: false });
-
-              spike(16);
-              spike(26);
-              spike(27);
-              block(36, 0, 3, 1);
-              block(41, 0, 3, 2);
-              spike(46, 2);
-              pad(54, 0);
-              spike(55);
-              spike(56);
-              spike(57);
-              block(60, 2, 5, 1);
-              spike(68);
-              spike(69);
-              orb(71, 2.2);
-              block(75, 2, 4, 1);
-              spike(85);
-              spike(86);
-              spike(87);
-              block(95, 0, 2, 1);
-              block(99, 1, 3, 1);
-              spike(105);
-              spike(106);
-              spike(107);
-              block(113, 1, 4, 1);
-              spike(120);
-              return obs;
-            }
-          },
-          {
-            id: 1,
-            name: "Spike Rhythm",
-            difficulty: "Normal",
-            speed: 445,
-            lengthUnits: 146,
-            bgTop: "#240d4f",
-            bgBottom: "#6d28d9",
-            groundColor: "#170736",
-            accent: "#c084fc",
-            build(U, groundY) {
-              const obs = [];
-              const spike = (gx, gy = 0) => obs.push({ type: "spike", x: gx * U, y: groundY - (gy + 1) * U, w: U, h: U });
-              const block = (gx, gy, gw = 1, gh = 1) => obs.push({ type: "block", x: gx * U, y: groundY - (gy + gh) * U, w: gw * U, h: gh * U });
-              const pad = (gx, gy = 0) => obs.push({ type: "pad", x: gx * U + 6, y: groundY - gy * U - 10, w: U - 12, h: 10 });
-              const orb = (gx, gy) => obs.push({ type: "orb", x: gx * U + U * 0.5, y: groundY - gy * U - U * 0.5, r: 16, used: false });
-
-              spike(15);
-              spike(16);
-              spike(25);
-              spike(26);
-              spike(27);
-              block(35, 0, 2, 1);
-              spike(37);
-              spike(38);
-              block(40, 1, 3, 1);
-              orb(45, 2.4);
-              spike(47);
-              spike(48);
-              block(51, 2, 4, 1);
-              pad(59, 0);
-              spike(60);
-              spike(61);
-              spike(62);
-              spike(63);
-              block(66, 2, 4, 1);
-              spike(68, 3);
-              spike(75);
-              spike(76);
-              block(82, 0, 2, 1);
-              block(86, 0, 2, 2);
-              block(90, 0, 2, 3);
-              spike(92, 3);
-              pad(97, 0);
-              spike(98);
-              spike(99);
-              spike(100);
-              block(103, 2, 5, 1);
-              orb(110, 2.5);
-              spike(113);
-              spike(114);
-              spike(115);
-              block(122, 1, 3, 1);
-              spike(129);
-              spike(130);
-              spike(131);
-              spike(137);
-              spike(138);
-              return obs;
-            }
-          },
-          {
-            id: 2,
-            name: "Pillar Rush",
-            difficulty: "Hard",
-            speed: 480,
-            lengthUnits: 162,
-            bgTop: "#3f071d",
-            bgBottom: "#be123c",
-            groundColor: "#260310",
-            accent: "#fb7185",
-            build(U, groundY) {
-              const obs = [];
-              const spike = (gx, gy = 0) => obs.push({ type: "spike", x: gx * U, y: groundY - (gy + 1) * U, w: U, h: U });
-              const block = (gx, gy, gw = 1, gh = 1) => obs.push({ type: "block", x: gx * U, y: groundY - (gy + gh) * U, w: gw * U, h: gh * U });
-              const pad = (gx, gy = 0) => obs.push({ type: "pad", x: gx * U + 6, y: groundY - gy * U - 10, w: U - 12, h: 10 });
-              const orb = (gx, gy) => obs.push({ type: "orb", x: gx * U + U * 0.5, y: groundY - gy * U - U * 0.5, r: 16, used: false });
-
-              spike(14);
-              spike(15);
-              spike(16);
-              block(24, 0, 2, 2);
-              spike(26);
-              spike(27);
-              block(29, 0, 2, 2);
-              orb(33, 2.5);
-              spike(35);
-              spike(36);
-              spike(37);
-              block(40, 2, 4, 1);
-              pad(47, 2);
-              spike(49);
-              spike(50);
-              spike(51);
-              block(54, 2, 4, 1);
-              spike(62);
-              spike(63);
-              spike(64);
-              block(72, 0, 2, 1);
-              block(76, 1, 2, 1);
-              block(80, 2, 3, 1);
-              spike(81, 3);
-              orb(85, 3.2);
-              spike(88);
-              spike(89);
-              spike(90);
-              block(94, 1, 4, 1);
-              pad(101, 0);
-              spike(102);
-              spike(103);
-              spike(104);
-              spike(105);
-              block(108, 2, 4, 1);
-              spike(117);
-              spike(118);
-              spike(119);
-              block(126, 0, 2, 2);
-              orb(130, 2.6);
-              spike(133);
-              spike(134);
-              spike(135);
-              block(140, 1, 4, 1);
-              spike(148);
-              spike(149);
-              spike(150);
-              spike(154);
-              spike(155);
-              return obs;
-            }
-          },
-          {
-            id: 3,
-            name: "Precision Dash",
-            difficulty: "Insane",
-            speed: 515,
-            lengthUnits: 178,
-            bgTop: "#042822",
-            bgBottom: "#0f766e",
-            groundColor: "#021714",
-            accent: "#2dd4bf",
-            build(U, groundY) {
-              const obs = [];
-              const spike = (gx, gy = 0) => obs.push({ type: "spike", x: gx * U, y: groundY - (gy + 1) * U, w: U, h: U });
-              const block = (gx, gy, gw = 1, gh = 1) => obs.push({ type: "block", x: gx * U, y: groundY - (gy + gh) * U, w: gw * U, h: gh * U });
-              const pad = (gx, gy = 0) => obs.push({ type: "pad", x: gx * U + 6, y: groundY - gy * U - 10, w: U - 12, h: 10 });
-              const orb = (gx, gy) => obs.push({ type: "orb", x: gx * U + U * 0.5, y: groundY - gy * U - U * 0.5, r: 16, used: false });
-
-              spike(14);
-              spike(15);
-              spike(16);
-              block(23, 0, 2, 1);
-              spike(25);
-              spike(26);
-              block(28, 1, 2, 1);
-              spike(30, 2);
-              orb(33, 2.8);
-              spike(36);
-              spike(37);
-              spike(38);
-              block(42, 2, 4, 1);
-              pad(49, 2);
-              spike(51);
-              spike(52);
-              spike(53);
-              spike(54);
-              block(57, 2, 4, 1);
-              spike(65);
-              spike(66);
-              spike(67);
-              block(74, 0, 2, 2);
-              orb(78, 2.7);
-              spike(81);
-              spike(82);
-              block(85, 2, 3, 1);
-              spike(93);
-              spike(94);
-              spike(95);
-              pad(101, 0);
-              spike(102);
-              spike(103);
-              spike(104);
-              spike(105);
-              block(108, 2, 4, 1);
-              spike(110, 3);
-              orb(115, 3.2);
-              spike(118);
-              spike(119);
-              spike(120);
-              block(125, 1, 3, 1);
-              spike(133);
-              spike(134);
-              spike(135);
-              block(142, 0, 2, 2);
-              spike(144);
-              spike(145);
-              block(147, 1, 3, 1);
-              orb(152, 2.8);
-              spike(155);
-              spike(156);
-              spike(157);
-              block(162, 1, 4, 1);
-              spike(170);
-              spike(171);
-              spike(172);
-              return obs;
-            }
-          }
+        const BG_PHASES = [
+          { top: "#0c1445", bottom: "#1d4ed8", ground: "#090f33", line: "#60a5fa", pulse: "rgba(96, 165, 250, 0.16)" },
+          { top: "#2e1065", bottom: "#7e22ce", ground: "#1e0a45", line: "#c084fc", pulse: "rgba(192, 132, 252, 0.16)" },
+          { top: "#4c0519", bottom: "#be123c", ground: "#310411", line: "#fb7185", pulse: "rgba(251, 113, 133, 0.16)" },
+          { top: "#022c22", bottom: "#047857", ground: "#011c16", line: "#34d399", pulse: "rgba(52, 211, 153, 0.16)" }
         ];
 
-        const loadJson = (key, fallback) => {
-          try {
-            const raw = localStorage.getItem(key);
-            return raw ? JSON.parse(raw) : fallback;
-          } catch (e) {
-            return fallback;
+        let primaryColor = localStorage.getItem("gd_primary_color") || "#4ade80";
+        let secondaryColor = localStorage.getItem("gd_secondary_color") || "#22d3ee";
+
+        let bestPcts = [];
+        let unlockedCount = 1;
+        try {
+          const savedBest = JSON.parse(localStorage.getItem("gd_best_pcts") || "[0,0,0,0]");
+          if (Array.isArray(savedBest) && savedBest.length === 4) {
+            bestPcts = savedBest.map((v) => Math.min(100, Math.max(0, Number(v) || 0)));
+          } else {
+            bestPcts = [0, 0, 0, 0];
           }
+        } catch (e) {
+          bestPcts = [0, 0, 0, 0];
+        }
+
+        const recomputeUnlocked = () => {
+          let count = 1;
+          for (let i = 0; i < LEVEL_META.length - 1; i++) {
+            if (bestPcts[i] >= 100) {
+              count = i + 2;
+            } else {
+              break;
+            }
+          }
+          unlockedCount = Math.min(LEVEL_META.length, Math.max(1, count));
         };
-
-        let primaryColor = (localStorage.getItem(STORAGE_KEYS.primary) || "#4ade80").toUpperCase();
-        let secondaryColor = (localStorage.getItem(STORAGE_KEYS.secondary) || "#22d3ee").toUpperCase();
-        let unlockedLevels = Math.min(LEVELS.length, Math.max(1, Number(localStorage.getItem(STORAGE_KEYS.unlocked) || 1)));
-        let bestPcts = loadJson(STORAGE_KEYS.best, {});
-        let soundEnabled = localStorage.getItem(STORAGE_KEYS.muted) !== "true";
-
-        let currentLevelIdx = 0;
-        let state = "idle"; // "idle" | "playing" | "gameover" | "victory"
-        let attempts = 1;
+        recomputeUnlocked();
 
         let viewW = 900;
         let viewH = 380;
         let groundY = 312;
 
+        let currentLevel = 0;
+        let state = "idle"; // "idle" | "playing" | "gameover" | "victory"
+        let soundEnabled = true;
+        let attempts = 1;
+
         const TILE = 42;
+        const BASE_SPEED = 395;
         const GRAVITY = 2850;
         const JUMP_VEL = -820;
         const PAD_VEL = -1140;
@@ -3804,15 +3511,20 @@
         };
 
         let distance = 0;
+        let currentSpeed = BASE_SPEED;
         let jumpHeld = false;
+        let beatPulse = 0;
         let screenShake = 0;
         let particles = [];
         let obstacles = [];
-        let levelEndX = 5400;
+        let levelEndX = 162 * TILE;
         let lastTime = 0;
 
-        /* Web Audio API Sound Effects */
+        /* Web Audio Synthesizer (SFX + Rhythm Track) */
         let audioCtx = null;
+        let beatTimer = null;
+        let stepIdx = 0;
+
         const ensureAudio = () => {
           if (!soundEnabled) return null;
           if (!audioCtx) {
@@ -3825,7 +3537,7 @@
           return audioCtx;
         };
 
-        const playClickSfx = () => {
+        const playUiClickSfx = () => {
           const ac = ensureAudio();
           if (!ac) return;
           const now = ac.currentTime;
@@ -3849,10 +3561,10 @@
           const osc = ac.createOscillator();
           const gain = ac.createGain();
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(250, now);
-          osc.frequency.exponentialRampToValueAtTime(660, now + 0.095);
-          gain.gain.setValueAtTime(0.15, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.115);
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
           osc.connect(gain);
           gain.connect(ac.destination);
           osc.start(now);
@@ -3866,8 +3578,8 @@
           const osc = ac.createOscillator();
           const gain = ac.createGain();
           osc.type = "sine";
-          osc.frequency.setValueAtTime(isOrb ? 480 : 350, now);
-          osc.frequency.exponentialRampToValueAtTime(isOrb ? 1140 : 980, now + 0.16);
+          osc.frequency.setValueAtTime(isOrb ? 480 : 360, now);
+          osc.frequency.exponentialRampToValueAtTime(isOrb ? 1120 : 980, now + 0.16);
           gain.gain.setValueAtTime(0.18, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
           osc.connect(gain);
@@ -3891,8 +3603,8 @@
 
           const filter = ac.createBiquadFilter();
           filter.type = "lowpass";
-          filter.frequency.setValueAtTime(1450, now);
-          filter.frequency.exponentialRampToValueAtTime(135, now + 0.26);
+          filter.frequency.setValueAtTime(1400, now);
+          filter.frequency.exponentialRampToValueAtTime(140, now + 0.26);
 
           const nGain = ac.createGain();
           nGain.gain.setValueAtTime(0.28, now);
@@ -3906,7 +3618,7 @@
           const sub = ac.createOscillator();
           const sGain = ac.createGain();
           sub.type = "sawtooth";
-          sub.frequency.setValueAtTime(140, now);
+          sub.frequency.setValueAtTime(135, now);
           sub.frequency.exponentialRampToValueAtTime(34, now + 0.26);
           sGain.gain.setValueAtTime(0.22, now);
           sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
@@ -3925,253 +3637,389 @@
             const osc = ac.createOscillator();
             const gain = ac.createGain();
             osc.type = "triangle";
-            osc.frequency.setValueAtTime(freq, now + idx * 0.085);
-            gain.gain.setValueAtTime(0.16, now + idx * 0.085);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.085 + 0.35);
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.15, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.34);
             osc.connect(gain);
             gain.connect(ac.destination);
-            osc.start(now + idx * 0.085);
-            osc.stop(now + idx * 0.085 + 0.37);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.36);
           });
         };
 
-        const syncSoundButton = () => {
-          if (!soundBtn) return;
-          soundBtn.setAttribute("aria-pressed", String(soundEnabled));
-          soundBtn.textContent = soundEnabled ? "🔊 SFX On" : "🔇 SFX Off";
-        };
-        syncSoundButton();
-
-        if (soundBtn) {
-          soundBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            soundEnabled = !soundEnabled;
-            localStorage.setItem(STORAGE_KEYS.muted, String(!soundEnabled));
-            syncSoundButton();
-            if (soundEnabled) playClickSfx();
-          });
-        }
-
-        /* Cube Preview Renderer */
-        const drawCubeIcon = (c, cx, cy, size, angle, scaleX, scaleY, pCol, sCol) => {
-          c.save();
-          c.translate(cx, cy);
-          c.rotate(angle);
-          c.scale(scaleX, scaleY);
-          const half = size * 0.5;
-
-          c.fillStyle = pCol;
-          c.fillRect(-half, -half, size, size);
-          c.strokeStyle = "#ffffff";
-          c.lineWidth = 2.2;
-          c.strokeRect(-half, -half, size, size);
-
-          c.fillStyle = sCol;
-          c.fillRect(-half + 5, -half + 5, size - 10, size - 10);
-
-          c.fillStyle = "#090d16";
-          c.fillRect(-8, -7, 6, 6);
-          c.fillRect(3, -7, 6, 6);
-          c.fillRect(-8, 4, 17, 5);
-
-          c.fillStyle = "#ffffff";
-          c.fillRect(-6, -6, 2.5, 2.5);
-          c.fillRect(5, -6, 2.5, 2.5);
-          c.restore();
+        const stopBeatLoop = () => {
+          if (beatTimer) {
+            clearInterval(beatTimer);
+            beatTimer = null;
+          }
         };
 
-        const renderPreviewCube = () => {
-          if (!previewCtx || !previewCanvas) return;
-          previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-          drawCubeIcon(
-            previewCtx,
-            previewCanvas.width * 0.5,
-            previewCanvas.height * 0.5,
-            52,
-            0,
-            1,
-            1,
-            primaryColor,
-            secondaryColor
-          );
-          if (primaryHexEl) primaryHexEl.textContent = primaryColor.toUpperCase();
-          if (secondaryHexEl) secondaryHexEl.textContent = secondaryColor.toUpperCase();
-        };
+        const startBeatLoop = () => {
+          stopBeatLoop();
+          if (!soundEnabled) return;
+          const ac = ensureAudio();
+          if (!ac) return;
 
-        const buildSwatches = (container, currentVal, onPick) => {
-          if (!container) return;
-          container.innerHTML = "";
-          COLOR_PALETTE.forEach((hex) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "gd-color-chip" + (hex.toLowerCase() === currentVal.toLowerCase() ? " is-selected" : "");
-            btn.style.backgroundColor = hex;
-            btn.title = hex.toUpperCase();
-            btn.setAttribute("aria-label", `Select color ${hex.toUpperCase()}`);
-            btn.addEventListener("click", (e) => {
-              e.stopPropagation();
-              onPick(hex.toUpperCase());
-              playClickSfx();
-              refreshColorUi();
-            });
-            container.appendChild(btn);
-          });
+          const melody = [
+            261.63, 0, 329.63, 392.00, 523.25, 0, 392.00, 329.63,
+            293.66, 0, 349.23, 440.00, 587.33, 0, 440.00, 349.23,
+            246.94, 0, 293.66, 392.00, 493.88, 0, 392.00, 293.66,
+            261.63, 329.63, 392.00, 523.25, 659.25, 523.25, 392.00, 329.63
+          ];
+          const bass = [
+            130.81, 130.81, 130.81, 130.81, 130.81, 130.81, 130.81, 130.81,
+            146.83, 146.83, 146.83, 146.83, 146.83, 146.83, 146.83, 146.83,
+            123.47, 123.47, 123.47, 123.47, 123.47, 123.47, 123.47, 123.47,
+            130.81, 130.81, 130.81, 130.81, 196.00, 196.00, 130.81, 130.81
+          ];
 
-          const picker = document.createElement("input");
-          picker.type = "color";
-          picker.className = "gd-custom-color-input";
-          picker.value = currentVal.length === 7 ? currentVal : "#4ade80";
-          picker.title = "Custom Color";
-          picker.setAttribute("aria-label", "Custom hex color");
-          picker.addEventListener("input", (e) => {
-            e.stopPropagation();
-            onPick(String(e.target.value || "#4ade80").toUpperCase());
-            refreshColorUi();
-          });
-          container.appendChild(picker);
-        };
+          stepIdx = 0;
+          beatTimer = setInterval(() => {
+            if (state !== "playing" || !soundEnabled || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const idx = stepIdx % melody.length;
 
-        const refreshColorUi = () => {
-          localStorage.setItem(STORAGE_KEYS.primary, primaryColor);
-          localStorage.setItem(STORAGE_KEYS.secondary, secondaryColor);
-          buildSwatches(primarySwatchesEl, primaryColor, (val) => { primaryColor = val; });
-          buildSwatches(secondarySwatchesEl, secondaryColor, (val) => { secondaryColor = val; });
-          renderPreviewCube();
-        };
-
-        refreshColorUi();
-
-        if (settingsBtn && settingsPanel) {
-          settingsBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            playClickSfx();
-            const open = settingsPanel.classList.toggle("is-open");
-            settingsBtn.setAttribute("aria-expanded", String(open));
-            if (overlay && overlay.classList.contains("is-hidden")) {
-              overlay.classList.remove("is-hidden");
+            if (idx % 4 === 0) {
+              beatPulse = 1;
+              const kick = audioCtx.createOscillator();
+              const kGain = audioCtx.createGain();
+              kick.type = "sine";
+              kick.frequency.setValueAtTime(145, now);
+              kick.frequency.exponentialRampToValueAtTime(42, now + 0.09);
+              kGain.gain.setValueAtTime(0.16, now);
+              kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+              kick.connect(kGain);
+              kGain.connect(audioCtx.destination);
+              kick.start(now);
+              kick.stop(now + 0.11);
             }
-          });
-        }
 
-        /* Level Selector & Progressive Lock UI */
-        const renderLevelButtons = () => {
-          if (!levelStrip) return;
-          levelStrip.innerHTML = "";
-          LEVELS.forEach((lvl, idx) => {
-            const isUnlocked = idx < unlockedLevels;
-            const isActive = idx === currentLevelIdx;
-            const best = bestPcts[idx] || 0;
+            if (idx % 2 === 1) {
+              const hat = audioCtx.createOscillator();
+              const hGain = audioCtx.createGain();
+              hat.type = "square";
+              hat.frequency.setValueAtTime(6200, now);
+              hGain.gain.setValueAtTime(0.022, now);
+              hGain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+              hat.connect(hGain);
+              hGain.connect(audioCtx.destination);
+              hat.start(now);
+              hat.stop(now + 0.035);
+            }
 
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className =
-              "gd-lvl-btn" +
-              (isActive ? " is-active" : "") +
-              (!isUnlocked ? " is-locked" : "");
-            btn.setAttribute("aria-disabled", String(!isUnlocked));
-            btn.title = isUnlocked
-              ? `${lvl.name} (${lvl.difficulty}) — Best: ${best}%`
-              : `Locked — Clear Level ${idx} ("${LEVELS[idx - 1].name}") to unlock`;
+            const bFreq = bass[idx];
+            if (bFreq > 0) {
+              const bOsc = audioCtx.createOscillator();
+              const bGain = audioCtx.createGain();
+              bOsc.type = "sawtooth";
+              bOsc.frequency.setValueAtTime(bFreq, now);
+              bGain.gain.setValueAtTime(0.045, now);
+              bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+              bOsc.connect(bGain);
+              bGain.connect(audioCtx.destination);
+              bOsc.start(now);
+              bOsc.stop(now + 0.1);
+            }
 
-            const badge = !isUnlocked ? "🔒" : best >= 100 ? "✓" : `${best}%`;
-            btn.innerHTML = `<span>L${idx + 1} · ${lvl.name}</span><span class="gd-lvl-meta">${badge}</span>`;
+            const mFreq = melody[idx];
+            if (mFreq > 0) {
+              const mOsc = audioCtx.createOscillator();
+              const mGain = audioCtx.createGain();
+              mOsc.type = "square";
+              mOsc.frequency.setValueAtTime(mFreq, now);
+              mGain.gain.setValueAtTime(0.05, now);
+              mGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+              mOsc.connect(mGain);
+              mGain.connect(audioCtx.destination);
+              mOsc.start(now);
+              mOsc.stop(now + 0.11);
+            }
 
-            btn.addEventListener("click", (e) => {
-              e.stopPropagation();
-              if (!isUnlocked) {
-                playClickSfx();
-                if (modalTag) modalTag.textContent = `Level ${idx + 1} Locked`;
-                if (modalTitle) modalTitle.textContent = `Clear Level ${idx} First`;
-                if (modalDesc) {
-                  modalDesc.textContent = `Reach 100% on Level ${idx} ("${LEVELS[idx - 1].name}") to unlock "${lvl.name}".`;
-                }
-                if (nextLvlBtn) nextLvlBtn.hidden = true;
-                if (overlay) overlay.classList.remove("is-hidden");
-                return;
+            stepIdx++;
+          }, 108);
+        };
+
+        /* Level Builder (4 Progressive Handcrafted Levels) */
+        const buildLevel = (lvlIndex) => {
+          obstacles = [];
+          const U = TILE;
+          const meta = LEVEL_META[lvlIndex] || LEVEL_META[0];
+
+          const addSpike = (gx, gy = 0) => {
+            obstacles.push({ type: "spike", x: gx * U, y: groundY - (gy + 1) * U, w: U, h: U });
+          };
+          const addBlock = (gx, gy, gw = 1, gh = 1) => {
+            obstacles.push({ type: "block", x: gx * U, y: groundY - (gy + gh) * U, w: gw * U, h: gh * U });
+          };
+          const addPad = (gx, gy = 0) => {
+            obstacles.push({ type: "pad", x: gx * U + 6, y: groundY - gy * U - 10, w: U - 12, h: 10 });
+          };
+          const addOrb = (gx, gy) => {
+            obstacles.push({ type: "orb", x: gx * U + U * 0.5, y: groundY - gy * U - U * 0.5, r: 16, used: false });
+          };
+
+          if (lvlIndex === 0) {
+            // Level 1: Stereo Breeze
+            addSpike(16);
+            addSpike(26);
+            addSpike(27);
+            addBlock(37, 0, 2, 1);
+            addBlock(41, 0, 2, 2);
+            addBlock(45, 0, 3, 2);
+            addSpike(48);
+            addSpike(49);
+            addPad(58, 0);
+            addSpike(59);
+            addSpike(60);
+            addSpike(61);
+            addBlock(63, 2, 6, 1);
+            addSpike(66, 3);
+            addBlock(72, 1, 4, 1);
+            addSpike(82);
+            addSpike(83);
+            addOrb(83.5, 2.2);
+            addBlock(87, 2, 4, 1);
+            addSpike(98);
+            addSpike(99);
+            addSpike(100);
+            addBlock(109, 0, 2, 1);
+            addSpike(111);
+            addSpike(112);
+            addBlock(113, 1, 3, 1);
+            addSpike(124);
+            addSpike(125);
+            addBlock(132, 1, 5, 1);
+            addSpike(144);
+            addSpike(145);
+            addSpike(146);
+          } else if (lvlIndex === 1) {
+            // Level 2: Spike Rhythm
+            addSpike(15);
+            addSpike(24);
+            addSpike(25);
+            addSpike(34);
+            addSpike(35);
+            addSpike(36);
+            addBlock(44, 0, 3, 1);
+            addSpike(47);
+            addSpike(48);
+            addBlock(50, 1, 3, 1);
+            addPad(59, 0);
+            addSpike(60);
+            addSpike(61);
+            addSpike(62);
+            addSpike(63);
+            addBlock(65, 2, 6, 1);
+            addSpike(67, 3);
+            addSpike(68, 3);
+            addOrb(75, 2.4);
+            addSpike(74);
+            addSpike(75);
+            addSpike(76);
+            addBlock(79, 2, 4, 1);
+            addSpike(91);
+            addSpike(92);
+            addSpike(93);
+            addBlock(102, 0, 2, 1);
+            addBlock(106, 0, 2, 2);
+            addSpike(108);
+            addSpike(109);
+            addBlock(111, 2, 5, 1);
+            addOrb(119, 2.5);
+            addSpike(118);
+            addSpike(119);
+            addSpike(120);
+            addBlock(123, 2, 4, 1);
+            addPad(134, 0);
+            addSpike(135);
+            addSpike(136);
+            addSpike(137);
+            addSpike(138);
+            addBlock(141, 2, 6, 1);
+            addSpike(156);
+            addSpike(157);
+            addSpike(158);
+            addSpike(168);
+            addSpike(169);
+          } else if (lvlIndex === 2) {
+            // Level 3: Pillar Rush
+            addSpike(15);
+            addSpike(16);
+            addBlock(24, 0, 2, 1);
+            addBlock(28, 0, 2, 2);
+            addBlock(32, 0, 2, 3);
+            addSpike(34);
+            addSpike(35);
+            addPad(42, 0);
+            addSpike(43);
+            addSpike(44);
+            addSpike(45);
+            addBlock(47, 2, 5, 1);
+            addSpike(49, 3);
+            addBlock(54, 1, 4, 1);
+            addSpike(58);
+            addSpike(59);
+            addOrb(62.5, 2.5);
+            addSpike(61);
+            addSpike(62);
+            addSpike(63);
+            addSpike(64);
+            addBlock(67, 2, 5, 1);
+            addSpike(78);
+            addSpike(79);
+            addSpike(80);
+            addBlock(89, 0, 2, 2);
+            addSpike(91);
+            addSpike(92);
+            addBlock(94, 2, 3, 1);
+            addSpike(97);
+            addSpike(98);
+            addBlock(100, 3, 4, 1);
+            addPad(111, 0);
+            addSpike(112);
+            addSpike(113);
+            addSpike(114);
+            addSpike(115);
+            addSpike(116);
+            addBlock(119, 2, 6, 1);
+            addSpike(121, 3);
+            addSpike(122, 3);
+            addOrb(130, 2.6);
+            addSpike(129);
+            addSpike(130);
+            addSpike(131);
+            addBlock(134, 2, 5, 1);
+            addSpike(147);
+            addSpike(148);
+            addSpike(149);
+            addBlock(158, 0, 3, 2);
+            addSpike(161);
+            addSpike(162);
+            addSpike(172);
+            addSpike(173);
+            addSpike(174);
+            addBlock(184, 1, 5, 1);
+            addSpike(194);
+            addSpike(195);
+          } else {
+            // Level 4: Precision Dash
+            addSpike(14);
+            addSpike(15);
+            addSpike(23);
+            addSpike(24);
+            addSpike(25);
+            addBlock(33, 0, 2, 2);
+            addSpike(35);
+            addSpike(36);
+            addBlock(38, 2, 3, 1);
+            addSpike(41);
+            addSpike(42);
+            addOrb(45.5, 2.6);
+            addSpike(44);
+            addSpike(45);
+            addSpike(46);
+            addSpike(47);
+            addBlock(50, 2, 4, 1);
+            addPad(60, 0);
+            addSpike(61);
+            addSpike(62);
+            addSpike(63);
+            addSpike(64);
+            addSpike(65);
+            addBlock(68, 2, 5, 1);
+            addSpike(70, 3);
+            addBlock(75, 1, 3, 1);
+            addSpike(78);
+            addSpike(79);
+            addSpike(89);
+            addSpike(90);
+            addSpike(91);
+            addBlock(99, 0, 2, 1);
+            addBlock(103, 0, 2, 2);
+            addBlock(107, 0, 2, 3);
+            addSpike(109);
+            addSpike(110);
+            addPad(117, 0);
+            addSpike(118);
+            addSpike(119);
+            addSpike(120);
+            addSpike(121);
+            addBlock(124, 2, 5, 1);
+            addOrb(132.5, 2.6);
+            addSpike(131);
+            addSpike(132);
+            addSpike(133);
+            addSpike(134);
+            addBlock(137, 2, 5, 1);
+            addSpike(150);
+            addSpike(151);
+            addSpike(152);
+            addSpike(153);
+            addBlock(162, 0, 3, 2);
+            addSpike(165);
+            addSpike(166);
+            addBlock(168, 2, 4, 1);
+            addOrb(176, 2.7);
+            addSpike(175);
+            addSpike(176);
+            addSpike(177);
+            addBlock(180, 2, 5, 1);
+            addPad(192, 0);
+            addSpike(193);
+            addSpike(194);
+            addSpike(195);
+            addSpike(196);
+            addSpike(197);
+            addBlock(200, 2, 5, 1);
+            addSpike(213);
+            addSpike(214);
+            addSpike(215);
+          }
+
+          levelEndX = meta.lengthTiles * U;
+        };
+
+        const syncLevelButtons = () => {
+          recomputeUnlocked();
+          lvlBtns.forEach((btn) => {
+            const idx = Number(btn.getAttribute("data-gd-level") || 0);
+            const meta = LEVEL_META[idx];
+            const unlocked = idx < unlockedCount;
+            const pct = bestPcts[idx] || 0;
+            btn.disabled = !unlocked;
+            btn.setAttribute("aria-disabled", String(!unlocked));
+            btn.classList.toggle("is-locked", !unlocked);
+            btn.classList.toggle("is-active", idx === currentLevel);
+
+            const badgeEl = btn.querySelector(".gd-lvl-badge");
+            const labelSpan = btn.querySelector("span:first-child");
+            if (labelSpan) {
+              labelSpan.textContent = unlocked
+                ? `${idx + 1}. ${meta.name}`
+                : `🔒 ${idx + 1}. ${meta.name}`;
+            }
+            if (badgeEl) {
+              if (!unlocked) {
+                badgeEl.textContent = "Locked";
+              } else if (pct >= 100) {
+                badgeEl.textContent = "✓ 100%";
+              } else {
+                badgeEl.textContent = `${pct}%`;
               }
-              playClickSfx();
-              selectLevel(idx, false);
-            });
-
-            levelStrip.appendChild(btn);
+            }
           });
         };
 
         const updateHud = () => {
-          const lvl = LEVELS[currentLevelIdx];
           const pct = Math.min(100, Math.max(0, Math.round((distance / levelEndX) * 100)));
-          const best = bestPcts[currentLevelIdx] || 0;
+          const best = bestPcts[currentLevel] || 0;
           if (progressVal) progressVal.textContent = `${pct}%`;
           if (attemptVal) attemptVal.textContent = `#${attempts}`;
-          if (bestVal) bestVal.textContent = `${best}%`;
-          void lvl;
+          if (bestVal) bestVal.textContent = best >= 100 ? "✓ 100%" : `${best}%`;
+          syncLevelButtons();
         };
 
-        const selectLevel = (idx, autoStart = false) => {
-          currentLevelIdx = idx;
-          attempts = 1;
-          const lvl = LEVELS[currentLevelIdx];
-          levelEndX = lvl.lengthUnits * TILE;
-          obstacles = lvl.build(TILE, groundY);
-
-          distance = 0;
-          player.y = groundY - player.size;
-          player.vy = 0;
-          player.angle = 0;
-          player.onGround = true;
-          player.scaleX = 1;
-          player.scaleY = 1;
-          player.trail = [];
-          particles = [];
-          screenShake = 0;
-
-          renderLevelButtons();
-          updateHud();
-
-          if (modalTag) modalTag.textContent = `Level ${idx + 1} · ${lvl.difficulty} · Attempt #${attempts}`;
-          if (modalTitle) modalTitle.textContent = lvl.name;
-          if (modalDesc) {
-            modalDesc.textContent = idx + 1 < LEVELS.length
-              ? `Reach 100% to unlock Level ${idx + 2} ("${LEVELS[idx + 1].name}"). Jump over spikes and land on solid block tops.`
-              : "Final stage! Reach 100% to complete Precision Dash.";
-          }
-          if (startBtn) startBtn.innerHTML = "<span>▶ Start Level</span>";
-          if (nextLvlBtn) nextLvlBtn.hidden = true;
-
-          if (autoStart) {
-            state = "playing";
-            if (overlay) overlay.classList.add("is-hidden");
-          } else {
-            state = "idle";
-            if (overlay) overlay.classList.remove("is-hidden");
-          }
-        };
-
-        const resetRun = (autoStart = true) => {
-          const lvl = LEVELS[currentLevelIdx];
-          levelEndX = lvl.lengthUnits * TILE;
-          obstacles = lvl.build(TILE, groundY);
-          distance = 0;
-          player.y = groundY - player.size;
-          player.vy = 0;
-          player.angle = 0;
-          player.onGround = true;
-          player.scaleX = 1;
-          player.scaleY = 1;
-          player.trail = [];
-          particles = [];
-          screenShake = 0;
-
-          updateHud();
-          renderLevelButtons();
-
-          if (autoStart) {
-            state = "playing";
-            if (overlay) overlay.classList.add("is-hidden");
-          }
-        };
-
-        const spawnExplosion = (x, y) => {
+        const spawnExplosion = (x, y, c1, c2) => {
           for (let i = 0; i < 34; i++) {
             const ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.3;
             const spd = 120 + Math.random() * 380;
@@ -4184,7 +4032,7 @@
               vrot: (Math.random() - 0.5) * 14,
               life: 0.55 + Math.random() * 0.35,
               maxLife: 0.9,
-              color: i % 2 === 0 ? primaryColor : secondaryColor
+              color: i % 2 === 0 ? c1 : c2
             });
           }
         };
@@ -4205,69 +4053,94 @@
           }
         };
 
+        const resetRun = (autoStart = true) => {
+          const meta = LEVEL_META[currentLevel] || LEVEL_META[0];
+          distance = 0;
+          currentSpeed = BASE_SPEED * meta.speedMult;
+          player.y = groundY - player.size;
+          player.vy = 0;
+          player.angle = 0;
+          player.onGround = true;
+          player.scaleX = 1;
+          player.scaleY = 1;
+          player.trail = [];
+          particles = [];
+          screenShake = 0;
+
+          buildLevel(currentLevel);
+          updateHud();
+
+          if (autoStart) {
+            state = "playing";
+            if (overlay) overlay.classList.add("is-hidden");
+            startBeatLoop();
+          }
+        };
+
+        const saveBestProgress = (pct) => {
+          const prev = bestPcts[currentLevel] || 0;
+          if (pct > prev) {
+            bestPcts[currentLevel] = pct;
+            localStorage.setItem("gd_best_pcts", JSON.stringify(bestPcts));
+          }
+          recomputeUnlocked();
+        };
+
         const triggerCrash = () => {
           if (state !== "playing") return;
           state = "gameover";
+          stopBeatLoop();
           playCrashSfx();
           screenShake = 14;
-          spawnExplosion(player.x + player.size * 0.5, player.y + player.size * 0.5);
+          spawnExplosion(player.x + player.size * 0.5, player.y + player.size * 0.5, primaryColor, secondaryColor);
 
           const pct = Math.min(100, Math.max(0, Math.round((distance / levelEndX) * 100)));
-          if (pct > (bestPcts[currentLevelIdx] || 0)) {
-            bestPcts[currentLevelIdx] = pct;
-            localStorage.setItem(STORAGE_KEYS.best, JSON.stringify(bestPcts));
-          }
+          saveBestProgress(pct);
           updateHud();
-          renderLevelButtons();
 
+          const meta = LEVEL_META[currentLevel];
           setTimeout(() => {
             if (state !== "gameover") return;
             attempts++;
             updateHud();
-            const lvl = LEVELS[currentLevelIdx];
-            if (modalTag) modalTag.textContent = `Level ${currentLevelIdx + 1} · Attempt #${attempts}`;
+            if (modalTag) modalTag.textContent = `Level ${currentLevel + 1} · Attempt #${attempts}`;
             if (modalTitle) modalTitle.textContent = `Crashed at ${pct}%`;
-            if (modalDesc) modalDesc.textContent = `Instant retry ready in "${lvl.name}". Tap, press Spacebar, or hold Up Arrow to jump.`;
+            if (modalDesc) {
+              modalDesc.textContent = `Keep the rhythm on ${meta.name} — jump or hold to retry immediately.`;
+            }
             if (startBtn) startBtn.innerHTML = "<span>↻ Retry Level</span>";
-            if (nextLvlBtn) nextLvlBtn.hidden = true;
             if (overlay) overlay.classList.remove("is-hidden");
-          }, 360);
+          }, 380);
         };
 
         const triggerVictory = () => {
           if (state !== "playing") return;
           state = "victory";
+          stopBeatLoop();
           playVictorySfx();
-          bestPcts[currentLevelIdx] = 100;
-          localStorage.setItem(STORAGE_KEYS.best, JSON.stringify(bestPcts));
-
-          const hasNext = currentLevelIdx + 1 < LEVELS.length;
-          if (hasNext && currentLevelIdx + 2 > unlockedLevels) {
-            unlockedLevels = currentLevelIdx + 2;
-            localStorage.setItem(STORAGE_KEYS.unlocked, String(unlockedLevels));
-          }
-
+          saveBestProgress(100);
           updateHud();
-          renderLevelButtons();
-          spawnExplosion(player.x + player.size * 0.5, player.y + player.size * 0.5);
 
-          const lvl = LEVELS[currentLevelIdx];
+          spawnExplosion(player.x + player.size * 0.5, player.y + player.size * 0.5, "#facc15", primaryColor);
+
+          const hasNext = currentLevel < LEVEL_META.length - 1;
+          const meta = LEVEL_META[currentLevel];
           if (modalTag) modalTag.textContent = `100% Complete · Attempt #${attempts}`;
-          if (modalTitle) modalTitle.textContent = `${lvl.name} Cleared!`;
+          if (modalTitle) modalTitle.textContent = `${meta.name} Cleared!`;
           if (modalDesc) {
             modalDesc.textContent = hasNext
-              ? `Level ${currentLevelIdx + 2} ("${LEVELS[currentLevelIdx + 1].name}") is now unlocked!`
-              : "You cleared every level in Geometry Dash!";
+              ? `Level ${currentLevel + 2} (${LEVEL_META[currentLevel + 1].name}) is now unlocked!`
+              : "You conquered all 4 Geometry Dash levels!";
           }
-          if (startBtn) startBtn.innerHTML = "<span>↻ Replay Level</span>";
-          if (nextLvlBtn) {
-            nextLvlBtn.hidden = !hasNext;
-            if (hasNext) nextLvlBtn.innerHTML = `<span>Next: Level ${currentLevelIdx + 2} · ${LEVELS[currentLevelIdx + 1].name} →</span>`;
+          if (startBtn) {
+            startBtn.innerHTML = hasNext
+              ? `<span>▶ Next: ${LEVEL_META[currentLevel + 1].name}</span>`
+              : "<span>↻ Replay Level</span>";
           }
           if (overlay) overlay.classList.remove("is-hidden");
         };
 
-        const handleJumpInput = (isInitialPress) => {
+        const triggerJump = (isInitialPress) => {
           if (state !== "playing") return;
 
           if (isInitialPress && !player.onGround) {
@@ -4275,7 +4148,8 @@
             const pCenterY = player.y + player.size * 0.5;
             for (const ob of obstacles) {
               if (ob.type === "orb" && !ob.used) {
-                if (Math.hypot(pCenterX - ob.x, pCenterY - ob.y) <= ob.r + 36) {
+                const dist = Math.hypot(pCenterX - ob.x, pCenterY - ob.y);
+                if (dist <= ob.r + 36) {
                   ob.used = true;
                   player.vy = ORB_VEL;
                   player.onGround = false;
@@ -4295,11 +4169,12 @@
             player.scaleX = 0.84;
             player.scaleY = 1.18;
             playJumpSfx();
-            spawnSparks(player.x + 4, player.y + player.size, 6, "#ffffff");
+            spawnSparks(player.x + 4, player.y + player.size, 6, secondaryColor);
           }
         };
 
         const updateGame = (dt) => {
+          beatPulse = Math.max(0, beatPulse - dt * 4.5);
           screenShake = Math.max(0, screenShake - dt * 45);
           player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 16);
           player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 16);
@@ -4316,20 +4191,18 @@
 
           if (state !== "playing") return;
 
-          const lvl = LEVELS[currentLevelIdx];
-          const speed = lvl.speed;
           const prevY = player.y;
-          distance += speed * dt;
+          distance += currentSpeed * dt;
 
           if (jumpHeld && player.onGround) {
-            handleJumpInput(false);
+            triggerJump(false);
           }
 
           player.vy += GRAVITY * dt;
           player.y += player.vy * dt;
 
           if (!player.onGround) {
-            player.angle += 6.9 * dt;
+            player.angle += 6.7 * dt;
           } else {
             const nearest90 = Math.round(player.angle / (Math.PI / 2)) * (Math.PI / 2);
             player.angle += (nearest90 - player.angle) * Math.min(1, dt * 24);
@@ -4338,7 +4211,7 @@
           player.trail.push({ x: player.x + player.size * 0.5, y: player.y + player.size * 0.5, alpha: 0.55 });
           if (player.trail.length > 14) player.trail.shift();
           for (const t of player.trail) {
-            t.x -= speed * dt * 0.65;
+            t.x -= currentSpeed * dt * 0.65;
             t.alpha *= 0.9;
           }
 
@@ -4402,7 +4275,7 @@
             if (!player.onGround && player.vy > 260) {
               player.scaleX = 1.18;
               player.scaleY = 0.84;
-              spawnSparks(player.x + 6, landedSurfaceY, 4, "#e2e8f0");
+              spawnSparks(player.x + 6, landedSurfaceY, 4, secondaryColor);
             }
             player.y = landedSurfaceY - player.size;
             player.vy = 0;
@@ -4420,17 +4293,26 @@
         };
 
         const renderGame = () => {
-          const lvl = LEVELS[currentLevelIdx];
           ctx.save();
           if (screenShake > 0.5) {
             ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
           }
 
+          const phaseIndex = (currentLevel + Math.floor(distance / 2200)) % BG_PHASES.length;
+          const phase = BG_PHASES[phaseIndex];
+
           const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
-          skyGrad.addColorStop(0, lvl.bgTop);
-          skyGrad.addColorStop(1, lvl.bgBottom);
+          skyGrad.addColorStop(0, phase.top);
+          skyGrad.addColorStop(1, phase.bottom);
           ctx.fillStyle = skyGrad;
           ctx.fillRect(0, 0, viewW, groundY);
+
+          if (beatPulse > 0.01) {
+            ctx.fillStyle = phase.pulse;
+            ctx.globalAlpha = beatPulse;
+            ctx.fillRect(0, 0, viewW, groundY);
+            ctx.globalAlpha = 1;
+          }
 
           const bgTile = 96;
           const bgOffset = -(distance * 0.22) % bgTile;
@@ -4439,17 +4321,18 @@
           for (let x = bgOffset - bgTile; x < viewW + bgTile; x += bgTile) {
             for (let y = 18; y < groundY - 20; y += bgTile) {
               ctx.strokeRect(x + 8, y + 8, bgTile - 16, bgTile - 16);
+              ctx.strokeRect(x + 24, y + 24, bgTile - 48, bgTile - 48);
             }
           }
 
           /* Top Progress Bar (0% to 100%) */
-          const barW = Math.min(340, viewW * 0.5);
+          const barW = Math.min(340, viewW * 0.48);
           const barH = 8;
           const barX = (viewW - barW) * 0.5;
           const barY = 16;
           const pct = Math.min(1, Math.max(0, distance / levelEndX));
 
-          ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+          ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
           ctx.beginPath();
           ctx.roundRect(barX, barY, barW, barH, 999);
           ctx.fill();
@@ -4463,12 +4346,13 @@
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          /* Level End Finish Line Portal */
+          /* Level Finish Portal */
           const portalX = levelEndX - distance;
           if (portalX > -80 && portalX < viewW + 120) {
-            const pGrad = ctx.createLinearGradient(portalX, groundY - 175, portalX + 32, groundY);
-            pGrad.addColorStop(0, primaryColor);
-            pGrad.addColorStop(1, secondaryColor);
+            const pGrad = ctx.createLinearGradient(portalX, groundY - 170, portalX + 36, groundY);
+            pGrad.addColorStop(0, "#38bdf8");
+            pGrad.addColorStop(0.5, "#a855f7");
+            pGrad.addColorStop(1, "#4ade80");
             ctx.fillStyle = pGrad;
             ctx.beginPath();
             ctx.roundRect(portalX, groundY - 175, 32, 175, 16);
@@ -4478,7 +4362,7 @@
             ctx.stroke();
           }
 
-          /* Obstacles */
+          /* Obstacles: Blocks, Spikes, Pads, Orbs */
           for (const ob of obstacles) {
             const sx = ob.x - distance;
             if (sx > viewW + 90 || sx + (ob.w || 40) < -90) continue;
@@ -4489,7 +4373,8 @@
               ctx.strokeStyle = "#ffffff";
               ctx.lineWidth = 2;
               ctx.strokeRect(sx + 1, ob.y + 1, ob.w - 2, ob.h - 2);
-              ctx.strokeStyle = lvl.accent;
+
+              ctx.strokeStyle = phase.line;
               ctx.lineWidth = 1.2;
               ctx.strokeRect(sx + 6, ob.y + 6, ob.w - 12, ob.h - 12);
             } else if (ob.type === "spike") {
@@ -4503,6 +4388,15 @@
               ctx.strokeStyle = "#ffffff";
               ctx.lineWidth = 2;
               ctx.stroke();
+
+              ctx.beginPath();
+              ctx.moveTo(sx + ob.w * 0.5, ob.y + 11);
+              ctx.lineTo(sx + ob.w - 9, ob.y + ob.h - 4);
+              ctx.lineTo(sx + 9, ob.y + ob.h - 4);
+              ctx.closePath();
+              ctx.strokeStyle = "#f43f5e";
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
             } else if (ob.type === "pad") {
               ctx.fillStyle = "#facc15";
               ctx.beginPath();
@@ -4512,9 +4406,10 @@
               ctx.lineWidth = 1.5;
               ctx.stroke();
             } else if (ob.type === "orb") {
+              const pulseR = ob.r + Math.sin(performance.now() * 0.01) * 2.5;
               ctx.beginPath();
-              ctx.arc(sx, ob.y, ob.r + 4, 0, Math.PI * 2);
-              ctx.strokeStyle = ob.used ? "rgba(255,255,255,0.22)" : "rgba(250, 204, 21, 0.55)";
+              ctx.arc(sx, ob.y, pulseR + 5, 0, Math.PI * 2);
+              ctx.strokeStyle = ob.used ? "rgba(255,255,255,0.25)" : "rgba(250, 204, 21, 0.55)";
               ctx.lineWidth = 2;
               ctx.stroke();
 
@@ -4528,8 +4423,8 @@
             }
           }
 
-          /* Ground */
-          ctx.fillStyle = lvl.groundColor;
+          /* Ground & Scrolling Tiles */
+          ctx.fillStyle = phase.ground;
           ctx.fillRect(0, groundY, viewW, viewH - groundY);
 
           const gTile = 48;
@@ -4538,6 +4433,11 @@
           ctx.lineWidth = 1.5;
           for (let x = gOffset - gTile; x < viewW + gTile; x += gTile) {
             ctx.strokeRect(x, groundY + 6, gTile, viewH - groundY);
+            ctx.beginPath();
+            ctx.moveTo(x, groundY + 6);
+            ctx.lineTo(x + gTile * 0.5, groundY + 26);
+            ctx.lineTo(x + gTile, groundY + 6);
+            ctx.stroke();
           }
 
           ctx.strokeStyle = "#ffffff";
@@ -4547,30 +4447,48 @@
           ctx.lineTo(viewW, groundY);
           ctx.stroke();
 
-          /* Trail */
+          /* Cube Trail */
           for (const t of player.trail) {
-            ctx.fillStyle = secondaryColor;
+            ctx.fillStyle = primaryColor;
             ctx.globalAlpha = Math.max(0, t.alpha * 0.35);
-            ctx.fillRect(t.x - 9, t.y - 9, 18, 18);
+            ctx.fillRect(t.x - 10, t.y - 10, 20, 20);
           }
           ctx.globalAlpha = 1;
 
-          /* Cube */
+          /* Cube Character with Custom Primary & Secondary Colors */
           if (state !== "gameover") {
-            drawCubeIcon(
-              ctx,
-              player.x + player.size * 0.5,
-              player.y + player.size * 0.5,
-              player.size,
-              player.angle,
-              player.scaleX,
-              player.scaleY,
-              primaryColor,
-              secondaryColor
-            );
+            ctx.save();
+            const cx = player.x + player.size * 0.5;
+            const cy = player.y + player.size * 0.5;
+            ctx.translate(cx, cy);
+            ctx.rotate(player.angle);
+            ctx.scale(player.scaleX, player.scaleY);
+
+            const s = player.size;
+            const half = s * 0.5;
+
+            ctx.fillStyle = primaryColor;
+            ctx.fillRect(-half, -half, s, s);
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2.2;
+            ctx.strokeRect(-half, -half, s, s);
+
+            ctx.fillStyle = secondaryColor;
+            ctx.fillRect(-half + 5, -half + 5, s - 10, s - 10);
+
+            ctx.fillStyle = "#090d16";
+            ctx.fillRect(-8, -7, 6, 6);
+            ctx.fillRect(3, -7, 6, 6);
+            ctx.fillRect(-8, 4, 17, 5);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(-6, -6, 2.5, 2.5);
+            ctx.fillRect(5, -6, 2.5, 2.5);
+
+            ctx.restore();
           }
 
-          /* Crash / Jump Particles */
+          /* Particles */
           for (const p of particles) {
             ctx.save();
             ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
@@ -4588,21 +4506,174 @@
           const rect = stage.getBoundingClientRect();
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           viewW = Math.max(320, rect.width);
-          viewH = Math.max(270, rect.height);
+          viewH = Math.max(260, rect.height);
           canvas.width = Math.round(viewW * dpr);
           canvas.height = Math.round(viewH * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           groundY = Math.round(viewH - 64);
           player.x = viewW < 540 ? 96 : 165;
-          obstacles = LEVELS[currentLevelIdx].build(TILE, groundY);
           if (state !== "playing") {
             player.y = groundY - player.size;
           }
         };
 
+        /* Apply Persisted Color Swatches */
+        primarySwatches.forEach((btn) => {
+          const isMatch = btn.getAttribute("data-primary") === primaryColor;
+          btn.classList.toggle("is-selected", isMatch);
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            primaryColor = btn.getAttribute("data-primary") || "#4ade80";
+            localStorage.setItem("gd_primary_color", primaryColor);
+            primarySwatches.forEach((b) => b.classList.toggle("is-selected", b === btn));
+            playUiClickSfx();
+            renderGame();
+          });
+        });
+
+        secondarySwatches.forEach((btn) => {
+          const isMatch = btn.getAttribute("data-secondary") === secondaryColor;
+          btn.classList.toggle("is-selected", isMatch);
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            secondaryColor = btn.getAttribute("data-secondary") || "#22d3ee";
+            localStorage.setItem("gd_secondary_color", secondaryColor);
+            secondarySwatches.forEach((b) => b.classList.toggle("is-selected", b === btn));
+            playUiClickSfx();
+            renderGame();
+          });
+        });
+
+        if (settingsBtn && settingsBox) {
+          settingsBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const willOpen = settingsBox.hidden;
+            settingsBox.hidden = !willOpen;
+            settingsBtn.setAttribute("aria-expanded", String(willOpen));
+            if (willOpen && state === "playing") {
+              state = "idle";
+              stopBeatLoop();
+              if (overlay) overlay.classList.remove("is-hidden");
+            }
+            playUiClickSfx();
+          });
+        }
+
+        if (soundBtn) {
+          soundBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            soundEnabled = !soundEnabled;
+            soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+            soundBtn.textContent = soundEnabled ? "🔊 SFX On" : "🔇 SFX Off";
+            if (!soundEnabled) {
+              stopBeatLoop();
+            } else {
+              playUiClickSfx();
+              if (state === "playing") startBeatLoop();
+            }
+          });
+        }
+
+        const selectLevel = (idx, autoPlay) => {
+          recomputeUnlocked();
+          if (idx < 0 || idx >= LEVEL_META.length || idx >= unlockedCount) return;
+          currentLevel = idx;
+          attempts = 1;
+          state = "idle";
+          stopBeatLoop();
+          resetRun(false);
+
+          const meta = LEVEL_META[currentLevel];
+          if (modalTag) modalTag.textContent = `Level ${currentLevel + 1} · Attempt #1`;
+          if (modalTitle) modalTitle.textContent = meta.name;
+          if (modalDesc) {
+            modalDesc.textContent = "Click/Tap, press Spacebar, or press Up Arrow to jump over spikes, land on solid block platforms, and trigger yellow pads & orbs.";
+          }
+          if (startBtn) startBtn.innerHTML = "<span>▶ Start Dash</span>";
+
+          if (autoPlay) {
+            ensureAudio();
+            resetRun(true);
+          } else if (overlay) {
+            overlay.classList.remove("is-hidden");
+          }
+        };
+
+        lvlBtns.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const idx = Number(btn.getAttribute("data-gd-level") || 0);
+            if (idx >= unlockedCount) return;
+            playUiClickSfx();
+            selectLevel(idx, false);
+          });
+        });
+
+        if (startBtn) {
+          startBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            playUiClickSfx();
+            if (state === "victory" && currentLevel < LEVEL_META.length - 1) {
+              selectLevel(currentLevel + 1, true);
+            } else {
+              resetRun(true);
+            }
+          });
+        }
+
+        /* Pointer / Touch Jump on Canvas Stage */
+        stage.addEventListener("pointerdown", (e) => {
+          if (e.target.closest(".gd-overlay")) return;
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          ensureAudio();
+          if (state === "idle" || state === "gameover" || state === "victory") {
+            resetRun(true);
+            return;
+          }
+          if (state === "playing") {
+            jumpHeld = true;
+            triggerJump(true);
+          }
+        });
+
+        window.addEventListener("pointerup", () => {
+          jumpHeld = false;
+        });
+        window.addEventListener("pointercancel", () => {
+          jumpHeld = false;
+        });
+
+        /* Keyboard Jump (Spacebar & Up Arrow) without accidental page scroll */
+        window.addEventListener("keydown", (e) => {
+          const isJumpKey = e.code === "Space" || e.code === "ArrowUp";
+          if (!isJumpKey) return;
+          const activeTag = document.activeElement ? document.activeElement.tagName : "";
+          if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+
+          const rect = stage.getBoundingClientRect();
+          const inView = rect.top < window.innerHeight && rect.bottom > 0;
+          if (!inView && state !== "playing") return;
+
+          e.preventDefault();
+          if (state === "idle" || state === "gameover" || state === "victory") {
+            ensureAudio();
+            resetRun(true);
+          } else if (state === "playing") {
+            const isFresh = !e.repeat;
+            jumpHeld = true;
+            triggerJump(isFresh);
+          }
+        });
+
+        window.addEventListener("keyup", (e) => {
+          if (e.code === "Space" || e.code === "ArrowUp") {
+            jumpHeld = false;
+          }
+        });
+
         window.addEventListener("resize", resizeCanvas);
         resizeCanvas();
-        selectLevel(0, false);
+        resetRun(false);
 
         const loop = (now) => {
           if (!lastTime) lastTime = now;
@@ -4613,76 +4684,6 @@
           requestAnimationFrame(loop);
         };
         requestAnimationFrame(loop);
-
-        if (startBtn) {
-          startBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (settingsPanel) {
-              settingsPanel.classList.remove("is-open");
-              if (settingsBtn) settingsBtn.setAttribute("aria-expanded", "false");
-            }
-            ensureAudio();
-            playClickSfx();
-            resetRun(true);
-          });
-        }
-
-        if (nextLvlBtn) {
-          nextLvlBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (currentLevelIdx + 1 < LEVELS.length && currentLevelIdx + 1 < unlockedLevels) {
-              ensureAudio();
-              playClickSfx();
-              selectLevel(currentLevelIdx + 1, true);
-            }
-          });
-        }
-
-        /* Pointer / Touch Jump & Hold */
-        canvas.addEventListener("pointerdown", (e) => {
-          e.preventDefault();
-          ensureAudio();
-          if (state === "idle" || state === "gameover" || state === "victory") {
-            resetRun(true);
-          } else if (state === "playing") {
-            jumpHeld = true;
-            handleJumpInput(true);
-          }
-        });
-
-        window.addEventListener("pointerup", () => {
-          jumpHeld = false;
-        });
-
-        /* Keyboard Jump & Hold (Spacebar & ArrowUp) */
-        window.addEventListener("keydown", (e) => {
-          if (e.code !== "Space" && e.code !== "ArrowUp") return;
-          const activeTag = document.activeElement ? document.activeElement.tagName : "";
-          if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
-
-          const rect = stage.getBoundingClientRect();
-          const inView = rect.top < window.innerHeight && rect.bottom > 0;
-          if (!inView && state !== "playing") return;
-
-          e.preventDefault();
-          if (state === "idle" || state === "gameover" || state === "victory") {
-            if (settingsPanel && settingsPanel.classList.contains("is-open") && !e.repeat) return;
-            ensureAudio();
-            resetRun(true);
-          } else if (state === "playing") {
-            const isFresh = !e.repeat;
-            jumpHeld = true;
-            handleJumpInput(isFresh);
-          }
-        });
-
-        window.addEventListener("keyup", (e) => {
-          if (e.code === "Space" || e.code === "ArrowUp") {
-            jumpHeld = false;
-          }
-        });
-      })();
-
       })();
     })();
   </script>
