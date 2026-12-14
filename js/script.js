@@ -67,6 +67,17 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const supportsCssScrollTimeline = CSS.supports && CSS.supports("animation-timeline: scroll()");
 
+  /* Toast Helper */
+  const toastEl = document.getElementById("toast-status");
+  let toastTimer = null;
+  const showToast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+  };
+
   /* Circular Canvas Favicon */
   const iconLink = document.getElementById("favicon");
   if (iconLink) {
@@ -93,6 +104,9 @@
   }
 
   /* Render Data-Driven Sections */
+  let activeTag = "";
+  let searchQuery = "";
+
   const skillsEl = document.getElementById("skills-container");
   if (skillsEl) {
     skillsEl.innerHTML = SKILLS.map((g, i) => `
@@ -103,44 +117,80 @@
   }
 
   const projectsEl = document.getElementById("projects-container");
-  if (projectsEl) {
-    projectsEl.innerHTML = PROJECTS.map((p, i) => `
-      <article class="project-card reveal spot" style="--i:${i}">
-        <div class="project-icon" aria-hidden="true">${p.icon}</div>
-        <div>
-          <header class="project-top">
-            <h3>${p.title}</h3>
-            <p class="project-period"><time datetime="${p.start}">${p.periodLabel.split(" — ")[0]}</time> — <time datetime="${p.end}">${p.periodLabel.split(" — ")[1]}</time></p>
-          </header>
-          <p class="project-body">${p.description}</p>
-          ${p.note ? `<p class="project-note">${p.note}</p>` : ""}
-          <ul class="tag-row" aria-label="Technologies">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-        </div>
-      </article>`).join("");
-  }
-
   const pubsEl = document.getElementById("publications-container");
-  if (pubsEl) {
-    pubsEl.innerHTML = PUBLICATIONS.map((pub, i) => `
-      <li class="paper-item reveal spot" style="--i:${i}">
-        <div>
-          <p class="paper-title">${pub.title}</p>
-          <p class="paper-venue">${pub.venue} · <time datetime="${pub.date}">${pub.dateLabel}</time></p>
-        </div>
-        <a class="paper-link" href="${pub.url}" target="_blank" rel="noopener noreferrer">Read Paper &rarr;</a>
-      </li>`).join("");
-  }
-
   const certsEl = document.getElementById("certifications-container");
-  if (certsEl) {
-    certsEl.innerHTML = CERTIFICATIONS.map((c, i) => `
-      <li class="reveal" style="--i:${i}">
-        <a class="cert-card spot" href="${c.url}" target="_blank" rel="noopener noreferrer" title="View Certificate">
-          <p class="cert-name">${c.name}</p>
-          <div class="cert-meta"><span class="cert-issuer">${c.issuer}</span><span class="cert-badge-icon" aria-label="Certificate">↗</span></div>
-        </a>
-      </li>`).join("");
-  }
+  const clearFiltersBtn = document.getElementById("clear-work-filters");
+  const searchInput = document.getElementById("work-search-input");
+
+  const renderWorkLists = () => {
+    const q = searchQuery.trim().toLowerCase();
+
+    if (projectsEl) {
+      const filteredProjects = PROJECTS.filter((p) => {
+        const matchesTag = !activeTag || p.tags.some((t) => t.toLowerCase() === activeTag.toLowerCase());
+        const matchesQuery = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.tags.some((t) => t.toLowerCase().includes(q));
+        return matchesTag && matchesQuery;
+      });
+
+      projectsEl.innerHTML = filteredProjects.length
+        ? filteredProjects.map((p, i) => `
+          <article class="project-card spot is-visible" style="--i:${i}">
+            <div class="project-icon" aria-hidden="true">${p.icon}</div>
+            <div>
+              <header class="project-top">
+                <h3>${p.title}</h3>
+                <p class="project-period"><time datetime="${p.start}">${p.periodLabel.split(" — ")[0]}</time> — <time datetime="${p.end}">${p.periodLabel.split(" — ")[1]}</time></p>
+              </header>
+              <p class="project-body">${p.description}</p>
+              ${p.note ? `<p class="project-note">${p.note}</p>` : ""}
+              <ul class="tag-row" aria-label="Technologies">${p.tags.map((t) => `<li><button type="button" class="tag-chip ${activeTag === t ? "is-selected" : ""}" data-tag="${t}">${t}</button></li>`).join("")}</ul>
+            </div>
+          </article>`).join("")
+        : `<p class="empty-filter-note">No builds match "${activeTag || searchQuery}".</p>`;
+    }
+
+    if (pubsEl) {
+      const filteredPubs = PUBLICATIONS.filter((pub) => {
+        if (activeTag) return false;
+        return !q || pub.title.toLowerCase().includes(q) || pub.venue.toLowerCase().includes(q);
+      });
+      pubsEl.innerHTML = filteredPubs.length
+        ? filteredPubs.map((pub, i) => `
+          <li class="paper-item spot is-visible" style="--i:${i}">
+            <div>
+              <p class="paper-title">${pub.title}</p>
+              <p class="paper-venue">${pub.venue} · <time datetime="${pub.date}">${pub.dateLabel}</time></p>
+            </div>
+            <a class="paper-link" href="${pub.url}" target="_blank" rel="noopener noreferrer">Read Paper &rarr;</a>
+          </li>`).join("")
+        : `<li class="paper-item"><p class="paper-venue">No publications match the current filter.</p></li>`;
+    }
+
+    if (certsEl) {
+      const filteredCerts = CERTIFICATIONS.filter((c) => {
+        if (activeTag) return false;
+        return !q || c.name.toLowerCase().includes(q) || c.issuer.toLowerCase().includes(q);
+      });
+      certsEl.innerHTML = filteredCerts.length
+        ? filteredCerts.map((c, i) => `
+          <li class="is-visible" style="--i:${i}">
+            <a class="cert-card spot" href="${c.url}" target="_blank" rel="noopener noreferrer" title="View Certificate">
+              <p class="cert-name">${c.name}</p>
+              <div class="cert-meta"><span class="cert-issuer">${c.issuer}</span><span class="cert-badge-icon" aria-label="Certificate">↗</span></div>
+            </a>
+          </li>`).join("")
+        : `<li class="empty-filter-note">No certifications match the current filter.</li>`;
+    }
+
+    if (clearFiltersBtn) {
+      clearFiltersBtn.hidden = !activeTag && !q;
+    }
+
+    attachSpotlightListeners();
+  };
 
   const photoGrid = document.getElementById("interactive-photo-grid");
   if (photoGrid) {
@@ -165,6 +215,12 @@
   const allSections = Array.from(document.querySelectorAll("main > section"));
   const photoSection = document.getElementById("photography");
   const galleryCards = Array.from(document.querySelectorAll("#interactive-photo-grid .gallery-card"));
+
+  const applyCardTransform = (card) => {
+    card.style.transform =
+      "translate3d(var(--img-px, 0px), calc(var(--img-py, 0px) + var(--img-scroll-y, 0px)), 0) " +
+      "rotate(calc(var(--img-rot, 0deg) + var(--img-scroll-rot, 0deg)))";
+  };
 
   const updateScrollEffects = () => {
     const scrollTop = window.scrollY || window.pageYOffset;
@@ -225,7 +281,7 @@
           const scrollRot = progressInPhoto * 1.2 * dir;
           card.style.setProperty("--img-scroll-y", `${scrollShiftY.toFixed(1)}px`);
           card.style.setProperty("--img-scroll-rot", `${scrollRot.toFixed(2)}deg`);
-          card.style.transform = `translate3d(var(--img-px, 0px), calc(var(--img-py, 0px) + var(--img-scroll-y, 0px)), 0) rotate(calc(var(--img-rot, 0deg) + var(--img-scroll-rot, 0deg)))`;
+          applyCardTransform(card);
         });
       }
     }
@@ -260,6 +316,7 @@
         card.style.setProperty("--img-px", `${(clampDx * depth).toFixed(1)}px`);
         card.style.setProperty("--img-py", `${(clampDy * depth * 0.75).toFixed(1)}px`);
         card.style.setProperty("--img-rot", `${(clampDx * 1.4).toFixed(2)}deg`);
+        applyCardTransform(card);
       });
     });
 
@@ -270,6 +327,7 @@
         card.style.setProperty("--img-px", "0px");
         card.style.setProperty("--img-py", "0px");
         card.style.setProperty("--img-rot", "0deg");
+        applyCardTransform(card);
       });
     });
   }
@@ -330,17 +388,21 @@
     weatherEl.addEventListener("click", () => {
       if (!("geolocation" in navigator)) return;
       navigator.geolocation.getCurrentPosition(
-        (pos) => fetchWeather(pos.coords.latitude.toFixed(2), pos.coords.longitude.toFixed(2)),
-        () => {},
+        (pos) => {
+          fetchWeather(pos.coords.latitude.toFixed(2), pos.coords.longitude.toFixed(2));
+          showToast("Updated weather for your location");
+        },
+        () => showToast("Could not access location"),
         { timeout: 5000 }
       );
     });
   }
 
-  /* "Say Hello" Greeting */
+  /* "Say Hello" Greeting & Share Link */
   const sayHelloBtn = document.getElementById("say-hello-btn");
   const portraitWrap = document.getElementById("portrait-wrap");
   const greetingClose = document.getElementById("greeting-close");
+  const shareBtn = document.getElementById("share-portfolio-btn");
   let greetingTimer = null;
 
   const triggerGreeting = () => {
@@ -356,6 +418,44 @@
     greetingClose.addEventListener("click", () => {
       clearTimeout(greetingTimer);
       portraitWrap.classList.remove("is-greeting");
+    });
+  }
+
+  const copyTextToClipboard = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
+
+  if (shareBtn) {
+    shareBtn.addEventListener("click", async () => {
+      const shareData = {
+        title: document.title,
+        text: "Portfolio of Bhanu Prakash Kakarla — Applied AI, IEEE Research & Photography",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      const copied = await copyTextToClipboard(window.location.href);
+      showToast(copied ? "Portfolio link copied to clipboard" : "Copy link from address bar");
+    });
+  }
+
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", async () => {
+      const email = copyEmailBtn.getAttribute("data-email") || "bpkakarla@gmail.com";
+      const copied = await copyTextToClipboard(email);
+      showToast(copied ? `Copied ${email}` : `Email: ${email}`);
     });
   }
 
@@ -401,13 +501,18 @@
   }
 
   /* Cursor Spotlight on Cards */
-  document.querySelectorAll(".spot").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const b = card.getBoundingClientRect();
-      card.style.setProperty("--mx", (e.clientX - b.left) + "px");
-      card.style.setProperty("--my", (e.clientY - b.top) + "px");
+  const attachSpotlightListeners = () => {
+    document.querySelectorAll(".spot").forEach((card) => {
+      if (card.dataset.spotBound) return;
+      card.dataset.spotBound = "1";
+      card.addEventListener("pointermove", (e) => {
+        const b = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - b.left) + "px");
+        card.style.setProperty("--my", (e.clientY - b.top) + "px");
+      });
     });
-  });
+  };
+  attachSpotlightListeners();
 
   /* Mobile Navigation & Active Scroll Spy */
   const navToggle = document.querySelector(".nav-toggle");
@@ -440,13 +545,24 @@
     sections.forEach((sec) => spyObserver.observe(sec));
   }
 
-  /* Work Category Filter with View Transitions API */
+  /* Work Category Filter, Tag Filtering & Search with View Transitions API */
   const filterBtns = document.querySelectorAll(".filter-btn");
   const workGroups = document.querySelectorAll(".work-group");
+
+  const runWorkTransition = (fn) => {
+    if (document.startViewTransition && !reduceMotion) {
+      document.startViewTransition(fn);
+    } else {
+      fn();
+    }
+  };
+
+  renderWorkLists();
+
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const filter = btn.getAttribute("data-filter");
-      const applyFilter = () => {
+      runWorkTransition(() => {
         filterBtns.forEach((b) => {
           const active = b === btn;
           b.classList.toggle("is-active", active);
@@ -456,14 +572,39 @@
           const type = group.getAttribute("data-group");
           group.hidden = filter !== "all" && filter !== type;
         });
-      };
-      if (document.startViewTransition && !reduceMotion) {
-        document.startViewTransition(applyFilter);
-      } else {
-        applyFilter();
-      }
+      });
     });
   });
+
+  if (projectsEl) {
+    projectsEl.addEventListener("click", (e) => {
+      const chip = e.target.closest(".tag-chip");
+      if (!chip) return;
+      const tag = chip.getAttribute("data-tag") || "";
+      runWorkTransition(() => {
+        activeTag = activeTag === tag ? "" : tag;
+        renderWorkLists();
+      });
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      renderWorkLists();
+    });
+  }
+
+  if (clearFiltersBtn) {
+    clearFiltersBtn.addEventListener("click", () => {
+      runWorkTransition(() => {
+        activeTag = "";
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        renderWorkLists();
+      });
+    });
+  }
 
   /* Polaroid Live Camera */
   const captureBtn = document.getElementById("capture-btn");
