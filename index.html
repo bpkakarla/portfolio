@@ -485,12 +485,12 @@
       color: var(--text-secondary);
     }
     .role-word {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.2em;
-  color: var(--text-primary);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.2em;
+      color: var(--text-primary);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
     .role-word.is-out { opacity: 0; transform: translateY(4px); }
 
     .hero-lede {
@@ -706,6 +706,9 @@
     }
     #work.section::before {
       background: radial-gradient(ellipse 80% 60% at 50% 15%, rgba(99, 102, 241, 0.08), transparent 70%);
+    }
+    #field-notes.section::before {
+      background: radial-gradient(ellipse 75% 55% at 22% 30%, rgba(16, 185, 129, 0.09), transparent 70%);
     }
     #photography.section::before {
       background: radial-gradient(ellipse 90% 70% at var(--booth-gx, 50%) var(--booth-gy, 25%), rgba(245, 158, 11, 0.14), rgba(59, 130, 246, 0.08) 50%, transparent 78%);
@@ -1190,6 +1193,142 @@
     }
     .cert-issuer { font-size: 0.84rem; color: var(--text-secondary); }
     .cert-badge-icon { font-size: 1.05rem; color: var(--text-muted); }
+
+    /* =========================================================
+       ENGINEERING FIELD NOTES (WHAT DIDN'T WORK & NOW)
+    ========================================================= */
+    .notes-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+    .deadends-stack {
+      display: grid;
+      gap: 1rem;
+    }
+    .note-card {
+      padding: 1.45rem 1.55rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .note-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .note-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .note-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+    .note-project {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .note-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .note-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .note-pivot {
+      margin-top: 0.75rem !important;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.85rem !important;
+      color: var(--text-primary) !important;
+    }
+
+    .now-panel {
+      padding: 1.6rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .now-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .now-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+    .now-updated {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .now-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.05rem;
+    }
+    .now-list li {
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--border-strong);
+      transition: border-color 0.2s ease;
+    }
+    .now-list li:hover { border-left-color: var(--accent-emerald); }
+    .now-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .now-text {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
 
     /* Cursor spotlight */
     .spot { position: relative; overflow: hidden; }
@@ -1813,7 +1952,7 @@
        RESPONSIVE BREAKPOINTS (DESKTOP, TABLET, MOBILE)
     ========================================================= */
     @media (max-width: 900px) {
-      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-grid, .about-grid, .notes-layout { grid-template-columns: 1fr; }
       .portrait-wrap { max-width: 390px; }
       .pillars-grid { grid-template-columns: 1fr; }
       .open-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1952,6 +2091,7 @@
           <ul class="dash-nav-list">
             <li><a class="dash-link" href="#about">About</a></li>
             <li><a class="dash-link" href="#work">Work</a></li>
+            <li><a class="dash-link" href="#field-notes">Notes</a></li>
             <li><a class="dash-link" href="#photography">Photography</a></li>
           </ul>
         </nav>
@@ -2276,8 +2416,81 @@
       </div>
     </section>
 
+    <!-- FIELD NOTES: DEAD ENDS & NOW -->
+    <section id="field-notes" class="section" data-glow="rgba(16, 185, 129, 0.13)" aria-labelledby="notes-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="notes-heading" class="section-title">Build Log &amp; Now</h2>
+          <p class="section-desc">What broke before the models worked, paired with what I am actively sharpening right now.</p>
+        </div>
+
+        <div class="notes-layout">
+          <div class="deadends-stack">
+            <article class="note-card reveal">
+              <div class="note-meta">
+                <span class="note-tag">Dead End #01</span>
+                <span class="note-project">Skin Disease Classification</span>
+              </div>
+              <h3>Why a Standalone Vision Transformer Wasn't Enough</h3>
+              <p>On dermatoscopic images with subtle local texture boundaries, a pure ViT struggled to retain fine-grained lesion edges without overfitting to lighting artifacts.</p>
+              <p class="note-pivot"><strong>The Pivot:</strong> Fused ResNet local feature extraction with ViT global attention and layered LIME maps so every prediction highlighted clinically meaningful regions.</p>
+            </article>
+
+            <article class="note-card reveal">
+              <div class="note-meta">
+                <span class="note-tag">Dead End #02</span>
+                <span class="note-project">Steel Damage Pipeline</span>
+              </div>
+              <h3>Sequential Batch Uploads Choked Inference Latency</h3>
+              <p>Processing surface inspection frames one request at a time created unacceptable queue delays when simulating factory-floor image bursts.</p>
+              <p class="note-pivot"><strong>The Pivot:</strong> Moved to concurrent serverless fan-out across AWS Lambda, API Gateway, and Rekognition to handle parallel inspection cleanly.</p>
+            </article>
+
+            <article class="note-card reveal">
+              <div class="note-meta">
+                <span class="note-tag">Dead End #03</span>
+                <span class="note-project">Multiscale Image Denoising</span>
+              </div>
+              <h3>Aggressive Thresholding Washed Out Edge Detail</h3>
+              <p>Uniform wavelet shrinkage stripped Gaussian noise well on flat backgrounds but blurred fine structural edges across textured surfaces.</p>
+              <p class="note-pivot"><strong>The Pivot:</strong> Tuned scale-adaptive multiscale transforms to preserve high-frequency contours while suppressing background grain.</p>
+            </article>
+          </div>
+
+          <aside class="now-panel reveal" aria-labelledby="now-heading">
+            <div class="now-header">
+              <span class="now-badge" id="now-heading">
+                <span class="live-dot" aria-hidden="true"></span>
+                Right Now
+              </span>
+              <span class="now-updated">Dec 2026</span>
+            </div>
+
+            <ul class="now-list">
+              <li>
+                <span class="now-label">Building</span>
+                <p class="now-text">An automated financial reconciliation engine in Python with containerized Docker workflows and strict linting.</p>
+              </li>
+              <li>
+                <span class="now-label">Exploring</span>
+                <p class="now-text">Explainable computer vision, resilient backend architecture, and graduate AI research pathways.</p>
+              </li>
+              <li>
+                <span class="now-label">Shooting</span>
+                <p class="now-text">Unedited natural light, coastal dusk silhouettes, and quiet geometric framing on 35mm-inspired proportions.</p>
+              </li>
+              <li>
+                <span class="now-label">Principle</span>
+                <p class="now-text">Ship verifiable systems first—let benchmarks, clean code, and reproducible results do the talking.</p>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- PHOTOGRAPHY -->
-    <section id="photography" class="section" data-glow="rgba(245, 158, 11, 0.16)" aria-labelledby="photo-heading">
+    <section id="photography" class="section section-tinted" data-glow="rgba(245, 158, 11, 0.16)" aria-labelledby="photo-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="photo-heading" class="section-title">Photography</h2>
@@ -2397,7 +2610,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section section-tinted" data-glow="rgba(16, 185, 129, 0.14)" aria-labelledby="contact-heading">
+    <section id="contact" class="section" data-glow="rgba(16, 185, 129, 0.14)" aria-labelledby="contact-heading">
       <div class="container contact-inner">
         <div class="reveal">
           <h2 id="contact-heading" class="contact-title">Let's Connect</h2>
@@ -2686,7 +2899,7 @@
       }
 
       /* 4. Staggered Delays + Scroll Reveal */
-      document.querySelectorAll(".skills-grid, .projects-stack, .cert-grid, .pillars-grid, .paper-list, .open-gallery-grid").forEach((grid) => {
+      document.querySelectorAll(".skills-grid, .projects-stack, .cert-grid, .pillars-grid, .paper-list, .open-gallery-grid, .deadends-stack").forEach((grid) => {
         Array.from(grid.children).forEach((child, i) => child.style.setProperty("--i", i));
       });
 
@@ -2711,7 +2924,8 @@
       const roles = [
         { prefix: "I am an", word: "AI & ML Enthusiast" },
         { prefix: "I am a", word: "Photophile" },
-        { prefix: "I am an", word: "IEEE Publisher" }
+        { prefix: "I am an", word: "IEEE Publisher" },
+        { prefix: "I am a", word: "Software Builder" }
       ];
       if (roleEl && !reduceMotion) {
         let roleIdx = 0;
@@ -2727,7 +2941,7 @@
       }
 
       /* 6. Cursor Spotlight on Cards */
-      document.querySelectorAll(".project-card, .skill-card, .pillar-card, .cert-card, .paper-item").forEach((card) => {
+      document.querySelectorAll(".project-card, .skill-card, .pillar-card, .cert-card, .paper-item, .note-card").forEach((card) => {
         card.classList.add("spot");
         card.addEventListener("pointermove", (e) => {
           const b = card.getBoundingClientRect();
