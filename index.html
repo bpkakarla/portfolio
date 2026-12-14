@@ -73,6 +73,12 @@
       --accent-emerald-soft: rgba(16, 185, 129, 0.14);
 
       --section-glow: rgba(59, 130, 246, 0.11);
+      --env-tint: rgba(59, 130, 246, 0.045);
+      --env-accent: #2563eb;
+      --env-warmth: 0deg;
+      --env-exposure: 1;
+      --env-grain: 0.025;
+      --env-drift-speed: 18s;
 
       --border-subtle: rgba(17, 24, 39, 0.08);
       --border-strong: rgba(17, 24, 39, 0.16);
@@ -116,10 +122,12 @@
       background-color: var(--bg-canvas);
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+      filter: hue-rotate(var(--env-warmth, 0deg)) brightness(var(--env-exposure, 1));
+      transition: filter 0.65s var(--ease-out), background-color 0.65s ease;
     }
 
     /* =========================================================
-       INTERACTIVE SCROLL BACKGROUND & SECTION EFFECTS
+       AMBIENT LIVING ATMOSPHERE & SECTION-REACTIVE STAGE
     ========================================================= */
     .scroll-bg-stage {
       position: fixed;
@@ -143,33 +151,81 @@
       position: absolute;
       border-radius: 50%;
       filter: blur(85px);
-      opacity: 0.65;
+      opacity: 0.68;
       will-change: transform;
       transition: background 0.6s ease;
     }
     .scroll-orb-1 {
-      width: 480px;
-      height: 480px;
+      width: 490px;
+      height: 490px;
       top: -120px;
       left: 6%;
       background: radial-gradient(circle, var(--section-glow), transparent 72%);
       transform: translate3d(var(--orb1-x, 0px), var(--orb1-y, 0px), 0) scale(var(--orb1-s, 1));
     }
     .scroll-orb-2 {
-      width: 520px;
-      height: 520px;
+      width: 530px;
+      height: 530px;
       top: 26%;
       right: -100px;
       background: radial-gradient(circle, rgba(16, 185, 129, 0.14), transparent 72%);
       transform: translate3d(var(--orb2-x, 0px), var(--orb2-y, 0px), 0) scale(var(--orb2-s, 1));
     }
     .scroll-orb-3 {
-      width: 460px;
-      height: 460px;
+      width: 470px;
+      height: 470px;
       bottom: -140px;
       left: 28%;
       background: radial-gradient(circle, rgba(245, 158, 11, 0.13), transparent 72%);
       transform: translate3d(var(--orb3-x, 0px), var(--orb3-y, 0px), 0) scale(var(--orb3-s, 1));
+    }
+
+    /* Living canvas that adapts mood & motion to whichever section is in view */
+    .atmosphere-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    .scene-readout-pill {
+      position: fixed;
+      bottom: 1.15rem;
+      right: clamp(1rem, 3vw, 2rem);
+      z-index: 85;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-primary);
+      transition: transform 0.25s var(--ease-out), border-color 0.3s ease;
+    }
+    .scene-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--env-accent, var(--accent-emerald));
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+      animation: ambientPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes ambientPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+    .scene-readout-sub {
+      color: var(--text-muted);
+      font-size: 0.68rem;
     }
 
     .camera-flash-overlay {
@@ -189,6 +245,8 @@
     :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 6px; }
 
     .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: var(--container-max);
       margin-inline: auto;
@@ -250,7 +308,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(1rem, 2.4vw, 2.1rem);
+      gap: clamp(0.85rem, 2vw, 1.75rem);
       padding: 0.44rem 0.52rem 0.44rem 0.65rem;
       border-radius: var(--radius-pill);
       background: var(--bg-glass);
@@ -269,7 +327,7 @@
 
     .site-header.is-scrolled .dashboard-capsule {
       padding: 0.28rem 0.38rem 0.28rem 0.48rem;
-      gap: clamp(0.65rem, 1.5vw, 1.25rem);
+      gap: clamp(0.6rem, 1.3vw, 1.1rem);
       transform: scale(0.955);
       background: rgba(255, 255, 255, 0.95);
       border-color: var(--border-strong);
@@ -370,20 +428,21 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      gap: 0.15rem;
+      gap: 0.1rem;
     }
     .dash-link {
       display: inline-block;
-      padding: 0.42rem 0.85rem;
+      padding: 0.42rem 0.75rem;
       border-radius: var(--radius-pill);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 450;
       color: var(--text-secondary);
+      white-space: nowrap;
       transition: padding 0.3s var(--ease-out), font-size 0.3s var(--ease-out), color 0.2s ease, background-color 0.2s ease;
     }
     .site-header.is-scrolled .dash-link {
-      padding: 0.3rem 0.68rem;
-      font-size: 0.81rem;
+      padding: 0.3rem 0.62rem;
+      font-size: 0.8rem;
     }
     .dash-link:hover, .dash-link:focus-visible {
       color: var(--text-primary);
@@ -399,18 +458,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.5rem 1.15rem;
+      padding: 0.5rem 1.1rem;
       border-radius: var(--radius-pill);
       background: var(--accent-ink);
       color: #ffffff;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       white-space: nowrap;
       flex-shrink: 0;
       transition: padding 0.3s var(--ease-out), font-size 0.3s var(--ease-out), transform 0.2s var(--ease-spring), background-color 0.2s ease;
     }
     .site-header.is-scrolled .dash-cta {
-      padding: 0.36rem 0.92rem;
+      padding: 0.36rem 0.9rem;
       font-size: 0.79rem;
     }
     .dash-cta:hover {
@@ -707,8 +766,8 @@
     #work.section::before {
       background: radial-gradient(ellipse 80% 60% at 50% 15%, rgba(99, 102, 241, 0.08), transparent 70%);
     }
-    #field-notes.section::before {
-      background: radial-gradient(ellipse 75% 55% at 22% 30%, rgba(16, 185, 129, 0.09), transparent 70%);
+    #playground.section::before {
+      background: radial-gradient(ellipse 85% 65% at 25% 25%, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.07) 55%, transparent 78%);
     }
     #photography.section::before {
       background: radial-gradient(ellipse 90% 70% at var(--booth-gx, 50%) var(--booth-gy, 25%), rgba(245, 158, 11, 0.14), rgba(59, 130, 246, 0.08) 50%, transparent 78%);
@@ -724,7 +783,7 @@
       position: relative;
       z-index: 1;
       margin-bottom: clamp(2rem, 3.8vw, 3rem);
-      max-width: 62ch;
+      max-width: 64ch;
     }
     .section-title {
       margin: 0;
@@ -1195,139 +1254,169 @@
     .cert-badge-icon { font-size: 1.05rem; color: var(--text-muted); }
 
     /* =========================================================
-       ENGINEERING FIELD NOTES (WHAT DIDN'T WORK & NOW)
+       INTERACTIVE MINI-LAB & LIVING ENVIRONMENT PLAYGROUND
     ========================================================= */
-    .notes-layout {
+    .lab-shell {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
-      gap: 1.4rem;
-      align-items: start;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+      gap: clamp(1.35rem, 3vw, 2.25rem);
+      align-items: stretch;
     }
-    .deadends-stack {
-      display: grid;
-      gap: 1rem;
-    }
-    .note-card {
-      padding: 1.45rem 1.55rem;
+
+    .lab-controls-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.35rem;
+      padding: clamp(1.35rem, 2.5vw, 1.85rem);
       border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-xs);
-      transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
     }
-    .note-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-    }
-    .note-meta {
+
+    .lab-panel-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 0.55rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .note-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 0.22rem 0.65rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-    }
-    .note-project {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-    .note-card h3 {
-      margin: 0 0 0.45rem;
-      font-size: 1.05rem;
+    .lab-panel-title {
+      margin: 0;
+      font-size: 1.08rem;
       font-weight: 600;
       color: var(--text-primary);
     }
-    .note-card p {
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--text-secondary);
-    }
-    .note-pivot {
-      margin-top: 0.75rem !important;
-      padding-top: 0.65rem;
-      border-top: 1px dashed var(--border-strong);
-      font-size: 0.85rem !important;
-      color: var(--text-primary) !important;
+    .lab-auto-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      font-weight: 500;
     }
 
-    .now-panel {
-      padding: 1.6rem;
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-sm);
-    }
-    .now-header {
+    .preset-pills {
       display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .preset-btn {
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+    .preset-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .preset-btn.is-active {
+      background: var(--accent-ink);
+      color: #ffffff;
+      border-color: var(--accent-ink);
+    }
+
+    .slider-stack {
+      display: grid;
+      gap: 1rem;
+    }
+    .slider-row {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .slider-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.84rem;
+    }
+    .slider-label {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .lab-range {
+      width: 100%;
+      accent-color: var(--accent-ink);
+      cursor: pointer;
+    }
+
+    .lab-panel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-top: 0.5rem;
+    }
+
+    .lab-stage-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.25rem, 2.4vw, 1.75rem);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(244, 244, 246, 0.9));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .lab-stage-top {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 1.2rem;
-      padding-bottom: 0.8rem;
-      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 0.9rem;
     }
-    .now-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
+    .lab-scene-name {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-primary);
     }
-    .now-updated {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-    .now-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 1.05rem;
-    }
-    .now-list li {
-      padding-left: 0.85rem;
-      border-left: 2px solid var(--border-strong);
-      transition: border-color 0.2s ease;
-    }
-    .now-list li:hover { border-left-color: var(--accent-emerald); }
-    .now-label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 0.2rem;
-    }
-    .now-text {
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.5;
+    .lab-scene-cue {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
       color: var(--text-secondary);
+    }
+    .lab-sim-canvas {
+      width: 100%;
+      height: 290px;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+      border: 1px solid rgba(17, 24, 39, 0.14);
+      display: block;
+      cursor: crosshair;
+    }
+    .lab-stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    .lab-telemetry {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-muted);
     }
 
     /* Cursor spotlight */
@@ -1951,15 +2040,18 @@
     /* =========================================================
        RESPONSIVE BREAKPOINTS (DESKTOP, TABLET, MOBILE)
     ========================================================= */
+    @media (max-width: 960px) {
+      .lab-shell { grid-template-columns: 1fr; }
+    }
     @media (max-width: 900px) {
-      .hero-grid, .about-grid, .notes-layout { grid-template-columns: 1fr; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
       .portrait-wrap { max-width: 390px; }
       .pillars-grid { grid-template-columns: 1fr; }
       .open-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .photo-trigger img { height: 290px; }
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 820px) {
       .site-header {
         top: 0.5rem;
         padding-inline: 0.75rem;
@@ -2039,6 +2131,7 @@
       .photo-trigger img { height: 260px; }
       .lightbox-stage { grid-template-columns: 1fr; }
       .lightbox-nav { justify-self: center; }
+      .scene-readout-pill { bottom: 0.75rem; right: 0.75rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2058,6 +2151,16 @@
     <div class="scroll-orb scroll-orb-1" id="orb-1"></div>
     <div class="scroll-orb scroll-orb-2" id="orb-2"></div>
     <div class="scroll-orb scroll-orb-3" id="orb-3"></div>
+  </div>
+
+  <!-- Living Site-Wide Atmosphere Canvas -->
+  <canvas class="atmosphere-canvas" id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- Live Section Atmosphere Indicator -->
+  <div class="scene-readout-pill" id="scene-readout" aria-live="polite">
+    <span class="scene-pulse-dot" id="scene-pulse-dot" aria-hidden="true"></span>
+    <span id="scene-label">Studio Daylight</span>
+    <span class="scene-readout-sub" id="scene-sub">· Hero</span>
   </div>
 
   <div class="camera-flash-overlay" id="flash-overlay" aria-hidden="true"></div>
@@ -2091,7 +2194,7 @@
           <ul class="dash-nav-list">
             <li><a class="dash-link" href="#about">About</a></li>
             <li><a class="dash-link" href="#work">Work</a></li>
-            <li><a class="dash-link" href="#field-notes">Notes</a></li>
+            <li><a class="dash-link" href="#playground">Lab</a></li>
             <li><a class="dash-link" href="#photography">Photography</a></li>
           </ul>
         </nav>
@@ -2103,7 +2206,7 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero" data-glow="rgba(59, 130, 246, 0.12)" aria-labelledby="hero-heading">
+    <section id="hero" class="hero" data-glow="rgba(59, 130, 246, 0.12)" data-env-preset="daylight" data-env-label="Studio Daylight" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div>
           <h1 id="hero-heading" class="hero-title">
@@ -2157,7 +2260,7 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="section section-tinted" data-glow="rgba(14, 165, 233, 0.13)" aria-labelledby="about-heading">
+    <section id="about" class="section section-tinted" data-glow="rgba(14, 165, 233, 0.13)" data-env-preset="breeze" data-env-label="Morning Breeze" aria-labelledby="about-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="about-heading" class="section-title">About</h2>
@@ -2213,7 +2316,7 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="section" data-glow="rgba(16, 185, 129, 0.13)" aria-labelledby="skills-heading">
+    <section id="skills" class="section" data-glow="rgba(16, 185, 129, 0.13)" data-env-preset="signal" data-env-label="Neural Pulse" aria-labelledby="skills-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="skills-heading" class="section-title">Skills &amp; Core Competencies</h2>
@@ -2278,7 +2381,7 @@
     </section>
 
     <!-- SYSTEMS & RESEARCH -->
-    <section id="work" class="section section-tinted" data-glow="rgba(99, 102, 241, 0.13)" aria-labelledby="work-heading">
+    <section id="work" class="section section-tinted" data-glow="rgba(99, 102, 241, 0.13)" data-env-preset="field" data-env-label="Research Field" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="work-heading" class="section-title">Work &amp; Research</h2>
@@ -2416,81 +2519,90 @@
       </div>
     </section>
 
-    <!-- FIELD NOTES: DEAD ENDS & NOW -->
-    <section id="field-notes" class="section" data-glow="rgba(16, 185, 129, 0.13)" aria-labelledby="notes-heading">
+    <!-- INTERACTIVE MINI-LAB & LIVING ENVIRONMENT PLAYGROUND -->
+    <section id="playground" class="section" data-glow="rgba(16, 185, 129, 0.15)" data-env-preset="signal" data-env-label="Live Field Lab" aria-labelledby="playground-heading">
       <div class="container">
         <div class="section-header reveal">
-          <h2 id="notes-heading" class="section-title">Build Log &amp; Now</h2>
-          <p class="section-desc">What broke before the models worked, paired with what I am actively sharpening right now.</p>
+          <h2 id="playground-heading" class="section-title">Living Atmosphere &amp; Visual Lab</h2>
+          <p class="section-desc">The page shifts its ambient motion, light warmth, and live particle field as you move from section to section—or tune the environment yourself right here.</p>
         </div>
 
-        <div class="notes-layout">
-          <div class="deadends-stack">
-            <article class="note-card reveal">
-              <div class="note-meta">
-                <span class="note-tag">Dead End #01</span>
-                <span class="note-project">Skin Disease Classification</span>
+        <div class="lab-shell reveal">
+          <div class="lab-controls-panel">
+            <div>
+              <div class="lab-panel-top">
+                <h3 class="lab-panel-title">Environment &amp; Signal Lab</h3>
+                <span class="lab-auto-badge" id="lab-mode-badge">Auto-Syncing</span>
               </div>
-              <h3>Why a Standalone Vision Transformer Wasn't Enough</h3>
-              <p>On dermatoscopic images with subtle local texture boundaries, a pure ViT struggled to retain fine-grained lesion edges without overfitting to lighting artifacts.</p>
-              <p class="note-pivot"><strong>The Pivot:</strong> Fused ResNet local feature extraction with ViT global attention and layered LIME maps so every prediction highlighted clinically meaningful regions.</p>
-            </article>
 
-            <article class="note-card reveal">
-              <div class="note-meta">
-                <span class="note-tag">Dead End #02</span>
-                <span class="note-project">Steel Damage Pipeline</span>
+              <div class="preset-pills" style="margin-top: 1rem;" role="group" aria-label="Environment Mood Presets">
+                <button class="preset-btn is-active" type="button" data-preset="daylight">☀️ Daylight</button>
+                <button class="preset-btn" type="button" data-preset="breeze">🍃 Breeze</button>
+                <button class="preset-btn" type="button" data-preset="signal">⚡ Neural</button>
+                <button class="preset-btn" type="button" data-preset="golden">🌅 Golden Dusk</button>
+                <button class="preset-btn" type="button" data-preset="night">🌙 Midnight</button>
               </div>
-              <h3>Sequential Batch Uploads Choked Inference Latency</h3>
-              <p>Processing surface inspection frames one request at a time created unacceptable queue delays when simulating factory-floor image bursts.</p>
-              <p class="note-pivot"><strong>The Pivot:</strong> Moved to concurrent serverless fan-out across AWS Lambda, API Gateway, and Rekognition to handle parallel inspection cleanly.</p>
-            </article>
-
-            <article class="note-card reveal">
-              <div class="note-meta">
-                <span class="note-tag">Dead End #03</span>
-                <span class="note-project">Multiscale Image Denoising</span>
-              </div>
-              <h3>Aggressive Thresholding Washed Out Edge Detail</h3>
-              <p>Uniform wavelet shrinkage stripped Gaussian noise well on flat backgrounds but blurred fine structural edges across textured surfaces.</p>
-              <p class="note-pivot"><strong>The Pivot:</strong> Tuned scale-adaptive multiscale transforms to preserve high-frequency contours while suppressing background grain.</p>
-            </article>
-          </div>
-
-          <aside class="now-panel reveal" aria-labelledby="now-heading">
-            <div class="now-header">
-              <span class="now-badge" id="now-heading">
-                <span class="live-dot" aria-hidden="true"></span>
-                Right Now
-              </span>
-              <span class="now-updated">Dec 2026</span>
             </div>
 
-            <ul class="now-list">
-              <li>
-                <span class="now-label">Building</span>
-                <p class="now-text">An automated financial reconciliation engine in Python with containerized Docker workflows and strict linting.</p>
-              </li>
-              <li>
-                <span class="now-label">Exploring</span>
-                <p class="now-text">Explainable computer vision, resilient backend architecture, and graduate AI research pathways.</p>
-              </li>
-              <li>
-                <span class="now-label">Shooting</span>
-                <p class="now-text">Unedited natural light, coastal dusk silhouettes, and quiet geometric framing on 35mm-inspired proportions.</p>
-              </li>
-              <li>
-                <span class="now-label">Principle</span>
-                <p class="now-text">Ship verifiable systems first—let benchmarks, clean code, and reproducible results do the talking.</p>
-              </li>
-            </ul>
-          </aside>
+            <div class="slider-stack">
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <span class="slider-label">Ambient Drift &amp; Flow</span>
+                  <span class="slider-val" id="val-drift">1.0x</span>
+                </div>
+                <input class="lab-range" id="slider-drift" type="range" min="0" max="2.5" step="0.1" value="1.0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <span class="slider-label">Light Warmth Shift</span>
+                  <span class="slider-val" id="val-warmth">0°</span>
+                </div>
+                <input class="lab-range" id="slider-warmth" type="range" min="-35" max="35" step="1" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <span class="slider-label">Exposure / Brightness</span>
+                  <span class="slider-val" id="val-exposure">100%</span>
+                </div>
+                <input class="lab-range" id="slider-exposure" type="range" min="86" max="110" step="1" value="100" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <span class="slider-label">Field Density &amp; Coupling</span>
+                  <span class="slider-val" id="val-density">42 nodes</span>
+                </div>
+                <input class="lab-range" id="slider-density" type="range" min="16" max="80" step="2" value="42" />
+              </div>
+            </div>
+
+            <div class="lab-panel-actions">
+              <button class="btn btn-primary" type="button" id="pulse-ripple-btn">Emit Wave Pulse ✨</button>
+              <button class="btn btn-ghost" type="button" id="sync-section-btn">Follow Active Section</button>
+            </div>
+          </div>
+
+          <div class="lab-stage-card">
+            <div class="lab-stage-top">
+              <span class="lab-scene-name" id="lab-scene-name">SCENE · STUDIO DAYLIGHT</span>
+              <span class="lab-scene-cue" id="lab-scene-cue">“Move your cursor or click inside the field to ripple the surrounding air.”</span>
+            </div>
+
+            <canvas class="lab-sim-canvas" id="lab-sim-canvas" aria-label="Interactive particle and wave simulation"></canvas>
+
+            <div class="lab-stage-footer">
+              <span>Click/drag in the lab to bend currents · Applies site-wide</span>
+              <span class="lab-telemetry" id="lab-telemetry">COHERENCE 0.84 · SCROLL 0%</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- PHOTOGRAPHY -->
-    <section id="photography" class="section section-tinted" data-glow="rgba(245, 158, 11, 0.16)" aria-labelledby="photo-heading">
+    <section id="photography" class="section" data-glow="rgba(245, 158, 11, 0.16)" data-env-preset="golden" data-env-label="Golden Hour" aria-labelledby="photo-heading">
       <div class="container">
         <div class="section-header reveal">
           <h2 id="photo-heading" class="section-title">Photography</h2>
@@ -2610,7 +2722,7 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section" data-glow="rgba(16, 185, 129, 0.14)" aria-labelledby="contact-heading">
+    <section id="contact" class="section section-tinted" data-glow="rgba(16, 185, 129, 0.14)" data-env-preset="night" data-env-label="Quiet Evening" aria-labelledby="contact-heading">
       <div class="container contact-inner">
         <div class="reveal">
           <h2 id="contact-heading" class="contact-title">Let's Connect</h2>
@@ -2693,6 +2805,149 @@
       };
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+      /* Shared Live Environment State (drives both site-wide atmosphere & Mini-Lab) */
+      const ENV_PRESETS = {
+        daylight: {
+          name: "Studio Daylight",
+          drift: 1.0,
+          warmth: 0,
+          exposure: 100,
+          density: 42,
+          color: "#2563eb",
+          particle: "rgba(37, 99, 235, 0.34)",
+          link: "rgba(37, 99, 235, 0.11)",
+          cue: "“Clear daylight — responsive currents following your cursor across the page.”"
+        },
+        breeze: {
+          name: "Morning Breeze",
+          drift: 1.35,
+          warmth: -8,
+          exposure: 101,
+          density: 46,
+          color: "#0284c7",
+          particle: "rgba(2, 132, 199, 0.36)",
+          link: "rgba(14, 165, 233, 0.12)",
+          cue: "“Steady horizontal drift — grounded stories moving calmly like wind through leaves.”"
+        },
+        signal: {
+          name: "Neural Pulse",
+          drift: 1.65,
+          warmth: -4,
+          exposure: 100,
+          density: 58,
+          color: "#059669",
+          particle: "rgba(5, 150, 105, 0.38)",
+          link: "rgba(16, 185, 129, 0.14)",
+          cue: "“Tighter lattice coupling — nodes connecting as you explore models, code, and tools.”"
+        },
+        field: {
+          name: "Research Field",
+          drift: 1.15,
+          warmth: 6,
+          exposure: 100,
+          density: 48,
+          color: "#4f46e5",
+          particle: "rgba(79, 70, 229, 0.34)",
+          link: "rgba(99, 102, 241, 0.12)",
+          cue: "“Measured wave cadence — builds, papers, and experiments settling into structure.”"
+        },
+        golden: {
+          name: "Golden Hour",
+          drift: 0.9,
+          warmth: 16,
+          exposure: 102,
+          density: 52,
+          color: "#d97706",
+          particle: "rgba(217, 119, 6, 0.38)",
+          link: "rgba(245, 158, 11, 0.14)",
+          cue: "“Warm late-afternoon light — floating motes catching the angle of the lens.”"
+        },
+        night: {
+          name: "Quiet Evening",
+          drift: 0.65,
+          warmth: -10,
+          exposure: 97,
+          density: 36,
+          color: "#0f766e",
+          particle: "rgba(15, 118, 110, 0.32)",
+          link: "rgba(17, 24, 39, 0.09)",
+          cue: "“Unrushed twilight — slow, deliberate ripples as you reach the end of the scroll.”"
+        }
+      };
+
+      const envState = {
+        preset: "daylight",
+        drift: 1.0,
+        warmth: 0,
+        exposure: 100,
+        density: 42,
+        autoFollowSection: true,
+        scrollRatio: 0,
+        pointerX: window.innerWidth * 0.5,
+        pointerY: window.innerHeight * 0.45,
+        activeSectionLabel: "Hero"
+      };
+
+      const applyVisualCssVars = () => {
+        const p = ENV_PRESETS[envState.preset] || ENV_PRESETS.daylight;
+        document.documentElement.style.setProperty("--env-warmth", `${envState.warmth}deg`);
+        document.documentElement.style.setProperty("--env-exposure", String(envState.exposure / 100));
+        document.documentElement.style.setProperty("--env-accent", p.color);
+
+        const dot = document.getElementById("scene-pulse-dot");
+        const labelEl = document.getElementById("scene-label");
+        const subEl = document.getElementById("scene-sub");
+        const sceneNameEl = document.getElementById("lab-scene-name");
+        const sceneCueEl = document.getElementById("lab-scene-cue");
+        const modeBadgeEl = document.getElementById("lab-mode-badge");
+
+        if (dot) dot.style.background = p.color;
+        if (labelEl) labelEl.textContent = p.name;
+        if (subEl) subEl.textContent = `· ${envState.activeSectionLabel}`;
+        if (sceneNameEl) sceneNameEl.textContent = `SCENE · ${p.name.toUpperCase()}`;
+        if (sceneCueEl) sceneCueEl.textContent = p.cue;
+        if (modeBadgeEl) modeBadgeEl.textContent = envState.autoFollowSection ? "Auto-Syncing" : "Manual Lab";
+
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-preset") === envState.preset);
+        });
+      };
+
+      const syncSlidersFromState = () => {
+        const sDrift = document.getElementById("slider-drift");
+        const sWarmth = document.getElementById("slider-warmth");
+        const sExposure = document.getElementById("slider-exposure");
+        const sDensity = document.getElementById("slider-density");
+
+        const vDrift = document.getElementById("val-drift");
+        const vWarmth = document.getElementById("val-warmth");
+        const vExposure = document.getElementById("val-exposure");
+        const vDensity = document.getElementById("val-density");
+
+        if (sDrift) sDrift.value = String(envState.drift);
+        if (sWarmth) sWarmth.value = String(envState.warmth);
+        if (sExposure) sExposure.value = String(envState.exposure);
+        if (sDensity) sDensity.value = String(envState.density);
+
+        if (vDrift) vDrift.textContent = `${envState.drift.toFixed(1)}x`;
+        if (vWarmth) vWarmth.textContent = `${envState.warmth > 0 ? "+" : ""}${envState.warmth}°`;
+        if (vExposure) vExposure.textContent = `${envState.exposure}%`;
+        if (vDensity) vDensity.textContent = `${envState.density} nodes`;
+      };
+
+      const setEnvironmentPreset = (presetKey, fromSection = false) => {
+        const p = ENV_PRESETS[presetKey];
+        if (!p) return;
+        envState.preset = presetKey;
+        envState.drift = p.drift;
+        envState.warmth = p.warmth;
+        envState.exposure = p.exposure;
+        envState.density = p.density;
+        if (!fromSection) envState.autoFollowSection = false;
+        syncSlidersFromState();
+        applyVisualCssVars();
+      };
+
       /* 1. Year, Shrinking Dashboard, Scroll Progress & Section Glow Effects */
       const yearEl = document.getElementById("current-year");
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -2712,6 +2967,7 @@
         const vh = window.innerHeight || 800;
         const docHeight = Math.max(1, document.documentElement.scrollHeight - vh);
         const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
+        envState.scrollRatio = ratio;
 
         if (progressBar) {
           progressBar.style.width = (ratio * 100) + "%";
@@ -2721,8 +2977,9 @@
         }
 
         if (!reduceMotion) {
+          const speedScale = 0.4 + envState.drift * 0.6;
           if (gridLayer) {
-            gridLayer.style.setProperty("--grid-y", `${-(scrollTop * 0.16).toFixed(1)}px`);
+            gridLayer.style.setProperty("--grid-y", `${-(scrollTop * 0.16 * speedScale).toFixed(1)}px`);
             gridLayer.style.setProperty("--grid-r", `${(Math.sin(ratio * Math.PI) * 1.1).toFixed(2)}deg`);
           }
           if (orb1) {
@@ -2754,6 +3011,14 @@
               if (glowColor && orb1) {
                 orb1.style.background = `radial-gradient(circle, ${glowColor}, transparent 72%)`;
               }
+              const heading = sec.querySelector("h1, h2");
+              envState.activeSectionLabel = heading ? heading.textContent.trim().split(" ")[0] : sec.id;
+              const presetAttr = sec.getAttribute("data-env-preset");
+              if (envState.autoFollowSection && presetAttr && presetAttr !== envState.preset) {
+                setEnvironmentPreset(presetAttr, true);
+              } else {
+                applyVisualCssVars();
+              }
             }
           });
 
@@ -2773,7 +3038,10 @@
       };
 
       window.addEventListener("scroll", updateScrollEffects, { passive: true });
-      updateScrollEffects();
+      window.addEventListener("pointermove", (e) => {
+        envState.pointerX = e.clientX;
+        envState.pointerY = e.clientY;
+      }, { passive: true });
 
       if (photoSection && !reduceMotion) {
         photoSection.addEventListener("pointermove", (e) => {
@@ -2899,7 +3167,7 @@
       }
 
       /* 4. Staggered Delays + Scroll Reveal */
-      document.querySelectorAll(".skills-grid, .projects-stack, .cert-grid, .pillars-grid, .paper-list, .open-gallery-grid, .deadends-stack").forEach((grid) => {
+      document.querySelectorAll(".skills-grid, .projects-stack, .cert-grid, .pillars-grid, .paper-list, .open-gallery-grid").forEach((grid) => {
         Array.from(grid.children).forEach((child, i) => child.style.setProperty("--i", i));
       });
 
@@ -2924,8 +3192,7 @@
       const roles = [
         { prefix: "I am an", word: "AI & ML Enthusiast" },
         { prefix: "I am a", word: "Photophile" },
-        { prefix: "I am an", word: "IEEE Publisher" },
-        { prefix: "I am a", word: "Software Builder" }
+        { prefix: "I am an", word: "IEEE Publisher" }
       ];
       if (roleEl && !reduceMotion) {
         let roleIdx = 0;
@@ -2941,7 +3208,7 @@
       }
 
       /* 6. Cursor Spotlight on Cards */
-      document.querySelectorAll(".project-card, .skill-card, .pillar-card, .cert-card, .paper-item, .note-card").forEach((card) => {
+      document.querySelectorAll(".project-card, .skill-card, .pillar-card, .cert-card, .paper-item").forEach((card) => {
         card.classList.add("spot");
         card.addEventListener("pointermove", (e) => {
           const b = card.getBoundingClientRect();
@@ -2998,7 +3265,257 @@
         });
       });
 
-      /* 9. Polaroid Live Camera */
+      /* 9. Interactive Mini-Lab & Site-Wide Living Atmosphere Engine */
+      const atmCanvas = document.getElementById("atmosphere-canvas");
+      const atmCtx = atmCanvas ? atmCanvas.getContext("2d") : null;
+      const labCanvas = document.getElementById("lab-sim-canvas");
+      const labCtx = labCanvas ? labCanvas.getContext("2d") : null;
+      const telemetryEl = document.getElementById("lab-telemetry");
+
+      const ripples = [];
+      const spawnRipple = (nx, ny, strength = 1) => {
+        ripples.push({ x: nx, y: ny, r: 0.02, strength, alpha: 0.85 });
+        if (ripples.length > 10) ripples.shift();
+      };
+
+      const particles = [];
+      const rebuildParticles = (count) => {
+        particles.length = 0;
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random(),
+            y: Math.random(),
+            vx: (Math.random() - 0.5) * 0.0008,
+            vy: (Math.random() - 0.5) * 0.0008,
+            size: 1.5 + Math.random() * 2.2,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      };
+      rebuildParticles(envState.density);
+
+      const resizeCanvases = () => {
+        if (atmCanvas) {
+          atmCanvas.width = window.innerWidth;
+          atmCanvas.height = window.innerHeight;
+        }
+        if (labCanvas) {
+          const rect = labCanvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            labCanvas.width = Math.round(rect.width * Math.min(window.devicePixelRatio || 1, 2));
+            labCanvas.height = Math.round(rect.height * Math.min(window.devicePixelRatio || 1, 2));
+          }
+        }
+      };
+      window.addEventListener("resize", resizeCanvases, { passive: true });
+      resizeCanvases();
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-preset");
+          if (key) {
+            setEnvironmentPreset(key, false);
+            spawnRipple(0.5, 0.5, 1.2);
+          }
+        });
+      });
+
+      const sDrift = document.getElementById("slider-drift");
+      const sWarmth = document.getElementById("slider-warmth");
+      const sExposure = document.getElementById("slider-exposure");
+      const sDensity = document.getElementById("slider-density");
+
+      if (sDrift) {
+        sDrift.addEventListener("input", () => {
+          envState.drift = parseFloat(sDrift.value);
+          envState.autoFollowSection = false;
+          syncSlidersFromState();
+          applyVisualCssVars();
+        });
+      }
+      if (sWarmth) {
+        sWarmth.addEventListener("input", () => {
+          envState.warmth = parseInt(sWarmth.value, 10);
+          envState.autoFollowSection = false;
+          syncSlidersFromState();
+          applyVisualCssVars();
+        });
+      }
+      if (sExposure) {
+        sExposure.addEventListener("input", () => {
+          envState.exposure = parseInt(sExposure.value, 10);
+          envState.autoFollowSection = false;
+          syncSlidersFromState();
+          applyVisualCssVars();
+        });
+      }
+      if (sDensity) {
+        sDensity.addEventListener("input", () => {
+          envState.density = parseInt(sDensity.value, 10);
+          envState.autoFollowSection = false;
+          rebuildParticles(envState.density);
+          syncSlidersFromState();
+          applyVisualCssVars();
+        });
+      }
+
+      const pulseBtn = document.getElementById("pulse-ripple-btn");
+      if (pulseBtn) {
+        pulseBtn.addEventListener("click", () => {
+          spawnRipple(0.25 + Math.random() * 0.5, 0.25 + Math.random() * 0.5, 1.4);
+        });
+      }
+
+      const syncSectionBtn = document.getElementById("sync-section-btn");
+      if (syncSectionBtn) {
+        syncSectionBtn.addEventListener("click", () => {
+          envState.autoFollowSection = true;
+          updateScrollEffects();
+          applyVisualCssVars();
+        });
+      }
+
+      if (labCanvas) {
+        labCanvas.addEventListener("pointerdown", (e) => {
+          const r = labCanvas.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / Math.max(1, r.width);
+          const ny = (e.clientY - r.top) / Math.max(1, r.height);
+          spawnRipple(nx, ny, 1.35);
+        });
+        labCanvas.addEventListener("pointermove", (e) => {
+          const r = labCanvas.getBoundingClientRect();
+          envState.pointerX = ((e.clientX - r.left) / Math.max(1, r.width)) * window.innerWidth;
+          envState.pointerY = ((e.clientY - r.top) / Math.max(1, r.height)) * window.innerHeight;
+        });
+      }
+
+      let t = 0;
+      const renderAtmosphere = () => {
+        if (!reduceMotion) {
+          t += 0.012 * (0.25 + envState.drift);
+          if (particles.length !== envState.density) rebuildParticles(envState.density);
+
+          const pxNorm = envState.pointerX / Math.max(1, window.innerWidth);
+          const pyNorm = envState.pointerY / Math.max(1, window.innerHeight);
+          const preset = ENV_PRESETS[envState.preset] || ENV_PRESETS.daylight;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            const angle = Math.cos(p.x * 5 + t) + Math.sin(p.y * 5 + t * 0.8);
+            const dxToCursor = pxNorm - p.x;
+            const dyToCursor = pyNorm - p.y;
+            const dist = Math.hypot(dxToCursor, dyToCursor) + 0.001;
+            const pull = dist < 0.25 ? (0.25 - dist) * 0.00045 : 0;
+
+            p.x += (Math.cos(angle) * 0.00045 * envState.drift) + (dxToCursor / dist) * pull;
+            p.y += (Math.sin(angle) * 0.00045 * envState.drift) + (dyToCursor / dist) * pull - 0.00012 * envState.drift;
+
+            if (p.x < -0.05) p.x = 1.05;
+            if (p.x > 1.05) p.x = -0.05;
+            if (p.y < -0.05) p.y = 1.05;
+            if (p.y > 1.05) p.y = -0.05;
+          }
+
+          for (let r = ripples.length - 1; r >= 0; r--) {
+            ripples[r].r += 0.012 * (0.5 + envState.drift * 0.6);
+            ripples[r].alpha *= 0.965;
+            if (ripples[r].alpha < 0.02 || ripples[r].r > 1.5) ripples.splice(r, 1);
+          }
+
+          /* Page-wide subtle living motes & threads */
+          if (atmCtx && atmCanvas) {
+            atmCtx.clearRect(0, 0, atmCanvas.width, atmCanvas.height);
+            const maxDist = Math.min(atmCanvas.width, atmCanvas.height) * 0.13;
+            atmCtx.strokeStyle = preset.link;
+            atmCtx.lineWidth = 1;
+
+            for (let i = 0; i < particles.length; i++) {
+              const a = particles[i];
+              const ax = a.x * atmCanvas.width;
+              const ay = a.y * atmCanvas.height;
+
+              atmCtx.beginPath();
+              atmCtx.arc(ax, ay, a.size, 0, Math.PI * 2);
+              atmCtx.fillStyle = preset.particle;
+              atmCtx.fill();
+
+              for (let j = i + 1; j < particles.length; j++) {
+                const b = particles[j];
+                const bx = b.x * atmCanvas.width;
+                const by = b.y * atmCanvas.height;
+                const d = Math.hypot(ax - bx, ay - by);
+                if (d < maxDist) {
+                  atmCtx.beginPath();
+                  atmCtx.moveTo(ax, ay);
+                  atmCtx.lineTo(bx, by);
+                  atmCtx.stroke();
+                }
+              }
+            }
+          }
+
+          /* Mini-Lab live wave & field visualization */
+          if (labCtx && labCanvas) {
+            const w = labCanvas.width;
+            const h = labCanvas.height;
+            labCtx.clearRect(0, 0, w, h);
+
+            const grad = labCtx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, "#0b1120");
+            grad.addColorStop(1, "#1e293b");
+            labCtx.fillStyle = grad;
+            labCtx.fillRect(0, 0, w, h);
+
+            /* Harmonic wave ribbons */
+            for (let wave = 0; wave < 3; wave++) {
+              labCtx.beginPath();
+              for (let x = 0; x <= w; x += 8) {
+                const nx = x / w;
+                const waveY =
+                  h * (0.35 + wave * 0.16) +
+                  Math.sin(nx * 6 + t * (1.4 + wave * 0.35) + wave) * (10 + envState.drift * 8) +
+                  Math.cos(nx * 11 - t * 1.1) * 4;
+                if (x === 0) labCtx.moveTo(x, waveY);
+                else labCtx.lineTo(x, waveY);
+              }
+              labCtx.strokeStyle = wave === 1 ? preset.color : "rgba(255, 255, 255, 0.14)";
+              labCtx.lineWidth = wave === 1 ? 2.2 : 1.2;
+              labCtx.stroke();
+            }
+
+            /* Ripples */
+            ripples.forEach((rp) => {
+              labCtx.beginPath();
+              labCtx.arc(rp.x * w, rp.y * h, rp.r * Math.max(w, h), 0, Math.PI * 2);
+              labCtx.strokeStyle = preset.color;
+              labCtx.globalAlpha = Math.max(0, rp.alpha * 0.7);
+              labCtx.lineWidth = 2;
+              labCtx.stroke();
+              labCtx.globalAlpha = 1;
+            });
+
+            /* Nodes */
+            particles.forEach((p) => {
+              const px = p.x * w;
+              const py = p.y * h;
+              labCtx.beginPath();
+              labCtx.arc(px, py, p.size * 1.35, 0, Math.PI * 2);
+              labCtx.fillStyle = "#f8fafc";
+              labCtx.fill();
+            });
+          }
+
+          if (telemetryEl) {
+            const coherence = Math.min(0.99, (0.68 + (envState.density / 80) * 0.25 + Math.sin(t) * 0.04)).toFixed(2);
+            telemetryEl.textContent = `COHERENCE ${coherence} · SCROLL ${Math.round(envState.scrollRatio * 100)}%`;
+          }
+        }
+        requestAnimationFrame(renderAtmosphere);
+      };
+      updateScrollEffects();
+      requestAnimationFrame(renderAtmosphere);
+
+      /* 10. Polaroid Live Camera */
       const captureBtn = document.getElementById("capture-btn");
       const cameraBody = document.getElementById("polaroid-camera");
       const cameraFlash = document.getElementById("camera-flash");
@@ -3173,7 +3690,7 @@
 
       if (closeWebcamBtn) closeWebcamBtn.addEventListener("click", stopWebcam);
 
-      /* 10. Lightbox */
+      /* 11. Lightbox */
       const triggers = Array.from(document.querySelectorAll(".photo-trigger"));
       const lightbox = document.getElementById("lightbox");
       const lbImg = lightbox ? lightbox.querySelector("[data-lightbox-img]") : null;
