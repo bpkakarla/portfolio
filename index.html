@@ -1254,169 +1254,267 @@
     .cert-badge-icon { font-size: 1.05rem; color: var(--text-muted); }
 
     /* =========================================================
-       INTERACTIVE MINI-LAB & LIVING ENVIRONMENT PLAYGROUND
+       GEN Z CHILL ZONE & VIBE CHECK GAME (REPLACES LAB)
     ========================================================= */
-    .lab-shell {
+    .vibe-game-shell {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
-      gap: clamp(1.35rem, 3vw, 2.25rem);
-      align-items: stretch;
-    }
-
-    .lab-controls-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.35rem;
-      padding: clamp(1.35rem, 2.5vw, 1.85rem);
       border-radius: var(--radius-lg);
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-md);
+      padding: clamp(1.35rem, 2.8vw, 2rem);
     }
 
-    .lab-panel-top {
+    .vibe-game-top {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.25rem;
+    }
+
+    .vibe-mode-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 0.3rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      gap: 0.25rem;
+    }
+
+    .vibe-mode-tab {
+      padding: 0.48rem 1.05rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .vibe-mode-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .vibe-mode-tab.is-active {
+      background: var(--accent-ink);
+      color: #ffffff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .vibe-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .vibe-hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .vibe-hud-pill strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .vibe-arena-bar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .lab-panel-title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-    .lab-auto-badge {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      padding: 0.22rem 0.65rem;
-      border-radius: var(--radius-pill);
-      background: var(--accent-emerald-soft);
-      color: var(--accent-emerald);
-      font-weight: 500;
+      margin-bottom: 0.95rem;
     }
 
-    .preset-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-    .preset-btn {
-      padding: 0.38rem 0.85rem;
-      border-radius: var(--radius-pill);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
+    .vibe-toast {
+      margin: 0;
+      font-size: 0.88rem;
       color: var(--text-secondary);
-      background: var(--bg-canvas);
+      background: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
-      transition: all 0.2s ease;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-pill);
     }
-    .preset-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
-    .preset-btn.is-active {
-      background: var(--accent-ink);
-      color: #ffffff;
+
+    .vibe-bubble-arena {
+      position: relative;
+      height: 300px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(248, 250, 252, 0.9) 0%, rgba(243, 244, 246, 0.85) 50%, rgba(236, 253, 245, 0.75) 100%);
+      border: 1px dashed var(--border-strong);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .vibe-orb-btn {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.56rem 1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      animation: vibeFloat var(--float-dur, 6s) ease-in-out infinite alternate;
+      transition: transform 0.22s var(--ease-spring), opacity 0.28s ease, box-shadow 0.22s ease;
+    }
+
+    .vibe-orb-btn:hover {
+      transform: scale(1.07);
+      box-shadow: var(--shadow-md);
       border-color: var(--accent-ink);
     }
 
-    .slider-stack {
-      display: grid;
-      gap: 1rem;
-    }
-    .slider-row {
-      display: grid;
-      gap: 0.35rem;
-    }
-    .slider-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 0.84rem;
-    }
-    .slider-label {
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-    .slider-val {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-    .lab-range {
-      width: 100%;
-      accent-color: var(--accent-ink);
-      cursor: pointer;
+    .vibe-orb-btn.is-popped {
+      transform: scale(1.35);
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .lab-panel-actions {
+    .vibe-float-plus {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      pointer-events: none;
+      animation: vibePlusUp 0.95s var(--ease-out) forwards;
+    }
+
+    @keyframes vibeFloat {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(var(--dx, 14px), var(--dy, -14px)); }
+    }
+
+    @keyframes vibePlusUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-32px) scale(1.1); }
+    }
+
+    .vibe-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      padding-top: 0.5rem;
+      gap: 0.5rem 1.15rem;
+      margin-top: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
     }
 
-    .lab-stage-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(1.25rem, 2.4vw, 1.75rem);
-      border-radius: var(--radius-lg);
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(244, 244, 246, 0.9));
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
+    .vibe-card-stage {
+      padding: clamp(1.2rem, 2.5vw, 1.65rem);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
     }
-    .lab-stage-top {
+
+    .vibe-card-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
-    .lab-scene-name {
+
+    .vibe-step-badge {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-primary);
-    }
-    .lab-scene-cue {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.12rem;
+      font-size: 0.72rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
     }
-    .lab-sim-canvas {
-      width: 100%;
-      height: 290px;
-      border-radius: var(--radius-md);
-      background: #0f172a;
-      border: 1px solid rgba(17, 24, 39, 0.14);
-      display: block;
-      cursor: crosshair;
+
+    .vibe-prompt-title {
+      margin: 0 0 1.15rem;
+      font-size: clamp(1.08rem, 1.8vw, 1.28rem);
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--text-primary);
     }
-    .lab-stage-footer {
+
+    .vibe-choices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .vibe-choice-card {
+      text-align: left;
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .vibe-choice-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vibe-choice-card.is-picked {
+      border-color: var(--accent-ink);
+      background: var(--bg-subtle);
+      font-weight: 500;
+    }
+
+    .vibe-reply-bar {
+      margin-top: 1.1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
-      margin-top: 0.85rem;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
+      gap: 0.85rem;
     }
-    .lab-telemetry {
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      color: var(--text-muted);
+
+    .vibe-reply-bar[hidden] {
+      display: none;
+    }
+
+    .vibe-reply-text {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 820px) {
+      .vibe-choices-grid {
+        grid-template-columns: 1fr;
+      }
+      .vibe-bubble-arena {
+        height: 330px;
+      }
     }
 
     /* Cursor spotlight */
@@ -2194,8 +2292,8 @@
           <ul class="dash-nav-list">
             <li><a class="dash-link" href="#about">About</a></li>
             <li><a class="dash-link" href="#work">Work</a></li>
-            <li><a class="dash-link" href="#playground">Lab</a></li>
             <li><a class="dash-link" href="#photography">Photography</a></li>
+            <li><a class="dash-link" href="#vibe-check">Vibe Check</a></li>
           </ul>
         </nav>
 
@@ -2519,88 +2617,6 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE MINI-LAB & LIVING ENVIRONMENT PLAYGROUND -->
-    <section id="playground" class="section" data-glow="rgba(16, 185, 129, 0.15)" data-env-preset="signal" data-env-label="Live Field Lab" aria-labelledby="playground-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 id="playground-heading" class="section-title">Living Atmosphere &amp; Visual Lab</h2>
-          <p class="section-desc">The page shifts its ambient motion, light warmth, and live particle field as you move from section to section—or tune the environment yourself right here.</p>
-        </div>
-
-        <div class="lab-shell reveal">
-          <div class="lab-controls-panel">
-            <div>
-              <div class="lab-panel-top">
-                <h3 class="lab-panel-title">Environment &amp; Signal Lab</h3>
-                <span class="lab-auto-badge" id="lab-mode-badge">Auto-Syncing</span>
-              </div>
-
-              <div class="preset-pills" style="margin-top: 1rem;" role="group" aria-label="Environment Mood Presets">
-                <button class="preset-btn is-active" type="button" data-preset="daylight">☀️ Daylight</button>
-                <button class="preset-btn" type="button" data-preset="breeze">🍃 Breeze</button>
-                <button class="preset-btn" type="button" data-preset="signal">⚡ Neural</button>
-                <button class="preset-btn" type="button" data-preset="golden">🌅 Golden Dusk</button>
-                <button class="preset-btn" type="button" data-preset="night">🌙 Midnight</button>
-              </div>
-            </div>
-
-            <div class="slider-stack">
-              <div class="slider-row">
-                <div class="slider-meta">
-                  <span class="slider-label">Ambient Drift &amp; Flow</span>
-                  <span class="slider-val" id="val-drift">1.0x</span>
-                </div>
-                <input class="lab-range" id="slider-drift" type="range" min="0" max="2.5" step="0.1" value="1.0" />
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-meta">
-                  <span class="slider-label">Light Warmth Shift</span>
-                  <span class="slider-val" id="val-warmth">0°</span>
-                </div>
-                <input class="lab-range" id="slider-warmth" type="range" min="-35" max="35" step="1" value="0" />
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-meta">
-                  <span class="slider-label">Exposure / Brightness</span>
-                  <span class="slider-val" id="val-exposure">100%</span>
-                </div>
-                <input class="lab-range" id="slider-exposure" type="range" min="86" max="110" step="1" value="100" />
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-meta">
-                  <span class="slider-label">Field Density &amp; Coupling</span>
-                  <span class="slider-val" id="val-density">42 nodes</span>
-                </div>
-                <input class="lab-range" id="slider-density" type="range" min="16" max="80" step="2" value="42" />
-              </div>
-            </div>
-
-            <div class="lab-panel-actions">
-              <button class="btn btn-primary" type="button" id="pulse-ripple-btn">Emit Wave Pulse ✨</button>
-              <button class="btn btn-ghost" type="button" id="sync-section-btn">Follow Active Section</button>
-            </div>
-          </div>
-
-          <div class="lab-stage-card">
-            <div class="lab-stage-top">
-              <span class="lab-scene-name" id="lab-scene-name">SCENE · STUDIO DAYLIGHT</span>
-              <span class="lab-scene-cue" id="lab-scene-cue">“Move your cursor or click inside the field to ripple the surrounding air.”</span>
-            </div>
-
-            <canvas class="lab-sim-canvas" id="lab-sim-canvas" aria-label="Interactive particle and wave simulation"></canvas>
-
-            <div class="lab-stage-footer">
-              <span>Click/drag in the lab to bend currents · Applies site-wide</span>
-              <span class="lab-telemetry" id="lab-telemetry">COHERENCE 0.84 · SCROLL 0%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- PHOTOGRAPHY -->
     <section id="photography" class="section" data-glow="rgba(245, 158, 11, 0.16)" data-env-preset="golden" data-env-label="Golden Hour" aria-labelledby="photo-heading">
       <div class="container">
@@ -2715,6 +2731,72 @@
                   <img src="assets/images/photo6.jpeg" width="960" height="1280" alt="A vintage wheeled cannon on a circular stone pad in a tiled plaza at sunset, with a branching solar structure and a red-and-cream rail coach in the background." loading="lazy" decoding="async" />
                 </button>
               </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEN Z RELAXING MINI-GAME (BELOW PHOTOGRAPHY) -->
+    <section id="vibe-check" class="section" data-glow="rgba(16, 185, 129, 0.14)" data-env-preset="signal" data-env-label="Chill Zone" aria-labelledby="vibe-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="vibe-heading" class="section-title">Vibe Check: Chill Zone ✨</h2>
+          <p class="section-desc">Take a 30-second breather after scrolling the frames—pop floating mood orbs to stack aura points, or play through zero-stress Gen Z scenario cards at your own pace.</p>
+        </div>
+
+        <div class="vibe-game-shell reveal">
+          <div class="vibe-game-top">
+            <div class="vibe-mode-tabs" role="tablist" aria-label="Chill Game Modes">
+              <button class="vibe-mode-tab is-active" type="button" data-vibe-tab="aura" role="tab" aria-selected="true">🫧 Aura Bubble Pop</button>
+              <button class="vibe-mode-tab" type="button" data-vibe-tab="cards" role="tab" aria-selected="false">🔮 Pass the Vibe Check</button>
+            </div>
+
+            <div class="vibe-hud" aria-live="polite">
+              <div class="vibe-hud-pill">
+                <span>Aura</span>
+                <strong id="vibe-aura-score">+100</strong>
+              </div>
+              <div class="vibe-hud-pill">
+                <span>Mood</span>
+                <strong id="vibe-mood-label">Unbothered 😌</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 1: Relaxing Aura Bubble Pop -->
+          <div id="vibe-panel-aura">
+            <div class="vibe-arena-bar">
+              <p class="vibe-toast" id="vibe-toast">Tap any floating vibe orb to collect good energy. Zero timers, zero L's.</p>
+              <button class="btn-mini" type="button" id="vibe-spawn-btn">+ Spawn More Vibes</button>
+            </div>
+
+            <div class="vibe-bubble-arena" id="vibe-bubble-arena" aria-label="Relaxing floating vibe orbs canvas"></div>
+
+            <div class="vibe-legend">
+              <span>✨ +15 Main Character</span>
+              <span>🍵 +20 Iced Matcha</span>
+              <span>🎧 +25 Lo-Fi Beats</span>
+              <span>🦋 +30 Immaculate Vibe</span>
+              <span>📵 +10 Do Not Disturb</span>
+            </div>
+          </div>
+
+          <!-- Mode 2: Pass the Vibe Check Cards -->
+          <div id="vibe-panel-cards" hidden>
+            <div class="vibe-card-stage">
+              <div class="vibe-card-top">
+                <span class="vibe-step-badge" id="vibe-card-counter">Scenario 1 / 5</span>
+                <span class="vibe-step-badge">No wrong answers · Pure aura</span>
+              </div>
+
+              <h3 class="vibe-prompt-title" id="vibe-card-prompt"></h3>
+              <div class="vibe-choices-grid" id="vibe-card-choices"></div>
+
+              <div class="vibe-reply-bar" id="vibe-reply-bar" hidden>
+                <p class="vibe-reply-text" id="vibe-reply-text"></p>
+                <button class="btn btn-primary" type="button" id="vibe-next-card-btn">Next Vibe Card &rarr;</button>
+              </div>
             </div>
           </div>
         </div>
@@ -3265,18 +3347,9 @@
         });
       });
 
-      /* 9. Interactive Mini-Lab & Site-Wide Living Atmosphere Engine */
+      /* 9. Site-Wide Living Atmosphere Engine & Gen Z Chill Game */
       const atmCanvas = document.getElementById("atmosphere-canvas");
       const atmCtx = atmCanvas ? atmCanvas.getContext("2d") : null;
-      const labCanvas = document.getElementById("lab-sim-canvas");
-      const labCtx = labCanvas ? labCanvas.getContext("2d") : null;
-      const telemetryEl = document.getElementById("lab-telemetry");
-
-      const ripples = [];
-      const spawnRipple = (nx, ny, strength = 1) => {
-        ripples.push({ x: nx, y: ny, r: 0.02, strength, alpha: 0.85 });
-        if (ripples.length > 10) ripples.shift();
-      };
 
       const particles = [];
       const rebuildParticles = (count) => {
@@ -3285,10 +3358,7 @@
           particles.push({
             x: Math.random(),
             y: Math.random(),
-            vx: (Math.random() - 0.5) * 0.0008,
-            vy: (Math.random() - 0.5) * 0.0008,
-            size: 1.5 + Math.random() * 2.2,
-            phase: Math.random() * Math.PI * 2
+            size: 1.5 + Math.random() * 2.1
           });
         }
       };
@@ -3299,95 +3369,9 @@
           atmCanvas.width = window.innerWidth;
           atmCanvas.height = window.innerHeight;
         }
-        if (labCanvas) {
-          const rect = labCanvas.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            labCanvas.width = Math.round(rect.width * Math.min(window.devicePixelRatio || 1, 2));
-            labCanvas.height = Math.round(rect.height * Math.min(window.devicePixelRatio || 1, 2));
-          }
-        }
       };
       window.addEventListener("resize", resizeCanvases, { passive: true });
       resizeCanvases();
-
-      document.querySelectorAll(".preset-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.getAttribute("data-preset");
-          if (key) {
-            setEnvironmentPreset(key, false);
-            spawnRipple(0.5, 0.5, 1.2);
-          }
-        });
-      });
-
-      const sDrift = document.getElementById("slider-drift");
-      const sWarmth = document.getElementById("slider-warmth");
-      const sExposure = document.getElementById("slider-exposure");
-      const sDensity = document.getElementById("slider-density");
-
-      if (sDrift) {
-        sDrift.addEventListener("input", () => {
-          envState.drift = parseFloat(sDrift.value);
-          envState.autoFollowSection = false;
-          syncSlidersFromState();
-          applyVisualCssVars();
-        });
-      }
-      if (sWarmth) {
-        sWarmth.addEventListener("input", () => {
-          envState.warmth = parseInt(sWarmth.value, 10);
-          envState.autoFollowSection = false;
-          syncSlidersFromState();
-          applyVisualCssVars();
-        });
-      }
-      if (sExposure) {
-        sExposure.addEventListener("input", () => {
-          envState.exposure = parseInt(sExposure.value, 10);
-          envState.autoFollowSection = false;
-          syncSlidersFromState();
-          applyVisualCssVars();
-        });
-      }
-      if (sDensity) {
-        sDensity.addEventListener("input", () => {
-          envState.density = parseInt(sDensity.value, 10);
-          envState.autoFollowSection = false;
-          rebuildParticles(envState.density);
-          syncSlidersFromState();
-          applyVisualCssVars();
-        });
-      }
-
-      const pulseBtn = document.getElementById("pulse-ripple-btn");
-      if (pulseBtn) {
-        pulseBtn.addEventListener("click", () => {
-          spawnRipple(0.25 + Math.random() * 0.5, 0.25 + Math.random() * 0.5, 1.4);
-        });
-      }
-
-      const syncSectionBtn = document.getElementById("sync-section-btn");
-      if (syncSectionBtn) {
-        syncSectionBtn.addEventListener("click", () => {
-          envState.autoFollowSection = true;
-          updateScrollEffects();
-          applyVisualCssVars();
-        });
-      }
-
-      if (labCanvas) {
-        labCanvas.addEventListener("pointerdown", (e) => {
-          const r = labCanvas.getBoundingClientRect();
-          const nx = (e.clientX - r.left) / Math.max(1, r.width);
-          const ny = (e.clientY - r.top) / Math.max(1, r.height);
-          spawnRipple(nx, ny, 1.35);
-        });
-        labCanvas.addEventListener("pointermove", (e) => {
-          const r = labCanvas.getBoundingClientRect();
-          envState.pointerX = ((e.clientX - r.left) / Math.max(1, r.width)) * window.innerWidth;
-          envState.pointerY = ((e.clientY - r.top) / Math.max(1, r.height)) * window.innerHeight;
-        });
-      }
 
       let t = 0;
       const renderAtmosphere = () => {
@@ -3416,13 +3400,6 @@
             if (p.y > 1.05) p.y = -0.05;
           }
 
-          for (let r = ripples.length - 1; r >= 0; r--) {
-            ripples[r].r += 0.012 * (0.5 + envState.drift * 0.6);
-            ripples[r].alpha *= 0.965;
-            if (ripples[r].alpha < 0.02 || ripples[r].r > 1.5) ripples.splice(r, 1);
-          }
-
-          /* Page-wide subtle living motes & threads */
           if (atmCtx && atmCanvas) {
             atmCtx.clearRect(0, 0, atmCanvas.width, atmCanvas.height);
             const maxDist = Math.min(atmCanvas.width, atmCanvas.height) * 0.13;
@@ -3453,67 +3430,208 @@
               }
             }
           }
-
-          /* Mini-Lab live wave & field visualization */
-          if (labCtx && labCanvas) {
-            const w = labCanvas.width;
-            const h = labCanvas.height;
-            labCtx.clearRect(0, 0, w, h);
-
-            const grad = labCtx.createLinearGradient(0, 0, w, h);
-            grad.addColorStop(0, "#0b1120");
-            grad.addColorStop(1, "#1e293b");
-            labCtx.fillStyle = grad;
-            labCtx.fillRect(0, 0, w, h);
-
-            /* Harmonic wave ribbons */
-            for (let wave = 0; wave < 3; wave++) {
-              labCtx.beginPath();
-              for (let x = 0; x <= w; x += 8) {
-                const nx = x / w;
-                const waveY =
-                  h * (0.35 + wave * 0.16) +
-                  Math.sin(nx * 6 + t * (1.4 + wave * 0.35) + wave) * (10 + envState.drift * 8) +
-                  Math.cos(nx * 11 - t * 1.1) * 4;
-                if (x === 0) labCtx.moveTo(x, waveY);
-                else labCtx.lineTo(x, waveY);
-              }
-              labCtx.strokeStyle = wave === 1 ? preset.color : "rgba(255, 255, 255, 0.14)";
-              labCtx.lineWidth = wave === 1 ? 2.2 : 1.2;
-              labCtx.stroke();
-            }
-
-            /* Ripples */
-            ripples.forEach((rp) => {
-              labCtx.beginPath();
-              labCtx.arc(rp.x * w, rp.y * h, rp.r * Math.max(w, h), 0, Math.PI * 2);
-              labCtx.strokeStyle = preset.color;
-              labCtx.globalAlpha = Math.max(0, rp.alpha * 0.7);
-              labCtx.lineWidth = 2;
-              labCtx.stroke();
-              labCtx.globalAlpha = 1;
-            });
-
-            /* Nodes */
-            particles.forEach((p) => {
-              const px = p.x * w;
-              const py = p.y * h;
-              labCtx.beginPath();
-              labCtx.arc(px, py, p.size * 1.35, 0, Math.PI * 2);
-              labCtx.fillStyle = "#f8fafc";
-              labCtx.fill();
-            });
-          }
-
-          if (telemetryEl) {
-            const coherence = Math.min(0.99, (0.68 + (envState.density / 80) * 0.25 + Math.sin(t) * 0.04)).toFixed(2);
-            telemetryEl.textContent = `COHERENCE ${coherence} · SCROLL ${Math.round(envState.scrollRatio * 100)}%`;
-          }
         }
         requestAnimationFrame(renderAtmosphere);
       };
       updateScrollEffects();
       requestAnimationFrame(renderAtmosphere);
+
+      /* Gen Z Chill Zone Game Logic */
+      let auraPoints = 100;
+      const auraScoreEl = document.getElementById("vibe-aura-score");
+      const moodLabelEl = document.getElementById("vibe-mood-label");
+      const vibeToastEl = document.getElementById("vibe-toast");
+
+      const getMoodForAura = (pts) => {
+        if (pts >= 400) return "Ascended ✨";
+        if (pts >= 280) return "Immaculate 🦋";
+        if (pts >= 190) return "Locked In 🍵";
+        if (pts >= 130) return "Chill & Thriving 🎧";
+        return "Unbothered 😌";
+      };
+
+      const awardAura = (delta, msg) => {
+        auraPoints += delta;
+        if (auraScoreEl) auraScoreEl.textContent = `+${auraPoints}`;
+        if (moodLabelEl) moodLabelEl.textContent = getMoodForAura(auraPoints);
+        if (vibeToastEl && msg) vibeToastEl.textContent = msg;
+      };
+
+      const vibeTabs = document.querySelectorAll("[data-vibe-tab]");
+      const panelAura = document.getElementById("vibe-panel-aura");
+      const panelCards = document.getElementById("vibe-panel-cards");
+
+      vibeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.getAttribute("data-vibe-tab");
+          vibeTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          if (panelAura) panelAura.hidden = target !== "aura";
+          if (panelCards) panelCards.hidden = target !== "cards";
+        });
+      });
+
+      const bubbleArena = document.getElementById("vibe-bubble-arena");
+      const spawnMoreBtn = document.getElementById("vibe-spawn-btn");
+      const vibeOrbs = [
+        { label: "✨ Main Character", pts: 15, note: "+15 Aura · Main character energy unlocked." },
+        { label: "🍵 Iced Matcha", pts: 20, note: "+20 Aura · Hydrated, unbothered, moisturized." },
+        { label: "🎧 Lo-Fi Beats", pts: 25, note: "+25 Aura · Deep focus without the stress." },
+        { label: "🦋 Immaculate Vibe", pts: 30, note: "+30 Aura · Rare immaculate energy collected!" },
+        { label: "📵 Do Not Disturb", pts: 10, note: "+10 Aura · Peace of mind protected." },
+        { label: "☁️ Zero Overthinking", pts: 20, note: "+20 Aura · Brain tabs closed successfully." },
+        { label: "🌿 Touching Grass", pts: 25, note: "+25 Aura · Fresh air boost received." }
+      ];
+
+      const spawnVibeOrb = () => {
+        if (!bubbleArena) return;
+        const item = vibeOrbs[Math.floor(Math.random() * vibeOrbs.length)];
+        const orb = document.createElement("button");
+        orb.type = "button";
+        orb.className = "vibe-orb-btn";
+        orb.textContent = item.label;
+
+        orb.style.left = `${6 + Math.random() * 66}%`;
+        orb.style.top = `${10 + Math.random() * 68}%`;
+        orb.style.setProperty("--dx", `${(Math.random() * 30 - 15).toFixed(1)}px`);
+        orb.style.setProperty("--dy", `${(Math.random() * 30 - 15).toFixed(1)}px`);
+        orb.style.setProperty("--float-dur", `${(4.5 + Math.random() * 3.5).toFixed(1)}s`);
+
+        orb.addEventListener("click", () => {
+          if (orb.classList.contains("is-popped")) return;
+          orb.classList.add("is-popped");
+
+          const plus = document.createElement("span");
+          plus.className = "vibe-float-plus";
+          plus.textContent = `+${item.pts} ✨`;
+          plus.style.left = orb.style.left;
+          plus.style.top = orb.style.top;
+          bubbleArena.appendChild(plus);
+          setTimeout(() => plus.remove(), 950);
+
+          awardAura(item.pts, item.note);
+
+          setTimeout(() => {
+            orb.remove();
+            if (bubbleArena.querySelectorAll(".vibe-orb-btn").length < 6) {
+              spawnVibeOrb();
+            }
+          }, 260);
+        });
+
+        bubbleArena.appendChild(orb);
+      };
+
+      if (bubbleArena) {
+        for (let i = 0; i < 7; i++) spawnVibeOrb();
+      }
+
+      if (spawnMoreBtn) {
+        spawnMoreBtn.addEventListener("click", () => {
+          const count = bubbleArena ? bubbleArena.querySelectorAll(".vibe-orb-btn").length : 0;
+          const toAdd = Math.max(0, 10 - count);
+          for (let i = 0; i < toAdd; i++) spawnVibeOrb();
+          awardAura(5, "+5 Aura · Fresh wave of chill orbs dropped.");
+        });
+      }
+
+      const vibeScenarios = [
+        {
+          prompt: "It’s 4:58 PM on a Friday and someone says “quick 5-minute sync?”",
+          choices: [
+            { text: "“Let’s drop it in async notes & revisit Monday!”", pts: 25, reply: "+25 Aura · Elite boundary setting. Weekend preserved." },
+            { text: "Join with iced coffee & mute on standby", pts: 20, reply: "+20 Aura · Calm, unbothered, professional poise." },
+            { text: "Send a thumbs-up emoji and close the laptop at 5:00", pts: 30, reply: "+30 Aura · True main-character time management." }
+          ]
+        },
+        {
+          prompt: "Your model trains cleanly on the first run with zero warnings.",
+          choices: [
+            { text: "Save the weights & commit immediately", pts: 25, reply: "+25 Aura · Lock in the W before touching anything else." },
+            { text: "Double-check validation metrics just to be 100% sure", pts: 20, reply: "+20 Aura · Healthy skepticism meets calm confidence." },
+            { text: "Take a 5-minute stretch break as a reward", pts: 30, reply: "+30 Aura · Balanced energy keeps the flow alive." }
+          ]
+        },
+        {
+          prompt: "You have 14 browser tabs open and lo-fi beats playing.",
+          choices: [
+            { text: "Close 10 tabs and feel instant mental clarity", pts: 30, reply: "+30 Aura · Decluttered screen, decluttered mind." },
+            { text: "Group them neatly and sip some water", pts: 20, reply: "+20 Aura · Organized chaos is still organized." },
+            { text: "Switch to a rain-sounds playlist for max chill", pts: 25, reply: "+25 Aura · Cozy productivity mode activated." }
+          ]
+        },
+        {
+          prompt: "You spot a golden-hour sunset right outside while debugging.",
+          choices: [
+            { text: "Grab your camera & snap an unedited frame before it fades", pts: 30, reply: "+30 Aura · Golden-hour instincts never miss." },
+            { text: "Step onto the balcony for 3 minutes of fresh air", pts: 25, reply: "+25 Aura · Touching grass resets the brain." },
+            { text: "Enjoy the sky & come back to spot the bug in 10 seconds", pts: 25, reply: "+25 Aura · Stepping back is a superpower." }
+          ]
+        },
+        {
+          prompt: "Someone snaps a Polaroid in your portfolio’s Photography booth.",
+          choices: [
+            { text: "“Appreciate you stopping by — hope the print turned out clean!”", pts: 30, reply: "+30 Aura · Wholesome, grounded, effortless." },
+            { text: "“Now go pop a few aura orbs in the Chill Zone below.”", pts: 25, reply: "+25 Aura · Smooth redirect to good vibes." },
+            { text: "Ask what they’re building or shooting lately", pts: 30, reply: "+30 Aura · Good energy attracts great collaborations." }
+          ]
+        }
+      ];
+
+      let vibeCardIndex = 0;
+      let vibeCardAnswered = false;
+
+      const cardCounterEl = document.getElementById("vibe-card-counter");
+      const cardPromptEl = document.getElementById("vibe-card-prompt");
+      const cardChoicesEl = document.getElementById("vibe-card-choices");
+      const replyBarEl = document.getElementById("vibe-reply-bar");
+      const replyTextEl = document.getElementById("vibe-reply-text");
+      const nextCardBtn = document.getElementById("vibe-next-card-btn");
+
+      const renderVibeCard = (idx) => {
+        const current = vibeScenarios[idx];
+        vibeCardAnswered = false;
+        if (cardCounterEl) cardCounterEl.textContent = `Scenario ${idx + 1} / ${vibeScenarios.length}`;
+        if (cardPromptEl) cardPromptEl.textContent = current.prompt;
+        if (replyBarEl) replyBarEl.hidden = true;
+
+        if (cardChoicesEl) {
+          cardChoicesEl.innerHTML = "";
+          current.choices.forEach((choice) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "vibe-choice-card";
+            btn.textContent = choice.text;
+
+            btn.addEventListener("click", () => {
+              cardChoicesEl.querySelectorAll(".vibe-choice-card").forEach((b) => b.classList.remove("is-picked"));
+              btn.classList.add("is-picked");
+
+              if (!vibeCardAnswered) {
+                vibeCardAnswered = true;
+                awardAura(choice.pts, choice.reply);
+              }
+
+              if (replyTextEl) replyTextEl.textContent = choice.reply;
+              if (replyBarEl) replyBarEl.hidden = false;
+            });
+
+            cardChoicesEl.appendChild(btn);
+          });
+        }
+      };
+
+      if (nextCardBtn) {
+        nextCardBtn.addEventListener("click", () => {
+          vibeCardIndex = (vibeCardIndex + 1) % vibeScenarios.length;
+          renderVibeCard(vibeCardIndex);
+        });
+      }
+
+      renderVibeCard(vibeCardIndex);
 
       /* 10. Polaroid Live Camera */
       const captureBtn = document.getElementById("capture-btn");
