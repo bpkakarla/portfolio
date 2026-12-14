@@ -1,321 +1,413 @@
-import { SKILLS, PROJECTS, PUBLICATIONS, CERTIFICATIONS, PHOTOS } from "../data/work.js";
-import { initScrollAndHeaderEffects } from "./scroll-effects.js";
-import { initPolaroidBooth } from "./polaroid-booth.js";
-import { initLightbox } from "./lightbox.js";
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhanu Prakash Kakarla — Applied AI, IEEE Research &amp; Photography</title>
+  <meta name="description" content="Portfolio of Bhanu Prakash Kakarla: CSE graduate, AI & ML Enthusiast, Photophile, and IEEE Publisher." />
+  <meta name="author" content="Bhanu Prakash Kakarla" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="canonical" href="https://bpkakarla.github.io/portfolio/" />
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bhanu Prakash Kakarla — Applied AI, IEEE Research &amp; Photography" />
+  <meta property="og:description" content="Computer Science graduate building applied AI systems, publishing peer-reviewed IEEE research, and capturing candid moments." />
+  <meta property="og:url" content="https://bpkakarla.github.io/portfolio/" />
+  <meta property="og:image" content="https://bpkakarla.github.io/portfolio/assets/images/profile.jpeg" />
 
-/* 1. Circular Canvas Favicon */
-function initFavicon() {
-  const iconLink = document.getElementById("favicon");
-  if (!iconLink) return;
-  const img = new Image();
-  img.crossOrigin = "anonymous";
-  img.onload = () => {
-    const size = Math.max(img.width, img.height) || 64;
-    const canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext("2d");
-    ctx.beginPath();
-    ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
-    ctx.closePath();
-    ctx.clip();
-    const scale = Math.max(size / img.width, size / img.height);
-    const w = img.width * scale;
-    const h = img.height * scale;
-    ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
-    iconLink.type = "image/png";
-    iconLink.href = canvas.toDataURL("image/png");
-  };
-  img.src = iconLink.href;
-}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@bpkakarla" />
+  <meta name="twitter:title" content="Bhanu Prakash Kakarla — Applied AI &amp; IEEE Research" />
+  <meta name="twitter:description" content="Applied AI builds, peer-reviewed IEEE research, and 35mm-inspired photography." />
+  <meta name="twitter:image" content="https://bpkakarla.github.io/portfolio/assets/images/profile.jpeg" />
 
-/* 2. Render Data-Driven Sections */
-function renderPortfolioData() {
-  const skillsContainer = document.getElementById("skills-container");
-  if (skillsContainer) {
-    skillsContainer.innerHTML = SKILLS.map(
-      (group, i) => `
-      <article class="skill-card reveal spot" style="--i:${i}">
-        <div class="skill-card-head"><h3>${group.category}</h3></div>
-        <ul class="skill-list">
-          ${group.items
-            .map((item) => `<li>${item.name}${item.level ? ` <span class="badge-level">${item.level}</span>` : ""}</li>`)
-            .join("")}
-        </ul>
-      </article>`
-    ).join("");
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="icon" id="favicon" href="assets/images/icon.jpeg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Bhanu Prakash Kakarla",
+    "email": "mailto:bpkakarla@gmail.com",
+    "sameAs": [
+      "https://scholar.google.com/citations?hl=en&user=Jo6OC0cAAAAJ",
+      "https://www.linkedin.com/in/bpkakarla",
+      "https://github.com/bpkakarla",
+      "https://instagram.com/bpkakarla",
+      "https://x.com/bpkakarla"
+    ]
   }
+  </script>
+</head>
+<body id="top">
+  <div class="scroll-bg-stage" id="scroll-bg-stage" aria-hidden="true">
+    <div class="scroll-grid-layer" id="scroll-grid"></div>
+    <div class="scroll-orb scroll-orb-1" id="orb-1"></div>
+    <div class="scroll-orb scroll-orb-2" id="orb-2"></div>
+    <div class="scroll-orb scroll-orb-3" id="orb-3"></div>
+  </div>
 
-  const projectsContainer = document.getElementById("projects-container");
-  if (projectsContainer) {
-    projectsContainer.innerHTML = PROJECTS.map(
-      (proj, i) => `
-      <article class="project-card reveal spot" style="--i:${i}">
-        <div class="project-icon" aria-hidden="true">${proj.icon}</div>
+  <div class="camera-flash-overlay" id="flash-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to Content</a>
+
+  <header class="site-header" data-header>
+    <div class="dashboard-capsule">
+      <div class="dash-left">
+        <a class="dash-logo-link" href="#top" aria-label="Bhanu Prakash Home">
+          <img src="assets/images/icon.jpeg" alt="Bhanu Prakash Logo" width="34" height="34" />
+        </a>
+
+        <div class="dash-status-pill" aria-label="Current Time, Timezone, and Weather">
+          <span class="dash-time-wrap">
+            <span id="dash-time">--:--</span>
+            <span class="dash-tz" id="dash-tz">IST</span>
+          </span>
+          <span class="dash-divider" aria-hidden="true"></span>
+          <button type="button" class="dash-weather-wrap" id="dash-weather" title="Click to update with your local weather" aria-label="Weather status; click to update with your local location">
+            ☀️ 28°
+          </button>
+        </div>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="dash-right-menu" aria-label="Toggle Navigation Menu">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+
+      <div id="dash-right-menu" class="dash-right">
+        <nav id="primary-nav" class="dash-nav" aria-label="Primary Navigation">
+          <ul class="dash-nav-list">
+            <li><a class="dash-link" href="#about">About</a></li>
+            <li><a class="dash-link" href="#work">Work</a></li>
+            <li><a class="dash-link" href="#photography">Photography</a></li>
+          </ul>
+        </nav>
+
+        <a class="dash-cta" href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-glow="rgba(59, 130, 246, 0.12)" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
         <div>
-          <header class="project-top">
-            <h3>${proj.title}</h3>
-            <p class="project-period"><time datetime="${proj.start}">${proj.periodLabel.split(" — ")[0]}</time> — <time datetime="${proj.end}">${proj.periodLabel.split(" — ")[1]}</time></p>
-          </header>
-          <p class="project-body">${proj.description}</p>
-          ${proj.note ? `<p class="project-note">${proj.note}</p>` : ""}
-          <ul class="tag-row" aria-label="Technologies">
-            ${proj.tags.map((t) => `<li>${t}</li>`).join("")}
+          <h1 id="hero-heading" class="hero-title">
+            Bhanu Prakash <span class="hero-title-serif">Kakarla</span>
+          </h1>
+
+          <p class="role-line" aria-live="polite">
+            <span id="role-prefix">I am an</span>
+            <span class="role-word" id="role-word">AI &amp; ML Enthusiast</span>
+          </p>
+
+          <p class="hero-lede">I study hard problems until they become something a person can use — a model, a service, or a clearer picture of the world.</p>
+          <p class="hero-sub">Computer Science graduate passionate about software development, emerging technologies, and continuous learning. Beyond technology, I have a keen passion for photography and capturing meaningful moments.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="assets/documents/Bhanu Prakash Kakarla.pdf" download="Bhanu-Prakash-Kakarla-Resume.pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download Resume
+            </a>
+            <button class="btn btn-ghost" type="button" id="say-hello-btn">Say Hello 👋</button>
+          </div>
+        </div>
+
+        <figure class="portrait-wrap" id="portrait-wrap">
+          <div class="portrait-card">
+            <div class="wave-hand-badge" aria-hidden="true"><span>👋</span></div>
+
+            <div class="greeting-below-chin" id="greeting-box" role="status" aria-live="polite">
+              <div class="greeting-top">
+                <p class="greeting-title">Hey, Welcome to My Portfolio!</p>
+                <button type="button" class="greeting-close" id="greeting-close" aria-label="Close Greeting">✕</button>
+              </div>
+              <p class="greeting-body">Glad you stopped by — explore my AI builds, IEEE research, or snap a live Polaroid below.</p>
+            </div>
+
+            <img
+              src="assets/images/profile.jpeg"
+              width="1199"
+              height="1600"
+              alt="Portrait of Bhanu Prakash Kakarla standing on a lawn in a dark suit, with a flowering tree and a campus building behind him."
+              fetchpriority="high"
+              decoding="async" />
+          </div>
+
+          <figcaption class="portrait-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            AI &amp; ML · IEEE Research · Photography
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="about" class="section section-tinted" data-glow="rgba(14, 165, 233, 0.13)" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="about-heading" class="section-title">About</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose reveal">
+            <p>Sent to a boarding school at six, I grew up in a crucible that killed excuses early. Standing alone at that age teaches you to read a room, adapt fast, and own the weight when things turn rough.</p>
+            <p>That edge governs how I build in computer science — no shortcuts, only proof that holds up, clarity on why a system decides what it does, and raw ideas forged into software people can actually open. I don't build for applause in a vacuum; I build until the system answers every question and survives every test.</p>
+
+            <blockquote class="quote-block">
+              <p>“The best way to predict the future is to invent it.”</p>
+            </blockquote>
+
+            <div class="pillars-grid">
+              <article class="pillar-card">
+                <h3>📸 Photography</h3>
+                <p>Unedited frames, original proportions — I capture the quiet tension of a moment before it slips away.</p>
+              </article>
+              <article class="pillar-card">
+                <h3>⚙️ How I Work</h3>
+                <p>No guesswork, no half-measures — I dissect the core problem, wire up the fundamentals, and build until the system proves itself.</p>
+              </article>
+              <article class="pillar-card">
+                <h3>🏆 Programs</h3>
+                <p>Forged in Amazon ML Summer Camp and Flipkart Grid 5.0; backed by AWS, Google AI, and Kaggle.</p>
+              </article>
+            </div>
+          </div>
+
+          <aside class="education-panel reveal" aria-labelledby="edu-heading">
+            <h3 id="edu-heading" class="side-heading">Academic Timeline</h3>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <p class="timeline-when">2021 — 2025</p>
+                <h3>B.Tech, Computer Science and Engineering</h3>
+                <p>Amrita Vishwa Vidyapeetham, Bengaluru</p>
+              </li>
+              <li class="timeline-item">
+                <p class="timeline-when">2019 — 2021</p>
+                <h3>Intermediate, MPC</h3>
+                <p>Narayana Junior College, Hyderabad</p>
+              </li>
+              <li class="timeline-item">
+                <p class="timeline-when">2018 — 2019</p>
+                <h3>SSC</h3>
+                <p>Montessori High School, Kurnool</p>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" data-glow="rgba(16, 185, 129, 0.13)" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="skills-heading" class="section-title">Skills &amp; Core Competencies</h2>
+          <p class="section-desc">The core languages, coursework, libraries, and developer tools I use to turn ideas into working systems.</p>
+        </div>
+
+        <div class="skills-grid" id="skills-container"></div>
+      </div>
+    </section>
+
+    <section id="work" class="section section-tinted" data-glow="rgba(99, 102, 241, 0.13)" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="work-heading" class="section-title">Work &amp; Research</h2>
+          <p class="section-desc">Systems built from scratch, peer-reviewed research, and credentials earned along the way.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter Systems and Research by Category">
+          <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="projects">Builds</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="publications">Publications</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="certifications">Certifications</button>
+        </div>
+
+        <div class="work-group" data-group="projects">
+          <div class="projects-stack" id="projects-container"></div>
+        </div>
+
+        <div class="work-group sub-block" data-group="publications">
+          <h3 id="research-heading" class="sub-block-title">Research Publications</h3>
+
+          <a class="scholar-card" href="https://scholar.google.com/citations?hl=en&user=Jo6OC0cAAAAJ" target="_blank" rel="noopener noreferrer">
+            <span class="sc-icon"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21"><path d="M12 4 2.5 9 12 14l9.5-5L12 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6.5 11.6V16c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.4M21.5 9v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="sc-text"><strong>Google Scholar Profile</strong><small>Explore all peer-reviewed publications and citations in one place.</small></span>
+            <span class="sc-cta">View Profile &rarr;</span>
+          </a>
+
+          <ul class="paper-list" id="publications-container" aria-labelledby="research-heading"></ul>
+        </div>
+
+        <div class="work-group sub-block" data-group="certifications">
+          <h3 class="sub-block-title">Certifications</h3>
+          <ul class="cert-grid" id="certifications-container"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="photography" class="section" data-glow="rgba(245, 158, 11, 0.16)" aria-labelledby="photo-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="photo-heading" class="section-title">Photography</h2>
+          <p class="section-desc">Hit Capture for a live Polaroid print, or move your cursor and scroll across the frames below.</p>
+        </div>
+
+        <div class="booth-stage reveal">
+          <div class="camera-console">
+            <div class="polaroid-camera" id="polaroid-camera">
+              <div class="camera-top-deck">
+                <div class="camera-flash" id="camera-flash" aria-hidden="true"></div>
+                <span class="camera-brand-badge">BPK · 35MM</span>
+                <div class="camera-top-right">
+                  <span class="camera-led" aria-hidden="true"></span>
+                  <div class="camera-viewfinder" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="camera-face">
+                <div class="polaroid-rainbow" aria-hidden="true"></div>
+
+                <div class="camera-dial-col">
+                  <span class="camera-mode-tag">Live Cam</span>
+                  <span class="camera-spec-mark">ASA 100 · f/2.8</span>
+                </div>
+
+                <div class="camera-lens" aria-hidden="true">
+                  <div class="camera-lens-barrel">
+                    <div class="camera-lens-ring">
+                      <div class="camera-lens-glass"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="shutter-wrap">
+                  <div class="shutter-collar">
+                    <button
+                      class="shutter-btn"
+                      type="button"
+                      id="capture-btn"
+                      aria-label="Open Live Camera to Capture Polaroid"
+                      title="Click to open live camera">
+                    </button>
+                  </div>
+                  <span class="shutter-label">Capture</span>
+                </div>
+              </div>
+
+              <div class="camera-slot-housing" aria-hidden="true">
+                <div class="camera-slot"></div>
+              </div>
+            </div>
+
+            <div class="ejection-chute" id="selfie-strip" aria-live="polite"></div>
+
+            <p class="camera-hint">Press <strong>Capture</strong> to open camera · One-time download only (not saved)</p>
+
+            <div class="webcam-panel" id="webcam-panel">
+              <div class="webcam-video-wrap">
+                <video id="webcam-video" autoplay playsinline muted></video>
+              </div>
+              <canvas id="webcam-canvas" hidden></canvas>
+              <div class="webcam-actions">
+                <button type="button" class="btn-mini" id="snap-webcam-btn">Snap Polaroid 📸</button>
+                <button type="button" class="btn-mini" id="close-webcam-btn">Close Camera</button>
+              </div>
+              <p class="webcam-error" id="webcam-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="open-gallery-wrap">
+            <div class="gallery-header-bar">
+              <h3 class="open-gallery-heading">Frames</h3>
+              <span class="open-gallery-sub">Move cursor or scroll</span>
+            </div>
+
+            <div class="open-gallery-grid" data-gallery id="interactive-photo-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-tinted" data-glow="rgba(16, 185, 129, 0.14)" aria-labelledby="contact-heading">
+      <div class="container contact-inner">
+        <div class="reveal">
+          <h2 id="contact-heading" class="contact-title">Let's Connect</h2>
+          <p class="contact-lead">Open to full-time engineering roles, technical collaborations, and conversations worth having. Reach out directly on any platform below.</p>
+        </div>
+
+        <div class="reveal">
+          <ul class="social-row">
+            <li>
+              <a class="social-btn" href="https://scholar.google.com/citations?hl=en&user=Jo6OC0cAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar Profile" title="Google Scholar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 9 12 14l9.5-5L12 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 11.6V16c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.4M21.5 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="social-btn" href="mailto:bpkakarla@gmail.com" aria-label="Email Bhanu Prakash Kakarla" title="Email">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4v-11Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="social-btn" href="https://www.linkedin.com/in/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5V18M6.5 6.5v.02M10.5 18v-5.2a2.3 2.3 0 0 1 4.6 0V18M10.5 12.2V18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="social-btn" href="https://github.com/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.9a3.1 3.1 0 0 0-.9-2.4c3 0 6-1.4 6-6a4.7 4.7 0 0 0-1.3-3.2 4.4 4.4 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.4 2.9 5.3 3.2 5.3 3.2a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.6c0 4.6 3 6 6 6a3.1 3.1 0 0 0-.9 2.4V22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="social-btn" href="https://instagram.com/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile (@bpkakarla)" title="Instagram (@bpkakarla)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="social-btn" href="https://x.com/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="X Profile (@bpkakarla)" title="X (@bpkakarla)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4.5 4.5l5.9 7.8L4.2 19.5h1.9l5.1-5.9 4.2 5.9h4.4l-6.2-8.3 5.6-6.7h-1.9l-4.6 5.4-3.9-5.4H4.5z" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
           </ul>
         </div>
-      </article>`
-    ).join("");
-  }
+      </div>
+    </section>
+  </main>
 
-  const pubsContainer = document.getElementById("publications-container");
-  if (pubsContainer) {
-    pubsContainer.innerHTML = PUBLICATIONS.map(
-      (pub, i) => `
-      <li class="paper-item reveal spot" style="--i:${i}">
-        <div>
-          <p class="paper-title">${pub.title}</p>
-          <p class="paper-venue">${pub.venue} · <time datetime="${pub.date}">${pub.dateLabel}</time></p>
-        </div>
-        <a class="paper-link" href="${pub.url}" target="_blank" rel="noopener noreferrer">Read Paper &rarr;</a>
-      </li>`
-    ).join("");
-  }
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year">2026</span> Bhanu Prakash Kakarla. All rights reserved.</p>
+      <a href="#top">Back to Top ↑</a>
+    </div>
+  </footer>
 
-  const certsContainer = document.getElementById("certifications-container");
-  if (certsContainer) {
-    certsContainer.innerHTML = CERTIFICATIONS.map(
-      (cert, i) => `
-      <li class="reveal" style="--i:${i}">
-        <a class="cert-card spot" href="${cert.url}" target="_blank" rel="noopener noreferrer" title="View Certificate">
-          <p class="cert-name">${cert.name}</p>
-          <div class="cert-meta">
-            <span class="cert-issuer">${cert.issuer}</span>
-            <span class="cert-badge-icon" aria-label="Certificate">↗</span>
-          </div>
-        </a>
-      </li>`
-    ).join("");
-  }
+  <dialog class="lightbox-dialog" id="lightbox" aria-label="Photograph Viewer">
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <p class="lightbox-counter" data-lightbox-counter></p>
+        <button class="lightbox-close" type="button" data-lightbox-close>Close ✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-nav" type="button" data-lightbox-prev aria-label="Previous Photograph">&larr; Prev</button>
+        <img src="" alt="" data-lightbox-img />
+        <button class="lightbox-nav" type="button" data-lightbox-next aria-label="Next Photograph">Next &rarr;</button>
+      </div>
+      <p class="lightbox-caption" data-lightbox-caption></p>
+    </div>
+  </dialog>
 
-  const photoGrid = document.getElementById("interactive-photo-grid");
-  if (photoGrid) {
-    photoGrid.innerHTML = PHOTOS.map(
-      (photo, i) => `
-      <figure class="gallery-card" style="--i:${i}">
-        <button class="photo-trigger" type="button" data-src="${photo.src}" data-caption="${photo.caption}" aria-label="View Photograph ${i + 1}">
-          <picture>
-            ${photo.webp ? `<source srcset="${photo.webp}" type="image/webp" />` : ""}
-            <img src="${photo.src}" width="${photo.width}" height="${photo.height}" alt="${photo.alt}" loading="lazy" decoding="async" />
-          </picture>
-        </button>
-      </figure>`
-    ).join("");
-  }
-}
-
-/* 3. Live Clock & Non-Intrusive Weather (Defaults to Hyderabad, Opt-In Geolocation on Click) */
-function initStatusPill() {
-  const timeEl = document.getElementById("dash-time");
-  const tzEl = document.getElementById("dash-tz");
-  const weatherEl = document.getElementById("dash-weather");
-
-  const getShortTimezone = (date) => {
-    try {
-      const parts = new Intl.DateTimeFormat("en", { timeZoneName: "short" }).formatToParts(date);
-      const tzPart = parts.find((p) => p.type === "timeZoneName");
-      if (tzPart?.value) {
-        return tzPart.value.includes("+5:30") ? "IST" : tzPart.value;
-      }
-    } catch {}
-    return "IST";
-  };
-
-  const updateClock = () => {
-    const now = new Date();
-    if (timeEl) timeEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
-    if (tzEl) tzEl.textContent = getShortTimezone(now);
-  };
-  updateClock();
-  setInterval(updateClock, 15000);
-
-  const weatherIcon = (code) => {
-    if (code === 0) return "☀️";
-    if (code <= 3) return "⛅";
-    if (code <= 48) return "🌫️";
-    if (code <= 67) return "🌧️";
-    if (code <= 77) return "❄️";
-    if (code <= 82) return "🌦️";
-    return "⛈️";
-  };
-
-  const fetchWeather = (lat, lon) => {
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data?.current_weather && weatherEl) {
-          const temp = Math.round(data.current_weather.temperature);
-          weatherEl.textContent = `${weatherIcon(data.current_weather.weathercode)} ${temp}°`;
-        }
-      })
-      .catch(() => {});
-  };
-
-  // Load default city weather without prompting user on initial page load
-  fetchWeather(17.38, 78.48);
-
-  // Allow user to opt into local weather with a click
-  weatherEl?.addEventListener("click", () => {
-    if (!("geolocation" in navigator)) return;
-    navigator.geolocation.getCurrentPosition(
-      (pos) => fetchWeather(pos.coords.latitude.toFixed(2), pos.coords.longitude.toFixed(2)),
-      () => {},
-      { timeout: 5000 }
-    );
-  });
-}
-
-/* 4. Interactive UI (Greeting, Roles, Spotlight, Filter with View Transitions, Nav) */
-function initInteractions() {
-  const yearEl = document.getElementById("current-year");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  // Say Hello Greeting
-  const sayHelloBtn = document.getElementById("say-hello-btn");
-  const portraitWrap = document.getElementById("portrait-wrap");
-  const greetingClose = document.getElementById("greeting-close");
-  let greetingTimer = null;
-
-  sayHelloBtn?.addEventListener("click", () => {
-    if (!portraitWrap) return;
-    portraitWrap.classList.add("is-greeting");
-    portraitWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    clearTimeout(greetingTimer);
-    greetingTimer = setTimeout(() => portraitWrap.classList.remove("is-greeting"), 8000);
-  });
-
-  greetingClose?.addEventListener("click", () => {
-    clearTimeout(greetingTimer);
-    portraitWrap?.classList.remove("is-greeting");
-  });
-
-  // Scroll Reveal Observer
-  const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    revealEls.forEach((el) => observer.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  // Dynamic Roles
-  const roleEl = document.getElementById("role-word");
-  const rolePrefixEl = document.getElementById("role-prefix");
-  const roles = [
-    { prefix: "I am an", word: "AI & ML Enthusiast" },
-    { prefix: "I am a", word: "Photophile" },
-    { prefix: "I am an", word: "IEEE Publisher" }
-  ];
-  if (roleEl && !reduceMotion) {
-    let roleIdx = 0;
-    setInterval(() => {
-      roleEl.classList.add("is-out");
-      setTimeout(() => {
-        roleIdx = (roleIdx + 1) % roles.length;
-        if (rolePrefixEl) rolePrefixEl.textContent = roles[roleIdx].prefix;
-        roleEl.textContent = roles[roleIdx].word;
-        roleEl.classList.remove("is-out");
-      }, 300);
-    }, 2600);
-  }
-
-  // Cursor Spotlight
-  document.querySelectorAll(".spot").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const b = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - b.left}px`);
-      card.style.setProperty("--my", `${e.clientY - b.top}px`);
-    });
-  });
-
-  // Work Filter with View Transitions API
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const workGroups = document.querySelectorAll(".work-group");
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.getAttribute("data-filter");
-      const applyFilter = () => {
-        filterBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        workGroups.forEach((group) => {
-          const type = group.getAttribute("data-group");
-          group.hidden = filter !== "all" && filter !== type;
-        });
-      };
-
-      if (document.startViewTransition && !reduceMotion) {
-        document.startViewTransition(applyFilter);
-      } else {
-        applyFilter();
-      }
-    });
-  });
-
-  // Mobile Nav & Scroll Spy
-  const navToggle = document.querySelector(".nav-toggle");
-  const dashRight = document.getElementById("dash-right-menu");
-  const navLinks = Array.from(document.querySelectorAll(".dash-link"));
-
-  if (navToggle && dashRight) {
-    navToggle.addEventListener("click", () => {
-      const expanded = navToggle.getAttribute("aria-expanded") === "true";
-      navToggle.setAttribute("aria-expanded", String(!expanded));
-      dashRight.classList.toggle("is-open", !expanded);
-    });
-    dashRight.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navToggle.setAttribute("aria-expanded", "false");
-        dashRight.classList.remove("is-open");
-      });
-    });
-  }
-
-  const sections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
-  if ("IntersectionObserver" in window && sections.length) {
-    const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = `#${entry.target.id}`;
-            navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === id));
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px" }
-    );
-    sections.forEach((sec) => spyObserver.observe(sec));
-  }
-}
-
-/* Bootstrap */
-initFavicon();
-renderPortfolioData();
-initStatusPill();
-initInteractions();
-initScrollAndHeaderEffects(reduceMotion);
-initPolaroidBooth();
-initLightbox();
+  <script src="script.js" defer></script>
+</body>
+</html>
