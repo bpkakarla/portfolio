@@ -2017,8 +2017,184 @@
       background:var(--bg-surface); color:var(--text-primary); border-color:var(--border-subtle);
     }
     body[data-theme="dark"] .site-header .dashboard-capsule { background:var(--bg-glass); border-color:var(--border-subtle); }
+
+    /* --- Dark mode contrast & visibility fixes --- */
+    body[data-theme="dark"] .section-tinted {
+      background-color: rgba(255, 255, 255, 0.025);
+    }
+    body[data-theme="dark"] .hero-title-serif {
+      color: #c7d6cc;
+    }
+    body[data-theme="dark"] .site-header.is-scrolled .dashboard-capsule {
+      background: var(--bg-glass);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    body[data-theme="dark"] .dash-status-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(225, 245, 230, 0.14);
+      color: var(--text-primary);
+    }
+    body[data-theme="dark"] .dash-divider {
+      background: rgba(225, 245, 230, 0.22);
+    }
+    body[data-theme="dark"] .dash-link:hover,
+    body[data-theme="dark"] .dash-link:focus-visible {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    body[data-theme="dark"] .dash-link.is-active {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.13);
+    }
+    /* High-contrast text on light --accent-ink buttons/badges in dark mode */
+    body[data-theme="dark"] .dash-cta,
+    body[data-theme="dark"] .btn-primary,
+    body[data-theme="dark"] .filter-btn.is-active,
+    body[data-theme="dark"] .sc-cta,
+    body[data-theme="dark"] .badge-level,
+    body[data-theme="dark"] .download-once-btn,
+    body[data-theme="dark"] .paper-link:hover,
+    body[data-theme="dark"] .social-btn:hover,
+    body[data-theme="dark"] .btn-mini:hover {
+      color: #101613;
+    }
+    body[data-theme="dark"] .dash-cta:hover,
+    body[data-theme="dark"] .btn-primary:hover,
+    body[data-theme="dark"] .download-once-btn:hover {
+      background: #dceadf;
+      border-color: #dceadf;
+      color: #101613;
+    }
+    body[data-theme="dark"] .btn-ghost {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    body[data-theme="dark"] .btn-ghost:hover {
+      background: var(--bg-subtle);
+      border-color: rgba(225, 245, 230, 0.32);
+    }
+    body[data-theme="dark"] .nav-toggle {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+    body[data-theme="dark"] .filter-btn {
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+    }
+    body[data-theme="dark"] .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    body[data-theme="dark"] .quote-block {
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      border-left-color: var(--accent-emerald);
+    }
+    body[data-theme="dark"] .skill-list li {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+    body[data-theme="dark"] .skill-list li:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-strong);
+    }
+    body[data-theme="dark"] .project-period,
+    body[data-theme="dark"] .tag-row li,
+    body[data-theme="dark"] .paper-link,
+    body[data-theme="dark"] .project-icon {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+    body[data-theme="dark"] .paper-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    body[data-theme="dark"] .social-btn {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    body[data-theme="dark"] .portrait-card {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+    }
+    body[data-theme="dark"] .portrait-badge {
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+    body[data-theme="dark"] .greeting-below-chin {
+      background: rgba(24, 34, 29, 0.96);
+      border-color: var(--border-strong);
+    }
+    body[data-theme="dark"] .wave-hand-badge {
+      background: rgba(24, 34, 29, 0.96);
+      border-color: var(--border-strong);
+    }
+    body[data-theme="dark"] .contact-inner {
+      padding: clamp(1.75rem, 3.5vw, 2.5rem);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+    }
+    body[data-theme="dark"] .site-footer {
+      background: var(--bg-surface);
+      border-top-color: var(--border-subtle);
+    }
+    body[data-theme="dark"] .webcam-panel {
+      background: rgba(24, 34, 29, 0.95);
+      border-color: var(--border-strong);
+    }
+    body[data-theme="dark"] .btn-mini {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    body[data-theme="dark"] .polaroid-camera {
+      background: linear-gradient(165deg, rgba(245, 247, 246, 0.96) 0%, rgba(226, 232, 228, 0.92) 65%, rgba(205, 214, 208, 0.9) 100%);
+    }
+    body[data-theme="dark"] .polaroid-camera .shutter-label,
+    body[data-theme="dark"] .polaroid-camera .camera-spec-mark {
+      color: #374151;
+    }
+    body[data-theme="dark"] .polaroid-camera .camera-mode-tag {
+      background: #18181b;
+      color: #f9fafb;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    body[data-theme="dark"] .theme-panel {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+    body[data-theme="dark"] .theme-choice {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    body[data-theme="dark"] .theme-choice[aria-pressed="true"] {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+    }
+    body[data-theme="dark"] .lightbox-panel {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    body[data-theme="dark"] .lightbox-close,
+    body[data-theme="dark"] .lightbox-nav {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
     @media (max-width: 800px) {
-      .theme-tools-floating { margin-left:0; }
+      .theme-tools-floating { margin-left:0; align-self:flex-start; margin-top:2px; }
+      .site-header { gap:0.45rem; }
+      .dashboard-capsule { max-width: calc(100% - 3rem); }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity:1; transform:none; }
