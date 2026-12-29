@@ -235,6 +235,10 @@
       top: 0.9rem;
       z-index: 90;
       padding-inline: var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
       pointer-events: none;
       transition: top 0.3s var(--ease-out);
     }
@@ -245,8 +249,8 @@
     .dashboard-capsule {
       pointer-events: auto;
       width: fit-content;
-      max-width: calc(100% - var(--gutter) * 2);
-      margin-inline: auto;
+      max-width: calc(100% - 3.5rem);
+      margin-inline: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1930,6 +1934,46 @@
       background: var(--bg-surface); box-shadow: var(--shadow-sm);
     }
     .theme-tools { position:relative; display:flex; align-items:center; gap:.45rem; }
+    .theme-tools-floating {
+      pointer-events: auto;
+      flex-shrink: 0;
+    }
+    .theme-toggle-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 50%;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 28px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition:
+        width 0.32s var(--ease-out),
+        height 0.32s var(--ease-out),
+        transform 0.25s var(--ease-spring),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+    .site-header.is-scrolled .theme-toggle-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.95);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.11);
+    }
+    body[data-theme="dark"] .site-header.is-scrolled .theme-toggle-icon {
+      background: var(--bg-glass);
+      border-color: var(--border-subtle);
+    }
+    .theme-toggle-icon:hover {
+      transform: translateY(-1px) scale(1.05);
+      border-color: var(--border-strong);
+    }
+
     .theme-toggle {
       display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
       border:1px solid var(--border-subtle); border-radius:var(--radius-pill);
@@ -1974,8 +2018,7 @@
     }
     body[data-theme="dark"] .site-header .dashboard-capsule { background:var(--bg-glass); border-color:var(--border-subtle); }
     @media (max-width: 800px) {
-      .theme-tools { margin-left:auto; }
-      .theme-toggle { padding:.5rem .65rem; }
+      .theme-tools-floating { margin-left:0; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity:1; transform:none; }
@@ -2027,27 +2070,32 @@
           </ul>
         </nav>
 
-        <div class="theme-tools">
-          <button class="theme-toggle" id="theme-settings-toggle" type="button"
-            aria-expanded="false" aria-controls="theme-settings-panel" title="Open appearance settings">☼ Theme</button>
-          <div class="theme-panel" id="theme-settings-panel" hidden>
-            <h3>Appearance</h3>
-            <div class="theme-choice-row" role="group" aria-label="Color theme">
-              <button class="theme-choice" type="button" data-theme-choice="light">☀ Light</button>
-              <button class="theme-choice" type="button" data-theme-choice="dark">☾ Dark</button>
-              <button class="theme-choice" type="button" data-theme-choice="system">◐ System</button>
-            </div>
-            <h3>Accent color</h3>
-            <div class="theme-choice-row" role="group" aria-label="Accent color">
-              <button class="theme-choice" type="button" data-accent="#059669"><span class="accent-dot" style="background:#059669"></span>Emerald</button>
-              <button class="theme-choice" type="button" data-accent="#2563eb"><span class="accent-dot" style="background:#2563eb"></span>Blue</button>
-              <button class="theme-choice" type="button" data-accent="#b7791f"><span class="accent-dot" style="background:#b7791f"></span>Amber</button>
-              <button class="theme-choice" type="button" data-accent="#a855f7"><span class="accent-dot" style="background:#a855f7"></span>Violet</button>
-            </div>
-            <p class="theme-note">Your choices are saved in this browser.</p>
-          </div>
-        </div>
         <a class="dash-cta" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="theme-tools theme-tools-floating">
+      <button class="theme-toggle theme-toggle-icon" id="theme-settings-toggle" type="button"
+        aria-expanded="false" aria-controls="theme-settings-panel" aria-label="Appearance settings" title="Appearance settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <div class="theme-panel" id="theme-settings-panel" hidden>
+        <h3>Appearance</h3>
+        <div class="theme-choice-row" role="group" aria-label="Color theme">
+          <button class="theme-choice" type="button" data-theme-choice="light">☀ Light</button>
+          <button class="theme-choice" type="button" data-theme-choice="dark">☾ Dark</button>
+          <button class="theme-choice" type="button" data-theme-choice="system">◐ System</button>
+        </div>
+        <h3>Accent color</h3>
+        <div class="theme-choice-row" role="group" aria-label="Accent color">
+          <button class="theme-choice" type="button" data-accent="#059669"><span class="accent-dot" style="background:#059669"></span>Emerald</button>
+          <button class="theme-choice" type="button" data-accent="#2563eb"><span class="accent-dot" style="background:#2563eb"></span>Blue</button>
+          <button class="theme-choice" type="button" data-accent="#b7791f"><span class="accent-dot" style="background:#b7791f"></span>Amber</button>
+          <button class="theme-choice" type="button" data-accent="#a855f7"><span class="accent-dot" style="background:#a855f7"></span>Violet</button>
+        </div>
+        <p class="theme-note">Your choices are saved in this browser.</p>
       </div>
     </div>
   </header>
