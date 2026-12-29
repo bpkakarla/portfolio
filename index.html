@@ -2219,98 +2219,6 @@
         transition-duration: 0.01ms !important;
       }
     }
-
-    /* =========================================================
-       PORTFOLIO ENHANCEMENTS: JOURNEY, GITHUB, THEME SETTINGS
-    ========================================================= */
-    .enhancement-section { position: relative; }
-    .journey-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem; margin-top: 1.5rem;
-    }
-    .journey-card, .github-panel, .github-repo, .theme-panel {
-      border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
-      background: var(--bg-surface); box-shadow: var(--shadow-sm);
-    }
-    .journey-card { padding: 1.35rem; }
-    .journey-card .journey-kicker, .github-kicker {
-      color: var(--accent-emerald); font: 500 .72rem var(--font-mono);
-      letter-spacing: .08em; text-transform: uppercase;
-    }
-    .journey-card h3 { margin: .55rem 0 .35rem; font-size: 1.05rem; }
-    .journey-card p { margin: 0; color: var(--text-secondary); font-size: .92rem; }
-    .journey-footnote { margin-top: 1rem; color: var(--text-muted); font-size: .82rem; }
-    .github-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 1rem; margin-top: 1.5rem; }
-    .github-panel { padding: 1.4rem; min-width: 0; }
-    .github-profile-head { display:flex; align-items:center; gap: .9rem; }
-    .github-avatar { width: 58px; height: 58px; border-radius: 50%; border: 1px solid var(--border-subtle); }
-    .github-profile-head h3 { margin:0; font-size:1.1rem; }
-    .github-profile-head p { margin:.15rem 0 0; color:var(--text-muted); font-size:.85rem; }
-    .github-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:.55rem; margin:1.2rem 0; }
-    .github-stat { padding:.75rem .55rem; border-radius:12px; background:var(--bg-subtle); text-align:center; }
-    .github-stat strong { display:block; font-size:1.25rem; font-variant-numeric:tabular-nums; }
-    .github-stat span { color:var(--text-muted); font-size:.72rem; }
-    .github-repos { display:grid; gap:.65rem; }
-    .github-repo { padding:.9rem 1rem; box-shadow:none; }
-    .github-repo a { font-weight:650; overflow-wrap:anywhere; }
-    .github-repo p { margin:.35rem 0; color:var(--text-secondary); font-size:.84rem; }
-    .repo-meta { display:flex; flex-wrap:wrap; gap:.8rem; color:var(--text-muted); font-size:.75rem; }
-    .github-status { color:var(--text-muted); font-size:.86rem; }
-    .github-link { display:inline-flex; margin-top:.9rem; color:var(--accent-emerald); font-weight:650; }
-    .theme-tools { position:relative; display:flex; align-items:center; gap:.45rem; }
-    .theme-toggle {
-      display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
-      border:1px solid var(--border-subtle); border-radius:var(--radius-pill);
-      padding:.55rem .8rem; background:var(--bg-surface); font-size:.78rem; font-weight:650;
-    }
-    .theme-panel {
-      position:absolute; right:0; top:calc(100% + .65rem); z-index:150;
-      width:min(290px, calc(100vw - 2rem)); padding:1rem;
-    }
-    .theme-panel[hidden] { display:none; }
-    .theme-panel h3 { margin:0 0 .75rem; font-size:.95rem; }
-    .theme-choice-row { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 1rem; }
-    .theme-choice {
-      border:1px solid var(--border-strong); border-radius:999px; padding:.45rem .7rem;
-      font-size:.78rem; background:var(--bg-surface);
-    }
-    .accent-dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:.35rem; vertical-align:-1px; }
-    .theme-note { margin:0; color:var(--text-muted); font-size:.74rem; }
-    .project-details { margin-top:.8rem; border-top:1px solid var(--border-subtle); padding-top:.65rem; }
-    .project-details summary { cursor:pointer; color:var(--accent-emerald); font-size:.84rem; font-weight:650; }
-    .project-details p { color:var(--text-secondary); font-size:.86rem; margin:.55rem 0 0; }
-    body[data-theme="dark"] {
-      color-scheme: dark;
-      --bg-canvas:#101613; --bg-surface:#18221d; --bg-subtle:#202d26;
-      --bg-glass:rgba(24,34,29,.92); --text-primary:#edf5ef;
-      --text-secondary:#c0cec4; --text-muted:#91a398;
-      --accent-ink:#edf5ef; --border-subtle:rgba(225,245,230,.10);
-      --border-strong:rgba(225,245,230,.2);
-      --shadow-xs:0 1px 2px rgba(0,0,0,.18); --shadow-sm:0 4px 14px rgba(0,0,0,.18);
-      --shadow-md:0 12px 32px rgba(0,0,0,.25); --shadow-lg:0 24px 54px rgba(0,0,0,.32);
-    }
-    body[data-theme="dark"] .scroll-grid-layer {
-      background-image:linear-gradient(to right,rgba(230,245,235,.045) 1px,transparent 1px),
-      linear-gradient(to bottom,rgba(230,245,235,.045) 1px,transparent 1px);
-    }
-    body[data-theme="dark"] .theme-toggle, body[data-theme="dark"] .theme-choice { color:var(--text-primary); }
-    body[data-theme="dark"] .skill-card, body[data-theme="dark"] .project-card,
-    body[data-theme="dark"] .education-panel, body[data-theme="dark"] .pillar-card,
-    body[data-theme="dark"] .cert-card, body[data-theme="dark"] .scholar-card,
-    body[data-theme="dark"] .paper-item, body[data-theme="dark"] .contact-inner {
-      background:var(--bg-surface); color:var(--text-primary); border-color:var(--border-subtle);
-    }
-    body[data-theme="dark"] .site-header .dashboard-capsule { background:var(--bg-glass); border-color:var(--border-subtle); }
-    @media (max-width: 800px) {
-      .journey-grid { grid-template-columns:1fr; }
-      .github-wrap { grid-template-columns:1fr; }
-      .theme-tools { margin-left:auto; }
-      .theme-toggle { padding:.5rem .65rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity:1; transform:none; }
-    }
-
   </style>
 </head>
 <body id="top">
@@ -2352,34 +2260,12 @@
         <nav id="primary-nav" class="dash-nav" aria-label="Primary Navigation">
           <ul class="dash-nav-list">
             <li><a class="dash-link" href="#about">About</a></li>
-            <li><a class="dash-link" href="#journey">Journey</a></li>
             <li><a class="dash-link" href="#work">Work</a></li>
-            <li><a class="dash-link" href="#github">GitHub</a></li>
             <li><a class="dash-link" href="#photography">Photography</a></li>
             <li><a class="dash-link" href="#playground">Chill</a></li>
           </ul>
         </nav>
 
-        <div class="theme-tools">
-          <button class="theme-toggle" id="theme-settings-toggle" type="button"
-            aria-expanded="false" aria-controls="theme-settings-panel" title="Open appearance settings">☼ Theme</button>
-          <div class="theme-panel" id="theme-settings-panel" hidden>
-            <h3>Appearance</h3>
-            <div class="theme-choice-row" role="group" aria-label="Color theme">
-              <button class="theme-choice" type="button" data-theme-choice="light">☀ Light</button>
-              <button class="theme-choice" type="button" data-theme-choice="dark">☾ Dark</button>
-              <button class="theme-choice" type="button" data-theme-choice="system">◐ System</button>
-            </div>
-            <h3>Accent color</h3>
-            <div class="theme-choice-row" role="group" aria-label="Accent color">
-              <button class="theme-choice" type="button" data-accent="#059669"><span class="accent-dot" style="background:#059669"></span>Emerald</button>
-              <button class="theme-choice" type="button" data-accent="#2563eb"><span class="accent-dot" style="background:#2563eb"></span>Blue</button>
-              <button class="theme-choice" type="button" data-accent="#b7791f"><span class="accent-dot" style="background:#b7791f"></span>Amber</button>
-              <button class="theme-choice" type="button" data-accent="#a855f7"><span class="accent-dot" style="background:#a855f7"></span>Violet</button>
-            </div>
-            <p class="theme-note">Your choices are saved in this browser.</p>
-          </div>
-        </div>
         <a class="dash-cta" href="#contact">Contact</a>
       </div>
     </div>
@@ -2496,35 +2382,6 @@
       </div>
     </section>
 
-
-    <!-- PROFESSIONAL JOURNEY -->
-    <section id="journey" class="section section-tinted enhancement-section" data-glow="rgba(16, 185, 129, 0.12)" aria-labelledby="journey-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 id="journey-heading" class="section-title">Journey &amp; Milestones</h2>
-          <p class="section-desc">A few formative experiences behind the way I learn, research, and build.</p>
-        </div>
-        <div class="journey-grid">
-          <article class="journey-card reveal">
-            <span class="journey-kicker">Education · 2021—2025</span>
-            <h3>B.Tech, Computer Science &amp; Engineering</h3>
-            <p>Amrita Vishwa Vidyapeetham, Bengaluru. Foundations in computing, software development, and machine learning.</p>
-          </article>
-          <article class="journey-card reveal">
-            <span class="journey-kicker">Learning program</span>
-            <h3>Amazon ML Summer Camp</h3>
-            <p>Selected learning experience that strengthened my interest in machine learning and practical AI.</p>
-          </article>
-          <article class="journey-card reveal">
-            <span class="journey-kicker">Technical challenge</span>
-            <h3>Flipkart GRID 5.0</h3>
-            <p>A competitive problem-solving experience that shaped how I approach constraints, iteration, and engineering.</p>
-          </article>
-        </div>
-        <p class="journey-footnote">Program descriptions are intentionally kept high-level; add dates, roles, and certificates when you want those details displayed.</p>
-      </div>
-    </section>
-
     <!-- SKILLS -->
     <section id="skills" class="section" data-glow="rgba(16, 185, 129, 0.13)" aria-labelledby="skills-heading">
       <div class="container">
@@ -2621,10 +2478,6 @@
                   <li>ResNet</li>
                   <li>LIME</li>
                 </ul>
-                <details class="project-details">
-                  <summary>Technical approach</summary>
-                  <p>Hybrid computer-vision pipeline combining Vision Transformer and ResNet features, with LIME used to make model predictions more interpretable. The project description reports comparison against EfficientNet, DenseNet, and a standalone Vision Transformer.</p>
-                </details>
               </div>
             </article>
 
@@ -2642,10 +2495,6 @@
                   <li>Python</li>
                   <li>REST API</li>
                 </ul>
-                <details class="project-details">
-                  <summary>What the system brings together</summary>
-                  <p>Angular interface, Python services, REST API integration, and an AI assistant experience for crop recommendations, weather analytics, soil monitoring, and market insights.</p>
-                </details>
               </div>
             </article>
 
@@ -2663,10 +2512,6 @@
                   <li>AWS Lambda</li>
                   <li>API Gateway</li>
                 </ul>
-                <details class="project-details">
-                  <summary>Cloud architecture</summary>
-                  <p>Python-based serverless workflow using Amazon Rekognition, AWS Lambda, and API Gateway to process image inputs concurrently for industrial quality-control use cases.</p>
-                </details>
               </div>
             </article>
           </div>
@@ -2737,39 +2582,6 @@
               </a>
             </li>
           </ul>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- LIVE GITHUB PROFILE -->
-    <section id="github" class="section enhancement-section" data-glow="rgba(16, 185, 129, 0.12)" aria-labelledby="github-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 id="github-heading" class="section-title">Open Source &amp; GitHub</h2>
-          <p class="section-desc">A live snapshot of public repositories from GitHub. Explore the code, experiments, and things I am building.</p>
-        </div>
-        <div class="github-wrap">
-          <div class="github-panel reveal">
-            <div class="github-profile-head">
-              <img class="github-avatar" src="https://github.com/bpkakarla.png" alt="GitHub avatar for bpkakarla" loading="lazy" width="58" height="58">
-              <div><span class="github-kicker">Developer profile</span><h3>Bhanu Prakash Kakarla</h3><p>@bpkakarla</p></div>
-            </div>
-            <div class="github-stats" aria-label="GitHub public profile statistics">
-              <div class="github-stat"><strong id="gh-repo-count">—</strong><span>Public repos</span></div>
-              <div class="github-stat"><strong id="gh-followers">—</strong><span>Followers</span></div>
-              <div class="github-stat"><strong id="gh-following">—</strong><span>Following</span></div>
-            </div>
-            <p class="github-status" id="github-status" role="status" aria-live="polite">Loading public GitHub profile…</p>
-            <a class="github-link" href="https://github.com/bpkakarla" target="_blank" rel="noopener noreferrer">Explore GitHub profile ↗</a>
-          </div>
-          <div class="github-panel reveal">
-            <span class="github-kicker">Recently updated</span>
-            <h3 style="margin:.4rem 0 1rem">Public repositories</h3>
-            <div class="github-repos" id="github-repos" aria-live="polite">
-              <p class="github-status">Fetching public repositories…</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -4874,149 +4686,5 @@
       })();
     })();
   </script>
-
-  <script>
-    (function () {
-      "use strict";
-
-      /* Theme preferences: local-only, with system preference support. */
-      const body = document.body;
-      const panel = document.getElementById("theme-settings-panel");
-      const toggle = document.getElementById("theme-settings-toggle");
-      const accentChoices = document.querySelectorAll("[data-accent]");
-      const themeChoices = document.querySelectorAll("[data-theme-choice]");
-      const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
-      const safeGet = (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } };
-      const safeSet = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
-
-      function applyTheme(mode) {
-        const dark = mode === "dark" || (mode === "system" && systemDark && systemDark.matches);
-        body.dataset.theme = dark ? "dark" : "light";
-        safeSet("bpk-portfolio-theme", mode);
-        themeChoices.forEach((button) => {
-          button.setAttribute("aria-pressed", String(button.dataset.themeChoice === mode));
-        });
-      }
-      function applyAccent(color) {
-        if (!/^#[0-9a-f]{6}$/i.test(color)) return;
-        document.documentElement.style.setProperty("--accent-emerald", color);
-        document.documentElement.style.setProperty("--accent-emerald-soft", color + "24");
-        safeSet("bpk-portfolio-accent", color);
-        accentChoices.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.accent === color)));
-      }
-      applyTheme(safeGet("bpk-portfolio-theme") || "system");
-      applyAccent(safeGet("bpk-portfolio-accent") || "#059669");
-      if (systemDark) systemDark.addEventListener("change", () => {
-        if ((safeGet("bpk-portfolio-theme") || "system") === "system") applyTheme("system");
-      });
-      toggle?.addEventListener("click", () => {
-        const opening = panel.hidden;
-        panel.hidden = !opening;
-        toggle.setAttribute("aria-expanded", String(opening));
-      });
-      themeChoices.forEach((button) => button.addEventListener("click", () => applyTheme(button.dataset.themeChoice)));
-      accentChoices.forEach((button) => button.addEventListener("click", () => applyAccent(button.dataset.accent)));
-      document.addEventListener("click", (event) => {
-        if (panel && toggle && !panel.contains(event.target) && !toggle.contains(event.target)) {
-          panel.hidden = true;
-          toggle.setAttribute("aria-expanded", "false");
-        }
-      });
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && panel && !panel.hidden) {
-          panel.hidden = true;
-          toggle?.setAttribute("aria-expanded", "false");
-          toggle?.focus();
-        }
-      });
-
-      /* Live GitHub public profile and repository list. */
-      const status = document.getElementById("github-status");
-      const reposNode = document.getElementById("github-repos");
-      const setText = (id, value) => {
-        const node = document.getElementById(id);
-        if (node) node.textContent = value;
-      };
-      const number = (value) => new Intl.NumberFormat().format(value || 0);
-      async function loadGitHub() {
-        const headers = { "Accept": "application/vnd.github+json" };
-        try {
-          const [profileResponse, reposResponse] = await Promise.all([
-            fetch("https://api.github.com/users/bpkakarla", { headers }),
-            fetch("https://api.github.com/users/bpkakarla/repos?sort=updated&per_page=6", { headers })
-          ]);
-          if (!profileResponse.ok || !reposResponse.ok) throw new Error("GitHub API is temporarily unavailable.");
-          const [profile, repos] = await Promise.all([profileResponse.json(), reposResponse.json()]);
-          setText("gh-repo-count", number(profile.public_repos));
-          setText("gh-followers", number(profile.followers));
-          setText("gh-following", number(profile.following));
-          if (status) status.textContent = profile.bio || "Public profile data loaded from GitHub.";
-          if (!reposNode) return;
-          reposNode.replaceChildren();
-          const sorted = repos.filter(repo => !repo.fork).slice(0, 6);
-          if (!sorted.length) {
-            reposNode.textContent = "No public repositories are available to display yet.";
-            return;
-          }
-          sorted.forEach(repo => {
-            const article = document.createElement("article");
-            article.className = "github-repo";
-            const link = document.createElement("a");
-            link.href = repo.html_url;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = repo.name;
-            const description = document.createElement("p");
-            description.textContent = repo.description || "No repository description provided.";
-            const meta = document.createElement("div");
-            meta.className = "repo-meta";
-            const language = document.createElement("span");
-            language.textContent = repo.language || "Language not specified";
-            const stars = document.createElement("span");
-            stars.textContent = "★ " + number(repo.stargazers_count);
-            const updated = document.createElement("span");
-            updated.textContent = "Updated " + new Date(repo.updated_at).toLocaleDateString();
-            meta.append(language, stars, updated);
-            article.append(link, description, meta);
-            reposNode.append(article);
-          });
-          if (status && !profile.bio) status.textContent = "Live public profile statistics from GitHub.";
-        } catch (error) {
-          if (status) status.textContent = "Live GitHub data could not load right now. Use the profile link to view the latest activity.";
-          if (reposNode) reposNode.textContent = "Repository preview is unavailable. GitHub may be rate-limiting this request or offline.";
-        }
-      }
-      loadGitHub();
-
-      /* Keep the existing photo lightbox keyboard-friendly. */
-      const lightbox = document.getElementById("lightbox");
-      if (lightbox) {
-        const close = lightbox.querySelector("[data-lightbox-close]");
-        const image = lightbox.querySelector("[data-lightbox-img]");
-        let previousFocus = null;
-        const observer = new MutationObserver(() => {
-          if (!lightbox.hidden) {
-            previousFocus = document.activeElement;
-            close?.focus();
-          } else if (previousFocus && typeof previousFocus.focus === "function") {
-            previousFocus.focus();
-          }
-        });
-        observer.observe(lightbox, { attributes: true, attributeFilter: ["hidden"] });
-        lightbox.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") close?.click();
-          if (event.key === "Tab") {
-            const focusable = [...lightbox.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
-            if (!focusable.length) return;
-            const first = focusable[0], last = focusable[focusable.length - 1];
-            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-          }
-        });
-        if (image) image.setAttribute("decoding", "async");
-      }
-    })();
-  </script>
-
 </body>
 </html>
