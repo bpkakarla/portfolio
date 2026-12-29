@@ -1672,302 +1672,6 @@
     }
 
     /* =========================================================
-       GEOMETRY DASH MINI-GAME ("CHILL" IN DASHBOARD, ORIGINAL GD ENGINE)
-    ========================================================= */
-    .gd-shell {
-      position: relative;
-      z-index: 1;
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-    }
-
-    .gd-hud {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1rem;
-      padding: 0.9rem 1.35rem;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .gd-level-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .gd-lvl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      padding: 0.38rem 0.82rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: all 0.2s ease;
-    }
-    .gd-lvl-btn:hover:not(:disabled) {
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-    .gd-lvl-btn.is-active {
-      background: var(--accent-ink);
-      color: #ffffff;
-      border-color: var(--accent-ink);
-      box-shadow: var(--shadow-xs);
-    }
-    .gd-lvl-btn.is-locked,
-    .gd-lvl-btn:disabled {
-      opacity: 0.58;
-      cursor: not-allowed;
-      background: var(--bg-canvas);
-      color: var(--text-muted);
-    }
-    .gd-lvl-badge {
-      font-size: 0.68rem;
-      padding: 0.06rem 0.42rem;
-      border-radius: var(--radius-pill);
-      background: rgba(17, 24, 39, 0.08);
-    }
-    .gd-lvl-btn.is-active .gd-lvl-badge {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-    }
-
-    .gd-stats-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .gd-stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.35rem 0.8rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-    .gd-stat-pill span { color: var(--text-muted); font-weight: 500; }
-
-    .gd-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      padding: 0.38rem 0.85rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      transition: all 0.2s ease;
-    }
-    .gd-icon-btn:hover,
-    .gd-icon-btn[aria-expanded="true"] {
-      background: var(--accent-ink);
-      color: #ffffff;
-      border-color: var(--accent-ink);
-    }
-
-    .gd-stage-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 7;
-      min-height: 340px;
-      max-height: 460px;
-      background: #0b0f19;
-      user-select: none;
-      touch-action: manipulation;
-      overflow: hidden;
-    }
-
-    #gd-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .gd-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.15rem;
-      background: rgba(11, 15, 25, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 10;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-    }
-    .gd-overlay.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gd-modal-card {
-      width: min(94%, 460px);
-      max-height: 100%;
-      overflow-y: auto;
-      padding: 1.6rem 1.7rem;
-      border-radius: var(--radius-lg);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg);
-      text-align: center;
-    }
-
-    .gd-badge-tag {
-      display: inline-block;
-      margin-bottom: 0.45rem;
-      padding: 0.22rem 0.72rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .gd-modal-title {
-      margin: 0 0 0.4rem;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .gd-modal-desc {
-      margin: 0 0 1.1rem;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      color: var(--text-secondary);
-    }
-
-    .gd-settings-box {
-      margin: 0 0 1.25rem;
-      padding: 0.95rem 1rem;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      text-align: left;
-    }
-    .gd-settings-box[hidden] { display: none; }
-
-    .gd-settings-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-    .gd-settings-row:last-child { margin-bottom: 0; }
-
-    .gd-settings-label {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .gd-color-swatches {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .gd-swatch-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      border: 2px solid rgba(17, 24, 39, 0.16);
-      transition: transform 0.18s var(--ease-spring), border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .gd-swatch-btn:hover { transform: scale(1.12); }
-    .gd-swatch-btn.is-selected {
-      border-color: var(--text-primary);
-      transform: scale(1.14);
-      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--text-primary);
-    }
-
-    .gd-play-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      width: 100%;
-      padding: 0.8rem 1.5rem;
-      border-radius: var(--radius-pill);
-      background: var(--accent-ink);
-      color: #ffffff;
-      font-size: 0.95rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
-    }
-    .gd-play-btn:hover {
-      background: #27272a;
-      transform: translateY(-2px);
-    }
-
-    .gd-footer-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.5rem;
-      padding: 0.85rem 1.35rem;
-      background: var(--bg-canvas);
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
-    .gd-controls-hint {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .kbd-key {
-      display: inline-block;
-      padding: 0.15rem 0.55rem;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 1px 0 var(--border-strong);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    /* =========================================================
        CONTACT & FOOTER
     ========================================================= */
     .contact-inner {
@@ -2205,8 +1909,6 @@
       .paper-item { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
       .open-gallery-grid { grid-template-columns: 1fr; gap: 1.25rem; }
       .photo-trigger img { height: 260px; }
-      .gd-stage-wrap { aspect-ratio: 4 / 3; min-height: 310px; }
-      .gd-settings-row { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
       .lightbox-stage { grid-template-columns: 1fr; }
       .lightbox-nav { justify-self: center; }
     }
@@ -2219,6 +1921,66 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* =========================================================
+       PORTFOLIO ENHANCEMENTS: THEME SETTINGS
+    ========================================================= */
+    .theme-panel {
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+      background: var(--bg-surface); box-shadow: var(--shadow-sm);
+    }
+    .theme-tools { position:relative; display:flex; align-items:center; gap:.45rem; }
+    .theme-toggle {
+      display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+      border:1px solid var(--border-subtle); border-radius:var(--radius-pill);
+      padding:.55rem .8rem; background:var(--bg-surface); font-size:.78rem; font-weight:650;
+    }
+    .theme-panel {
+      position:absolute; right:0; top:calc(100% + .65rem); z-index:150;
+      width:min(290px, calc(100vw - 2rem)); padding:1rem;
+    }
+    .theme-panel[hidden] { display:none; }
+    .theme-panel h3 { margin:0 0 .75rem; font-size:.95rem; }
+    .theme-choice-row { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 1rem; }
+    .theme-choice {
+      border:1px solid var(--border-strong); border-radius:999px; padding:.45rem .7rem;
+      font-size:.78rem; background:var(--bg-surface);
+    }
+    .accent-dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:.35rem; vertical-align:-1px; }
+    .theme-note { margin:0; color:var(--text-muted); font-size:.74rem; }
+    .project-details { margin-top:.8rem; border-top:1px solid var(--border-subtle); padding-top:.65rem; }
+    .project-details summary { cursor:pointer; color:var(--accent-emerald); font-size:.84rem; font-weight:650; }
+    .project-details p { color:var(--text-secondary); font-size:.86rem; margin:.55rem 0 0; }
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas:#101613; --bg-surface:#18221d; --bg-subtle:#202d26;
+      --bg-glass:rgba(24,34,29,.92); --text-primary:#edf5ef;
+      --text-secondary:#c0cec4; --text-muted:#91a398;
+      --accent-ink:#edf5ef; --border-subtle:rgba(225,245,230,.10);
+      --border-strong:rgba(225,245,230,.2);
+      --shadow-xs:0 1px 2px rgba(0,0,0,.18); --shadow-sm:0 4px 14px rgba(0,0,0,.18);
+      --shadow-md:0 12px 32px rgba(0,0,0,.25); --shadow-lg:0 24px 54px rgba(0,0,0,.32);
+    }
+    body[data-theme="dark"] .scroll-grid-layer {
+      background-image:linear-gradient(to right,rgba(230,245,235,.045) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(230,245,235,.045) 1px,transparent 1px);
+    }
+    body[data-theme="dark"] .theme-toggle, body[data-theme="dark"] .theme-choice { color:var(--text-primary); }
+    body[data-theme="dark"] .skill-card, body[data-theme="dark"] .project-card,
+    body[data-theme="dark"] .education-panel, body[data-theme="dark"] .pillar-card,
+    body[data-theme="dark"] .cert-card, body[data-theme="dark"] .scholar-card,
+    body[data-theme="dark"] .paper-item, body[data-theme="dark"] .contact-inner {
+      background:var(--bg-surface); color:var(--text-primary); border-color:var(--border-subtle);
+    }
+    body[data-theme="dark"] .site-header .dashboard-capsule { background:var(--bg-glass); border-color:var(--border-subtle); }
+    @media (max-width: 800px) {
+      .theme-tools { margin-left:auto; }
+      .theme-toggle { padding:.5rem .65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity:1; transform:none; }
+    }
+
   </style>
 </head>
 <body id="top">
@@ -2262,10 +2024,29 @@
             <li><a class="dash-link" href="#about">About</a></li>
             <li><a class="dash-link" href="#work">Work</a></li>
             <li><a class="dash-link" href="#photography">Photography</a></li>
-            <li><a class="dash-link" href="#playground">Chill</a></li>
           </ul>
         </nav>
 
+        <div class="theme-tools">
+          <button class="theme-toggle" id="theme-settings-toggle" type="button"
+            aria-expanded="false" aria-controls="theme-settings-panel" title="Open appearance settings">☼ Theme</button>
+          <div class="theme-panel" id="theme-settings-panel" hidden>
+            <h3>Appearance</h3>
+            <div class="theme-choice-row" role="group" aria-label="Color theme">
+              <button class="theme-choice" type="button" data-theme-choice="light">☀ Light</button>
+              <button class="theme-choice" type="button" data-theme-choice="dark">☾ Dark</button>
+              <button class="theme-choice" type="button" data-theme-choice="system">◐ System</button>
+            </div>
+            <h3>Accent color</h3>
+            <div class="theme-choice-row" role="group" aria-label="Accent color">
+              <button class="theme-choice" type="button" data-accent="#059669"><span class="accent-dot" style="background:#059669"></span>Emerald</button>
+              <button class="theme-choice" type="button" data-accent="#2563eb"><span class="accent-dot" style="background:#2563eb"></span>Blue</button>
+              <button class="theme-choice" type="button" data-accent="#b7791f"><span class="accent-dot" style="background:#b7791f"></span>Amber</button>
+              <button class="theme-choice" type="button" data-accent="#a855f7"><span class="accent-dot" style="background:#a855f7"></span>Violet</button>
+            </div>
+            <p class="theme-note">Your choices are saved in this browser.</p>
+          </div>
+        </div>
         <a class="dash-cta" href="#contact">Contact</a>
       </div>
     </div>
@@ -2478,6 +2259,10 @@
                   <li>ResNet</li>
                   <li>LIME</li>
                 </ul>
+                <details class="project-details">
+                  <summary>Technical approach</summary>
+                  <p>Hybrid computer-vision pipeline combining Vision Transformer and ResNet features, with LIME used to make model predictions more interpretable. The project description reports comparison against EfficientNet, DenseNet, and a standalone Vision Transformer.</p>
+                </details>
               </div>
             </article>
 
@@ -2495,6 +2280,10 @@
                   <li>Python</li>
                   <li>REST API</li>
                 </ul>
+                <details class="project-details">
+                  <summary>What the system brings together</summary>
+                  <p>Angular interface, Python services, REST API integration, and an AI assistant experience for crop recommendations, weather analytics, soil monitoring, and market insights.</p>
+                </details>
               </div>
             </article>
 
@@ -2512,6 +2301,10 @@
                   <li>AWS Lambda</li>
                   <li>API Gateway</li>
                 </ul>
+                <details class="project-details">
+                  <summary>Cloud architecture</summary>
+                  <p>Python-based serverless workflow using Amazon Rekognition, AWS Lambda, and API Gateway to process image inputs concurrently for industrial quality-control use cases.</p>
+                </details>
               </div>
             </article>
           </div>
@@ -2700,103 +2493,6 @@
                   <img src="assets/images/photo6.jpeg" width="960" height="1280" alt="A vintage wheeled cannon on a circular stone pad in a tiled plaza at sunset, with a branching solar structure and a red-and-cream rail coach in the background." loading="lazy" decoding="async" />
                 </button>
               </figure>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLAYGROUND / CHILL (GEOMETRY DASH ENGINE) -->
-    <section id="playground" class="section section-tinted" data-glow="rgba(16, 185, 129, 0.12)" aria-labelledby="game-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2 id="game-heading" class="section-title">Geometry Dash</h2>
-          <p class="section-desc">Authentic rhythmic platformer — jump over spikes, land on solid block platforms, trigger yellow jump pads &amp; orbs, customize your dash colors, and clear each level to unlock the next.</p>
-        </div>
-
-        <div class="gd-shell reveal">
-          <!-- Top Game HUD & Progressive Level Selector -->
-          <div class="gd-hud">
-            <div class="gd-level-strip" id="gd-level-strip" role="group" aria-label="Select Level">
-              <button type="button" class="gd-lvl-btn is-active" data-gd-level="0">
-                <span>1. Stereo Breeze</span>
-                <span class="gd-lvl-badge" id="gd-lvl-badge-0">0%</span>
-              </button>
-              <button type="button" class="gd-lvl-btn is-locked" data-gd-level="1" disabled aria-disabled="true">
-                <span>🔒 2. Spike Rhythm</span>
-                <span class="gd-lvl-badge" id="gd-lvl-badge-1">Locked</span>
-              </button>
-              <button type="button" class="gd-lvl-btn is-locked" data-gd-level="2" disabled aria-disabled="true">
-                <span>🔒 3. Pillar Rush</span>
-                <span class="gd-lvl-badge" id="gd-lvl-badge-2">Locked</span>
-              </button>
-              <button type="button" class="gd-lvl-btn is-locked" data-gd-level="3" disabled aria-disabled="true">
-                <span>🔒 4. Precision Dash</span>
-                <span class="gd-lvl-badge" id="gd-lvl-badge-3">Locked</span>
-              </button>
-            </div>
-
-            <div class="gd-stats-group">
-              <div class="gd-stat-pill"><span>Progress</span> <strong id="gd-progress-val">0%</strong></div>
-              <div class="gd-stat-pill"><span>Attempt</span> <strong id="gd-attempt-val">#1</strong></div>
-              <div class="gd-stat-pill"><span>Best</span> <strong id="gd-best-val">0%</strong></div>
-              <button type="button" class="gd-icon-btn" id="gd-settings-btn" aria-expanded="false" aria-controls="gd-settings-box">⚙️ Settings</button>
-              <button type="button" class="gd-icon-btn" id="gd-sound-btn" aria-pressed="true" title="Toggle Sound Effects & Rhythm Beat">🔊 SFX On</button>
-            </div>
-          </div>
-
-          <!-- Interactive Game Canvas Stage -->
-          <div class="gd-stage-wrap" id="gd-stage">
-            <canvas id="gd-canvas"></canvas>
-
-            <!-- Overlay Card -->
-            <div class="gd-overlay" id="gd-overlay">
-              <div class="gd-modal-card">
-                <span class="gd-badge-tag" id="gd-modal-tag">Level 1 · Attempt #1</span>
-                <h3 class="gd-modal-title" id="gd-modal-title">Stereo Breeze</h3>
-                <p class="gd-modal-desc" id="gd-modal-desc">Click/Tap, press Spacebar, or press Up Arrow to jump over spikes, land on solid block platforms, and trigger yellow pads &amp; orbs.</p>
-
-                <!-- Dash Color Settings Drawer -->
-                <div class="gd-settings-box" id="gd-settings-box" hidden>
-                  <div class="gd-settings-row">
-                    <span class="gd-settings-label">Primary Dash Color</span>
-                    <div class="gd-color-swatches" id="gd-primary-swatches" role="group" aria-label="Primary Dash Color">
-                      <button type="button" class="gd-swatch-btn is-selected" data-primary="#4ade80" style="background:#4ade80;" aria-label="Lime Green"></button>
-                      <button type="button" class="gd-swatch-btn" data-primary="#facc15" style="background:#facc15;" aria-label="Solar Yellow"></button>
-                      <button type="button" class="gd-swatch-btn" data-primary="#38bdf8" style="background:#38bdf8;" aria-label="Sky Cyan"></button>
-                      <button type="button" class="gd-swatch-btn" data-primary="#f472b6" style="background:#f472b6;" aria-label="Neon Pink"></button>
-                      <button type="button" class="gd-swatch-btn" data-primary="#fb923c" style="background:#fb923c;" aria-label="Sunset Orange"></button>
-                      <button type="button" class="gd-swatch-btn" data-primary="#a78bfa" style="background:#a78bfa;" aria-label="Electric Violet"></button>
-                    </div>
-                  </div>
-                  <div class="gd-settings-row">
-                    <span class="gd-settings-label">Secondary Detail Color</span>
-                    <div class="gd-color-swatches" id="gd-secondary-swatches" role="group" aria-label="Secondary Detail Color">
-                      <button type="button" class="gd-swatch-btn is-selected" data-secondary="#22d3ee" style="background:#22d3ee;" aria-label="Cyan Detail"></button>
-                      <button type="button" class="gd-swatch-btn" data-secondary="#fb7185" style="background:#fb7185;" aria-label="Rose Detail"></button>
-                      <button type="button" class="gd-swatch-btn" data-secondary="#fde047" style="background:#fde047;" aria-label="Gold Detail"></button>
-                      <button type="button" class="gd-swatch-btn" data-secondary="#c084fc" style="background:#c084fc;" aria-label="Violet Detail"></button>
-                      <button type="button" class="gd-swatch-btn" data-secondary="#34d399" style="background:#34d399;" aria-label="Mint Detail"></button>
-                      <button type="button" class="gd-swatch-btn" data-secondary="#ffffff" style="background:#ffffff;" aria-label="Pure White Detail"></button>
-                    </div>
-                  </div>
-                </div>
-
-                <button type="button" class="gd-play-btn" id="gd-start-btn">
-                  <span>▶ Start Dash</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bottom Control Guide -->
-          <div class="gd-footer-bar">
-            <div class="gd-controls-hint">
-              <span>Controls:</span>
-              <span>Click / Tap or Hold <kbd class="kbd-key">Space</kbd> / <kbd class="kbd-key">↑</kbd> to Jump &amp; Auto-Jump</span>
-            </div>
-            <div>
-              <span>Reach 100% on each level to unlock the next stage.</span>
             </div>
           </div>
         </div>
@@ -3413,1278 +3109,93 @@
         if (e.key === "ArrowLeft") showPhoto(currentIndex - 1);
         if (e.key === "ArrowRight") showPhoto(currentIndex + 1);
       });
-
-      /* =========================================================
-         11. AUTHENTIC GEOMETRY DASH ENGINE (LEVELS, COLORS, AUDIO SFX)
-      ========================================================= */
-      (function () {
-        const canvas = document.getElementById("gd-canvas");
-        const stage = document.getElementById("gd-stage");
-        const overlay = document.getElementById("gd-overlay");
-        const startBtn = document.getElementById("gd-start-btn");
-        const soundBtn = document.getElementById("gd-sound-btn");
-        const settingsBtn = document.getElementById("gd-settings-btn");
-        const settingsBox = document.getElementById("gd-settings-box");
-        const modalTag = document.getElementById("gd-modal-tag");
-        const modalTitle = document.getElementById("gd-modal-title");
-        const modalDesc = document.getElementById("gd-modal-desc");
-        const progressVal = document.getElementById("gd-progress-val");
-        const attemptVal = document.getElementById("gd-attempt-val");
-        const bestVal = document.getElementById("gd-best-val");
-        const lvlBtns = Array.from(document.querySelectorAll("[data-gd-level]"));
-        const primarySwatches = Array.from(document.querySelectorAll("#gd-primary-swatches .gd-swatch-btn"));
-        const secondarySwatches = Array.from(document.querySelectorAll("#gd-secondary-swatches .gd-swatch-btn"));
-
-        if (!canvas || !stage) return;
-        const ctx = canvas.getContext("2d");
-
-        const LEVEL_META = [
-          { name: "Stereo Breeze", speedMult: 1.0, lengthTiles: 162 },
-          { name: "Spike Rhythm", speedMult: 1.04, lengthTiles: 184 },
-          { name: "Pillar Rush", speedMult: 1.08, lengthTiles: 204 },
-          { name: "Precision Dash", speedMult: 1.12, lengthTiles: 224 }
-        ];
-
-        const BG_PHASES = [
-          { top: "#0c1445", bottom: "#1d4ed8", ground: "#090f33", line: "#60a5fa", pulse: "rgba(96, 165, 250, 0.16)" },
-          { top: "#2e1065", bottom: "#7e22ce", ground: "#1e0a45", line: "#c084fc", pulse: "rgba(192, 132, 252, 0.16)" },
-          { top: "#4c0519", bottom: "#be123c", ground: "#310411", line: "#fb7185", pulse: "rgba(251, 113, 133, 0.16)" },
-          { top: "#022c22", bottom: "#047857", ground: "#011c16", line: "#34d399", pulse: "rgba(52, 211, 153, 0.16)" }
-        ];
-
-        let primaryColor = localStorage.getItem("gd_primary_color") || "#4ade80";
-        let secondaryColor = localStorage.getItem("gd_secondary_color") || "#22d3ee";
-
-        let bestPcts = [];
-        let unlockedCount = 1;
-        try {
-          const savedBest = JSON.parse(localStorage.getItem("gd_best_pcts") || "[0,0,0,0]");
-          if (Array.isArray(savedBest) && savedBest.length === 4) {
-            bestPcts = savedBest.map((v) => Math.min(100, Math.max(0, Number(v) || 0)));
-          } else {
-            bestPcts = [0, 0, 0, 0];
-          }
-        } catch (e) {
-          bestPcts = [0, 0, 0, 0];
-        }
-
-        const recomputeUnlocked = () => {
-          let count = 1;
-          for (let i = 0; i < LEVEL_META.length - 1; i++) {
-            if (bestPcts[i] >= 100) {
-              count = i + 2;
-            } else {
-              break;
-            }
-          }
-          unlockedCount = Math.min(LEVEL_META.length, Math.max(1, count));
-        };
-        recomputeUnlocked();
-
-        let viewW = 900;
-        let viewH = 380;
-        let groundY = 312;
-
-        let currentLevel = 0;
-        let state = "idle"; // "idle" | "playing" | "gameover" | "victory"
-        let soundEnabled = true;
-        let attempts = 1;
-
-        const TILE = 42;
-        const BASE_SPEED = 395;
-        const GRAVITY = 2850;
-        const JUMP_VEL = -820;
-        const PAD_VEL = -1140;
-        const ORB_VEL = -840;
-
-        const player = {
-          x: 165,
-          y: 0,
-          size: 36,
-          vy: 0,
-          angle: 0,
-          onGround: true,
-          scaleX: 1,
-          scaleY: 1,
-          trail: []
-        };
-
-        let distance = 0;
-        let currentSpeed = BASE_SPEED;
-        let jumpHeld = false;
-        let beatPulse = 0;
-        let screenShake = 0;
-        let particles = [];
-        let obstacles = [];
-        let levelEndX = 162 * TILE;
-        let lastTime = 0;
-
-        /* Web Audio Synthesizer (SFX + Rhythm Track) */
-        let audioCtx = null;
-        let beatTimer = null;
-        let stepIdx = 0;
-
-        const ensureAudio = () => {
-          if (!soundEnabled) return null;
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) audioCtx = new Ctx();
-          }
-          if (audioCtx && audioCtx.state === "suspended") {
-            audioCtx.resume().catch(() => {});
-          }
-          return audioCtx;
-        };
-
-        const playUiClickSfx = () => {
-          const ac = ensureAudio();
-          if (!ac) return;
-          const now = ac.currentTime;
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(680, now);
-          osc.frequency.exponentialRampToValueAtTime(920, now + 0.045);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(now);
-          osc.stop(now + 0.055);
-        };
-
-        const playJumpSfx = () => {
-          const ac = ensureAudio();
-          if (!ac) return;
-          const now = ac.currentTime;
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(240, now);
-          osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(now);
-          osc.stop(now + 0.12);
-        };
-
-        const playPadOrOrbSfx = (isOrb) => {
-          const ac = ensureAudio();
-          if (!ac) return;
-          const now = ac.currentTime;
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(isOrb ? 480 : 360, now);
-          osc.frequency.exponentialRampToValueAtTime(isOrb ? 1120 : 980, now + 0.16);
-          gain.gain.setValueAtTime(0.18, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(now);
-          osc.stop(now + 0.19);
-        };
-
-        const playCrashSfx = () => {
-          const ac = ensureAudio();
-          if (!ac) return;
-          const now = ac.currentTime;
-          const bufferSize = Math.floor(ac.sampleRate * 0.28);
-          const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.08));
-          }
-          const noise = ac.createBufferSource();
-          noise.buffer = buffer;
-
-          const filter = ac.createBiquadFilter();
-          filter.type = "lowpass";
-          filter.frequency.setValueAtTime(1400, now);
-          filter.frequency.exponentialRampToValueAtTime(140, now + 0.26);
-
-          const nGain = ac.createGain();
-          nGain.gain.setValueAtTime(0.28, now);
-          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-
-          noise.connect(filter);
-          filter.connect(nGain);
-          nGain.connect(ac.destination);
-          noise.start(now);
-
-          const sub = ac.createOscillator();
-          const sGain = ac.createGain();
-          sub.type = "sawtooth";
-          sub.frequency.setValueAtTime(135, now);
-          sub.frequency.exponentialRampToValueAtTime(34, now + 0.26);
-          sGain.gain.setValueAtTime(0.22, now);
-          sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
-          sub.connect(sGain);
-          sGain.connect(ac.destination);
-          sub.start(now);
-          sub.stop(now + 0.28);
-        };
-
-        const playVictorySfx = () => {
-          const ac = ensureAudio();
-          if (!ac) return;
-          const now = ac.currentTime;
-          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-          notes.forEach((freq, idx) => {
-            const osc = ac.createOscillator();
-            const gain = ac.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-            gain.gain.setValueAtTime(0.15, now + idx * 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.34);
-            osc.connect(gain);
-            gain.connect(ac.destination);
-            osc.start(now + idx * 0.08);
-            osc.stop(now + idx * 0.08 + 0.36);
-          });
-        };
-
-        const stopBeatLoop = () => {
-          if (beatTimer) {
-            clearInterval(beatTimer);
-            beatTimer = null;
-          }
-        };
-
-        const startBeatLoop = () => {
-          stopBeatLoop();
-          if (!soundEnabled) return;
-          const ac = ensureAudio();
-          if (!ac) return;
-
-          const melody = [
-            261.63, 0, 329.63, 392.00, 523.25, 0, 392.00, 329.63,
-            293.66, 0, 349.23, 440.00, 587.33, 0, 440.00, 349.23,
-            246.94, 0, 293.66, 392.00, 493.88, 0, 392.00, 293.66,
-            261.63, 329.63, 392.00, 523.25, 659.25, 523.25, 392.00, 329.63
-          ];
-          const bass = [
-            130.81, 130.81, 130.81, 130.81, 130.81, 130.81, 130.81, 130.81,
-            146.83, 146.83, 146.83, 146.83, 146.83, 146.83, 146.83, 146.83,
-            123.47, 123.47, 123.47, 123.47, 123.47, 123.47, 123.47, 123.47,
-            130.81, 130.81, 130.81, 130.81, 196.00, 196.00, 130.81, 130.81
-          ];
-
-          stepIdx = 0;
-          beatTimer = setInterval(() => {
-            if (state !== "playing" || !soundEnabled || !audioCtx) return;
-            const now = audioCtx.currentTime;
-            const idx = stepIdx % melody.length;
-
-            if (idx % 4 === 0) {
-              beatPulse = 1;
-              const kick = audioCtx.createOscillator();
-              const kGain = audioCtx.createGain();
-              kick.type = "sine";
-              kick.frequency.setValueAtTime(145, now);
-              kick.frequency.exponentialRampToValueAtTime(42, now + 0.09);
-              kGain.gain.setValueAtTime(0.16, now);
-              kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-              kick.connect(kGain);
-              kGain.connect(audioCtx.destination);
-              kick.start(now);
-              kick.stop(now + 0.11);
-            }
-
-            if (idx % 2 === 1) {
-              const hat = audioCtx.createOscillator();
-              const hGain = audioCtx.createGain();
-              hat.type = "square";
-              hat.frequency.setValueAtTime(6200, now);
-              hGain.gain.setValueAtTime(0.022, now);
-              hGain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
-              hat.connect(hGain);
-              hGain.connect(audioCtx.destination);
-              hat.start(now);
-              hat.stop(now + 0.035);
-            }
-
-            const bFreq = bass[idx];
-            if (bFreq > 0) {
-              const bOsc = audioCtx.createOscillator();
-              const bGain = audioCtx.createGain();
-              bOsc.type = "sawtooth";
-              bOsc.frequency.setValueAtTime(bFreq, now);
-              bGain.gain.setValueAtTime(0.045, now);
-              bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-              bOsc.connect(bGain);
-              bGain.connect(audioCtx.destination);
-              bOsc.start(now);
-              bOsc.stop(now + 0.1);
-            }
-
-            const mFreq = melody[idx];
-            if (mFreq > 0) {
-              const mOsc = audioCtx.createOscillator();
-              const mGain = audioCtx.createGain();
-              mOsc.type = "square";
-              mOsc.frequency.setValueAtTime(mFreq, now);
-              mGain.gain.setValueAtTime(0.05, now);
-              mGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-              mOsc.connect(mGain);
-              mGain.connect(audioCtx.destination);
-              mOsc.start(now);
-              mOsc.stop(now + 0.11);
-            }
-
-            stepIdx++;
-          }, 108);
-        };
-
-        /* Level Builder (4 Progressive Handcrafted Levels) */
-        const buildLevel = (lvlIndex) => {
-          obstacles = [];
-          const U = TILE;
-          const meta = LEVEL_META[lvlIndex] || LEVEL_META[0];
-
-          const addSpike = (gx, gy = 0) => {
-            obstacles.push({ type: "spike", x: gx * U, y: groundY - (gy + 1) * U, w: U, h: U });
-          };
-          const addBlock = (gx, gy, gw = 1, gh = 1) => {
-            obstacles.push({ type: "block", x: gx * U, y: groundY - (gy + gh) * U, w: gw * U, h: gh * U });
-          };
-          const addPad = (gx, gy = 0) => {
-            obstacles.push({ type: "pad", x: gx * U + 6, y: groundY - gy * U - 10, w: U - 12, h: 10 });
-          };
-          const addOrb = (gx, gy) => {
-            obstacles.push({ type: "orb", x: gx * U + U * 0.5, y: groundY - gy * U - U * 0.5, r: 16, used: false });
-          };
-
-          if (lvlIndex === 0) {
-            // Level 1: Stereo Breeze
-            addSpike(16);
-            addSpike(26);
-            addSpike(27);
-            addBlock(37, 0, 2, 1);
-            addBlock(41, 0, 2, 2);
-            addBlock(45, 0, 3, 2);
-            addSpike(48);
-            addSpike(49);
-            addPad(58, 0);
-            addSpike(59);
-            addSpike(60);
-            addSpike(61);
-            addBlock(63, 2, 6, 1);
-            addSpike(66, 3);
-            addBlock(72, 1, 4, 1);
-            addSpike(82);
-            addSpike(83);
-            addOrb(83.5, 2.2);
-            addBlock(87, 2, 4, 1);
-            addSpike(98);
-            addSpike(99);
-            addSpike(100);
-            addBlock(109, 0, 2, 1);
-            addSpike(111);
-            addSpike(112);
-            addBlock(113, 1, 3, 1);
-            addSpike(124);
-            addSpike(125);
-            addBlock(132, 1, 5, 1);
-            addSpike(144);
-            addSpike(145);
-            addSpike(146);
-          } else if (lvlIndex === 1) {
-            // Level 2: Spike Rhythm
-            addSpike(15);
-            addSpike(24);
-            addSpike(25);
-            addSpike(34);
-            addSpike(35);
-            addSpike(36);
-            addBlock(44, 0, 3, 1);
-            addSpike(47);
-            addSpike(48);
-            addBlock(50, 1, 3, 1);
-            addPad(59, 0);
-            addSpike(60);
-            addSpike(61);
-            addSpike(62);
-            addSpike(63);
-            addBlock(65, 2, 6, 1);
-            addSpike(67, 3);
-            addSpike(68, 3);
-            addOrb(75, 2.4);
-            addSpike(74);
-            addSpike(75);
-            addSpike(76);
-            addBlock(79, 2, 4, 1);
-            addSpike(91);
-            addSpike(92);
-            addSpike(93);
-            addBlock(102, 0, 2, 1);
-            addBlock(106, 0, 2, 2);
-            addSpike(108);
-            addSpike(109);
-            addBlock(111, 2, 5, 1);
-            addOrb(119, 2.5);
-            addSpike(118);
-            addSpike(119);
-            addSpike(120);
-            addBlock(123, 2, 4, 1);
-            addPad(134, 0);
-            addSpike(135);
-            addSpike(136);
-            addSpike(137);
-            addSpike(138);
-            addBlock(141, 2, 6, 1);
-            addSpike(156);
-            addSpike(157);
-            addSpike(158);
-            addSpike(168);
-            addSpike(169);
-          } else if (lvlIndex === 2) {
-            // Level 3: Pillar Rush
-            addSpike(15);
-            addSpike(16);
-            addBlock(24, 0, 2, 1);
-            addBlock(28, 0, 2, 2);
-            addBlock(32, 0, 2, 3);
-            addSpike(34);
-            addSpike(35);
-            addPad(42, 0);
-            addSpike(43);
-            addSpike(44);
-            addSpike(45);
-            addBlock(47, 2, 5, 1);
-            addSpike(49, 3);
-            addBlock(54, 1, 4, 1);
-            addSpike(58);
-            addSpike(59);
-            addOrb(62.5, 2.5);
-            addSpike(61);
-            addSpike(62);
-            addSpike(63);
-            addSpike(64);
-            addBlock(67, 2, 5, 1);
-            addSpike(78);
-            addSpike(79);
-            addSpike(80);
-            addBlock(89, 0, 2, 2);
-            addSpike(91);
-            addSpike(92);
-            addBlock(94, 2, 3, 1);
-            addSpike(97);
-            addSpike(98);
-            addBlock(100, 3, 4, 1);
-            addPad(111, 0);
-            addSpike(112);
-            addSpike(113);
-            addSpike(114);
-            addSpike(115);
-            addSpike(116);
-            addBlock(119, 2, 6, 1);
-            addSpike(121, 3);
-            addSpike(122, 3);
-            addOrb(130, 2.6);
-            addSpike(129);
-            addSpike(130);
-            addSpike(131);
-            addBlock(134, 2, 5, 1);
-            addSpike(147);
-            addSpike(148);
-            addSpike(149);
-            addBlock(158, 0, 3, 2);
-            addSpike(161);
-            addSpike(162);
-            addSpike(172);
-            addSpike(173);
-            addSpike(174);
-            addBlock(184, 1, 5, 1);
-            addSpike(194);
-            addSpike(195);
-          } else {
-            // Level 4: Precision Dash
-            addSpike(14);
-            addSpike(15);
-            addSpike(23);
-            addSpike(24);
-            addSpike(25);
-            addBlock(33, 0, 2, 2);
-            addSpike(35);
-            addSpike(36);
-            addBlock(38, 2, 3, 1);
-            addSpike(41);
-            addSpike(42);
-            addOrb(45.5, 2.6);
-            addSpike(44);
-            addSpike(45);
-            addSpike(46);
-            addSpike(47);
-            addBlock(50, 2, 4, 1);
-            addPad(60, 0);
-            addSpike(61);
-            addSpike(62);
-            addSpike(63);
-            addSpike(64);
-            addSpike(65);
-            addBlock(68, 2, 5, 1);
-            addSpike(70, 3);
-            addBlock(75, 1, 3, 1);
-            addSpike(78);
-            addSpike(79);
-            addSpike(89);
-            addSpike(90);
-            addSpike(91);
-            addBlock(99, 0, 2, 1);
-            addBlock(103, 0, 2, 2);
-            addBlock(107, 0, 2, 3);
-            addSpike(109);
-            addSpike(110);
-            addPad(117, 0);
-            addSpike(118);
-            addSpike(119);
-            addSpike(120);
-            addSpike(121);
-            addBlock(124, 2, 5, 1);
-            addOrb(132.5, 2.6);
-            addSpike(131);
-            addSpike(132);
-            addSpike(133);
-            addSpike(134);
-            addBlock(137, 2, 5, 1);
-            addSpike(150);
-            addSpike(151);
-            addSpike(152);
-            addSpike(153);
-            addBlock(162, 0, 3, 2);
-            addSpike(165);
-            addSpike(166);
-            addBlock(168, 2, 4, 1);
-            addOrb(176, 2.7);
-            addSpike(175);
-            addSpike(176);
-            addSpike(177);
-            addBlock(180, 2, 5, 1);
-            addPad(192, 0);
-            addSpike(193);
-            addSpike(194);
-            addSpike(195);
-            addSpike(196);
-            addSpike(197);
-            addBlock(200, 2, 5, 1);
-            addSpike(213);
-            addSpike(214);
-            addSpike(215);
-          }
-
-          levelEndX = meta.lengthTiles * U;
-        };
-
-        const syncLevelButtons = () => {
-          recomputeUnlocked();
-          lvlBtns.forEach((btn) => {
-            const idx = Number(btn.getAttribute("data-gd-level") || 0);
-            const meta = LEVEL_META[idx];
-            const unlocked = idx < unlockedCount;
-            const pct = bestPcts[idx] || 0;
-            btn.disabled = !unlocked;
-            btn.setAttribute("aria-disabled", String(!unlocked));
-            btn.classList.toggle("is-locked", !unlocked);
-            btn.classList.toggle("is-active", idx === currentLevel);
-
-            const badgeEl = btn.querySelector(".gd-lvl-badge");
-            const labelSpan = btn.querySelector("span:first-child");
-            if (labelSpan) {
-              labelSpan.textContent = unlocked
-                ? `${idx + 1}. ${meta.name}`
-                : `🔒 ${idx + 1}. ${meta.name}`;
-            }
-            if (badgeEl) {
-              if (!unlocked) {
-                badgeEl.textContent = "Locked";
-              } else if (pct >= 100) {
-                badgeEl.textContent = "✓ 100%";
-              } else {
-                badgeEl.textContent = `${pct}%`;
-              }
-            }
-          });
-        };
-
-        const updateHud = () => {
-          const pct = Math.min(100, Math.max(0, Math.round((distance / levelEndX) * 100)));
-          const best = bestPcts[currentLevel] || 0;
-          if (progressVal) progressVal.textContent = `${pct}%`;
-          if (attemptVal) attemptVal.textContent = `#${attempts}`;
-          if (bestVal) bestVal.textContent = best >= 100 ? "✓ 100%" : `${best}%`;
-          syncLevelButtons();
-        };
-
-        const spawnExplosion = (x, y, c1, c2) => {
-          for (let i = 0; i < 34; i++) {
-            const ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.3;
-            const spd = 120 + Math.random() * 380;
-            particles.push({
-              x, y,
-              vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd - 90,
-              size: 4 + Math.random() * 7,
-              rot: Math.random() * Math.PI,
-              vrot: (Math.random() - 0.5) * 14,
-              life: 0.55 + Math.random() * 0.35,
-              maxLife: 0.9,
-              color: i % 2 === 0 ? c1 : c2
-            });
-          }
-        };
-
-        const spawnSparks = (x, y, count, color) => {
-          for (let i = 0; i < count; i++) {
-            particles.push({
-              x, y,
-              vx: -90 - Math.random() * 140,
-              vy: -30 - Math.random() * 130,
-              size: 3 + Math.random() * 3.5,
-              rot: 0,
-              vrot: 6,
-              life: 0.25 + Math.random() * 0.18,
-              maxLife: 0.43,
-              color
-            });
-          }
-        };
-
-        const resetRun = (autoStart = true) => {
-          const meta = LEVEL_META[currentLevel] || LEVEL_META[0];
-          distance = 0;
-          currentSpeed = BASE_SPEED * meta.speedMult;
-          player.y = groundY - player.size;
-          player.vy = 0;
-          player.angle = 0;
-          player.onGround = true;
-          player.scaleX = 1;
-          player.scaleY = 1;
-          player.trail = [];
-          particles = [];
-          screenShake = 0;
-
-          buildLevel(currentLevel);
-          updateHud();
-
-          if (autoStart) {
-            state = "playing";
-            if (overlay) overlay.classList.add("is-hidden");
-            startBeatLoop();
-          }
-        };
-
-        const saveBestProgress = (pct) => {
-          const prev = bestPcts[currentLevel] || 0;
-          if (pct > prev) {
-            bestPcts[currentLevel] = pct;
-            localStorage.setItem("gd_best_pcts", JSON.stringify(bestPcts));
-          }
-          recomputeUnlocked();
-        };
-
-        const triggerCrash = () => {
-          if (state !== "playing") return;
-          state = "gameover";
-          stopBeatLoop();
-          playCrashSfx();
-          screenShake = 14;
-          spawnExplosion(player.x + player.size * 0.5, player.y + player.size * 0.5, primaryColor, secondaryColor);
-
-          const pct = Math.min(100, Math.max(0, Math.round((distance / levelEndX) * 100)));
-          saveBestProgress(pct);
-          updateHud();
-
-          const meta = LEVEL_META[currentLevel];
-          setTimeout(() => {
-            if (state !== "gameover") return;
-            attempts++;
-            updateHud();
-            if (modalTag) modalTag.textContent = `Level ${currentLevel + 1} · Attempt #${attempts}`;
-            if (modalTitle) modalTitle.textContent = `Crashed at ${pct}%`;
-            if (modalDesc) {
-              modalDesc.textContent = `Keep the rhythm on ${meta.name} — jump or hold to retry immediately.`;
-            }
-            if (startBtn) startBtn.innerHTML = "<span>↻ Retry Level</span>";
-            if (overlay) overlay.classList.remove("is-hidden");
-          }, 380);
-        };
-
-        const triggerVictory = () => {
-          if (state !== "playing") return;
-          state = "victory";
-          stopBeatLoop();
-          playVictorySfx();
-          saveBestProgress(100);
-          updateHud();
-
-          spawnExplosion(player.x + player.size * 0.5, player.y + player.size * 0.5, "#facc15", primaryColor);
-
-          const hasNext = currentLevel < LEVEL_META.length - 1;
-          const meta = LEVEL_META[currentLevel];
-          if (modalTag) modalTag.textContent = `100% Complete · Attempt #${attempts}`;
-          if (modalTitle) modalTitle.textContent = `${meta.name} Cleared!`;
-          if (modalDesc) {
-            modalDesc.textContent = hasNext
-              ? `Level ${currentLevel + 2} (${LEVEL_META[currentLevel + 1].name}) is now unlocked!`
-              : "You conquered all 4 Geometry Dash levels!";
-          }
-          if (startBtn) {
-            startBtn.innerHTML = hasNext
-              ? `<span>▶ Next: ${LEVEL_META[currentLevel + 1].name}</span>`
-              : "<span>↻ Replay Level</span>";
-          }
-          if (overlay) overlay.classList.remove("is-hidden");
-        };
-
-        const triggerJump = (isInitialPress) => {
-          if (state !== "playing") return;
-
-          if (isInitialPress && !player.onGround) {
-            const pCenterX = distance + player.x + player.size * 0.5;
-            const pCenterY = player.y + player.size * 0.5;
-            for (const ob of obstacles) {
-              if (ob.type === "orb" && !ob.used) {
-                const dist = Math.hypot(pCenterX - ob.x, pCenterY - ob.y);
-                if (dist <= ob.r + 36) {
-                  ob.used = true;
-                  player.vy = ORB_VEL;
-                  player.onGround = false;
-                  player.scaleX = 0.82;
-                  player.scaleY = 1.22;
-                  playPadOrOrbSfx(true);
-                  spawnSparks(player.x + player.size * 0.5, player.y + player.size * 0.5, 12, "#facc15");
-                  return;
-                }
-              }
-            }
-          }
-
-          if (player.onGround) {
-            player.vy = JUMP_VEL;
-            player.onGround = false;
-            player.scaleX = 0.84;
-            player.scaleY = 1.18;
-            playJumpSfx();
-            spawnSparks(player.x + 4, player.y + player.size, 6, secondaryColor);
-          }
-        };
-
-        const updateGame = (dt) => {
-          beatPulse = Math.max(0, beatPulse - dt * 4.5);
-          screenShake = Math.max(0, screenShake - dt * 45);
-          player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 16);
-          player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 16);
-
-          for (let i = particles.length - 1; i >= 0; i--) {
-            const p = particles[i];
-            p.x += p.vx * dt;
-            p.y += p.vy * dt;
-            p.vy += 880 * dt;
-            p.rot += p.vrot * dt;
-            p.life -= dt;
-            if (p.life <= 0) particles.splice(i, 1);
-          }
-
-          if (state !== "playing") return;
-
-          const prevY = player.y;
-          distance += currentSpeed * dt;
-
-          if (jumpHeld && player.onGround) {
-            triggerJump(false);
-          }
-
-          player.vy += GRAVITY * dt;
-          player.y += player.vy * dt;
-
-          if (!player.onGround) {
-            player.angle += 6.7 * dt;
-          } else {
-            const nearest90 = Math.round(player.angle / (Math.PI / 2)) * (Math.PI / 2);
-            player.angle += (nearest90 - player.angle) * Math.min(1, dt * 24);
-          }
-
-          player.trail.push({ x: player.x + player.size * 0.5, y: player.y + player.size * 0.5, alpha: 0.55 });
-          if (player.trail.length > 14) player.trail.shift();
-          for (const t of player.trail) {
-            t.x -= currentSpeed * dt * 0.65;
-            t.alpha *= 0.9;
-          }
-
-          let landedSurfaceY = null;
-          if (player.y + player.size >= groundY) {
-            landedSurfaceY = groundY;
-          }
-
-          const pLeft = distance + player.x + 4;
-          const pRight = distance + player.x + player.size - 4;
-          const pTop = player.y + 4;
-          const pBottom = player.y + player.size;
-
-          for (const ob of obstacles) {
-            if (ob.type === "orb") continue;
-            const oLeft = ob.x;
-            const oRight = ob.x + ob.w;
-            const oTop = ob.y;
-            const oBottom = ob.y + ob.h;
-
-            if (ob.type === "pad") {
-              if (pRight > oLeft && pLeft < oRight && pBottom >= oTop && pTop <= oBottom) {
-                player.vy = PAD_VEL;
-                player.onGround = false;
-                player.scaleX = 0.78;
-                player.scaleY = 1.26;
-                playPadOrOrbSfx(false);
-                spawnSparks(player.x + player.size * 0.5, groundY, 12, "#facc15");
-              }
-              continue;
-            }
-
-            if (ob.type === "spike") {
-              const sLeft = oLeft + ob.w * 0.28;
-              const sRight = oRight - ob.w * 0.28;
-              const sTop = oTop + ob.h * 0.26;
-              const sBottom = oBottom - 3;
-              if (pRight > sLeft && pLeft < sRight && pBottom > sTop && pTop < sBottom) {
-                triggerCrash();
-                return;
-              }
-              continue;
-            }
-
-            if (ob.type === "block") {
-              if (pRight > oLeft && pLeft < oRight && pBottom > oTop && pTop < oBottom) {
-                const prevBottom = prevY + player.size;
-                if (prevBottom <= oTop + 16 && player.vy >= 0) {
-                  if (landedSurfaceY === null || oTop < landedSurfaceY) {
-                    landedSurfaceY = oTop;
-                  }
-                } else {
-                  triggerCrash();
-                  return;
-                }
-              }
-            }
-          }
-
-          if (landedSurfaceY !== null) {
-            if (!player.onGround && player.vy > 260) {
-              player.scaleX = 1.18;
-              player.scaleY = 0.84;
-              spawnSparks(player.x + 6, landedSurfaceY, 4, secondaryColor);
-            }
-            player.y = landedSurfaceY - player.size;
-            player.vy = 0;
-            player.onGround = true;
-          } else {
-            player.onGround = false;
-          }
-
-          if (distance >= levelEndX) {
-            triggerVictory();
-            return;
-          }
-
-          updateHud();
-        };
-
-        const renderGame = () => {
-          ctx.save();
-          if (screenShake > 0.5) {
-            ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
-          }
-
-          const phaseIndex = (currentLevel + Math.floor(distance / 2200)) % BG_PHASES.length;
-          const phase = BG_PHASES[phaseIndex];
-
-          const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
-          skyGrad.addColorStop(0, phase.top);
-          skyGrad.addColorStop(1, phase.bottom);
-          ctx.fillStyle = skyGrad;
-          ctx.fillRect(0, 0, viewW, groundY);
-
-          if (beatPulse > 0.01) {
-            ctx.fillStyle = phase.pulse;
-            ctx.globalAlpha = beatPulse;
-            ctx.fillRect(0, 0, viewW, groundY);
-            ctx.globalAlpha = 1;
-          }
-
-          const bgTile = 96;
-          const bgOffset = -(distance * 0.22) % bgTile;
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
-          ctx.lineWidth = 1.5;
-          for (let x = bgOffset - bgTile; x < viewW + bgTile; x += bgTile) {
-            for (let y = 18; y < groundY - 20; y += bgTile) {
-              ctx.strokeRect(x + 8, y + 8, bgTile - 16, bgTile - 16);
-              ctx.strokeRect(x + 24, y + 24, bgTile - 48, bgTile - 48);
-            }
-          }
-
-          /* Top Progress Bar (0% to 100%) */
-          const barW = Math.min(340, viewW * 0.48);
-          const barH = 8;
-          const barX = (viewW - barW) * 0.5;
-          const barY = 16;
-          const pct = Math.min(1, Math.max(0, distance / levelEndX));
-
-          ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
-          ctx.beginPath();
-          ctx.roundRect(barX, barY, barW, barH, 999);
-          ctx.fill();
-
-          ctx.fillStyle = primaryColor;
-          ctx.beginPath();
-          ctx.roundRect(barX, barY, Math.max(8, barW * pct), barH, 999);
-          ctx.fill();
-
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
-          ctx.lineWidth = 1;
-          ctx.stroke();
-
-          /* Level Finish Portal */
-          const portalX = levelEndX - distance;
-          if (portalX > -80 && portalX < viewW + 120) {
-            const pGrad = ctx.createLinearGradient(portalX, groundY - 170, portalX + 36, groundY);
-            pGrad.addColorStop(0, "#38bdf8");
-            pGrad.addColorStop(0.5, "#a855f7");
-            pGrad.addColorStop(1, "#4ade80");
-            ctx.fillStyle = pGrad;
-            ctx.beginPath();
-            ctx.roundRect(portalX, groundY - 175, 32, 175, 16);
-            ctx.fill();
-            ctx.strokeStyle = "#ffffff";
-            ctx.lineWidth = 2.5;
-            ctx.stroke();
-          }
-
-          /* Obstacles: Blocks, Spikes, Pads, Orbs */
-          for (const ob of obstacles) {
-            const sx = ob.x - distance;
-            if (sx > viewW + 90 || sx + (ob.w || 40) < -90) continue;
-
-            if (ob.type === "block") {
-              ctx.fillStyle = "#090d16";
-              ctx.fillRect(sx, ob.y, ob.w, ob.h);
-              ctx.strokeStyle = "#ffffff";
-              ctx.lineWidth = 2;
-              ctx.strokeRect(sx + 1, ob.y + 1, ob.w - 2, ob.h - 2);
-
-              ctx.strokeStyle = phase.line;
-              ctx.lineWidth = 1.2;
-              ctx.strokeRect(sx + 6, ob.y + 6, ob.w - 12, ob.h - 12);
-            } else if (ob.type === "spike") {
-              ctx.beginPath();
-              ctx.moveTo(sx + ob.w * 0.5, ob.y + 2);
-              ctx.lineTo(sx + ob.w - 2, ob.y + ob.h);
-              ctx.lineTo(sx + 2, ob.y + ob.h);
-              ctx.closePath();
-              ctx.fillStyle = "#090d16";
-              ctx.fill();
-              ctx.strokeStyle = "#ffffff";
-              ctx.lineWidth = 2;
-              ctx.stroke();
-
-              ctx.beginPath();
-              ctx.moveTo(sx + ob.w * 0.5, ob.y + 11);
-              ctx.lineTo(sx + ob.w - 9, ob.y + ob.h - 4);
-              ctx.lineTo(sx + 9, ob.y + ob.h - 4);
-              ctx.closePath();
-              ctx.strokeStyle = "#f43f5e";
-              ctx.lineWidth = 1.2;
-              ctx.stroke();
-            } else if (ob.type === "pad") {
-              ctx.fillStyle = "#facc15";
-              ctx.beginPath();
-              ctx.roundRect(sx, ob.y, ob.w, ob.h, 5);
-              ctx.fill();
-              ctx.strokeStyle = "#ffffff";
-              ctx.lineWidth = 1.5;
-              ctx.stroke();
-            } else if (ob.type === "orb") {
-              const pulseR = ob.r + Math.sin(performance.now() * 0.01) * 2.5;
-              ctx.beginPath();
-              ctx.arc(sx, ob.y, pulseR + 5, 0, Math.PI * 2);
-              ctx.strokeStyle = ob.used ? "rgba(255,255,255,0.25)" : "rgba(250, 204, 21, 0.55)";
-              ctx.lineWidth = 2;
-              ctx.stroke();
-
-              ctx.beginPath();
-              ctx.arc(sx, ob.y, ob.r - 2, 0, Math.PI * 2);
-              ctx.fillStyle = ob.used ? "#94a3b8" : "#facc15";
-              ctx.fill();
-              ctx.strokeStyle = "#ffffff";
-              ctx.lineWidth = 2;
-              ctx.stroke();
-            }
-          }
-
-          /* Ground & Scrolling Tiles */
-          ctx.fillStyle = phase.ground;
-          ctx.fillRect(0, groundY, viewW, viewH - groundY);
-
-          const gTile = 48;
-          const gOffset = -(distance % gTile);
-          ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-          ctx.lineWidth = 1.5;
-          for (let x = gOffset - gTile; x < viewW + gTile; x += gTile) {
-            ctx.strokeRect(x, groundY + 6, gTile, viewH - groundY);
-            ctx.beginPath();
-            ctx.moveTo(x, groundY + 6);
-            ctx.lineTo(x + gTile * 0.5, groundY + 26);
-            ctx.lineTo(x + gTile, groundY + 6);
-            ctx.stroke();
-          }
-
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(0, groundY);
-          ctx.lineTo(viewW, groundY);
-          ctx.stroke();
-
-          /* Cube Trail */
-          for (const t of player.trail) {
-            ctx.fillStyle = primaryColor;
-            ctx.globalAlpha = Math.max(0, t.alpha * 0.35);
-            ctx.fillRect(t.x - 10, t.y - 10, 20, 20);
-          }
-          ctx.globalAlpha = 1;
-
-          /* Cube Character with Custom Primary & Secondary Colors */
-          if (state !== "gameover") {
-            ctx.save();
-            const cx = player.x + player.size * 0.5;
-            const cy = player.y + player.size * 0.5;
-            ctx.translate(cx, cy);
-            ctx.rotate(player.angle);
-            ctx.scale(player.scaleX, player.scaleY);
-
-            const s = player.size;
-            const half = s * 0.5;
-
-            ctx.fillStyle = primaryColor;
-            ctx.fillRect(-half, -half, s, s);
-            ctx.strokeStyle = "#ffffff";
-            ctx.lineWidth = 2.2;
-            ctx.strokeRect(-half, -half, s, s);
-
-            ctx.fillStyle = secondaryColor;
-            ctx.fillRect(-half + 5, -half + 5, s - 10, s - 10);
-
-            ctx.fillStyle = "#090d16";
-            ctx.fillRect(-8, -7, 6, 6);
-            ctx.fillRect(3, -7, 6, 6);
-            ctx.fillRect(-8, 4, 17, 5);
-
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(-6, -6, 2.5, 2.5);
-            ctx.fillRect(5, -6, 2.5, 2.5);
-
-            ctx.restore();
-          }
-
-          /* Particles */
-          for (const p of particles) {
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
-            ctx.restore();
-          }
-
-          ctx.restore();
-        };
-
-        const resizeCanvas = () => {
-          const rect = stage.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          viewW = Math.max(320, rect.width);
-          viewH = Math.max(260, rect.height);
-          canvas.width = Math.round(viewW * dpr);
-          canvas.height = Math.round(viewH * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          groundY = Math.round(viewH - 64);
-          player.x = viewW < 540 ? 96 : 165;
-          if (state !== "playing") {
-            player.y = groundY - player.size;
-          }
-        };
-
-        /* Apply Persisted Color Swatches */
-        primarySwatches.forEach((btn) => {
-          const isMatch = btn.getAttribute("data-primary") === primaryColor;
-          btn.classList.toggle("is-selected", isMatch);
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            primaryColor = btn.getAttribute("data-primary") || "#4ade80";
-            localStorage.setItem("gd_primary_color", primaryColor);
-            primarySwatches.forEach((b) => b.classList.toggle("is-selected", b === btn));
-            playUiClickSfx();
-            renderGame();
-          });
-        });
-
-        secondarySwatches.forEach((btn) => {
-          const isMatch = btn.getAttribute("data-secondary") === secondaryColor;
-          btn.classList.toggle("is-selected", isMatch);
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            secondaryColor = btn.getAttribute("data-secondary") || "#22d3ee";
-            localStorage.setItem("gd_secondary_color", secondaryColor);
-            secondarySwatches.forEach((b) => b.classList.toggle("is-selected", b === btn));
-            playUiClickSfx();
-            renderGame();
-          });
-        });
-
-        if (settingsBtn && settingsBox) {
-          settingsBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const willOpen = settingsBox.hidden;
-            settingsBox.hidden = !willOpen;
-            settingsBtn.setAttribute("aria-expanded", String(willOpen));
-            if (willOpen && state === "playing") {
-              state = "idle";
-              stopBeatLoop();
-              if (overlay) overlay.classList.remove("is-hidden");
-            }
-            playUiClickSfx();
-          });
-        }
-
-        if (soundBtn) {
-          soundBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            soundEnabled = !soundEnabled;
-            soundBtn.setAttribute("aria-pressed", String(soundEnabled));
-            soundBtn.textContent = soundEnabled ? "🔊 SFX On" : "🔇 SFX Off";
-            if (!soundEnabled) {
-              stopBeatLoop();
-            } else {
-              playUiClickSfx();
-              if (state === "playing") startBeatLoop();
-            }
-          });
-        }
-
-        const selectLevel = (idx, autoPlay) => {
-          recomputeUnlocked();
-          if (idx < 0 || idx >= LEVEL_META.length || idx >= unlockedCount) return;
-          currentLevel = idx;
-          attempts = 1;
-          state = "idle";
-          stopBeatLoop();
-          resetRun(false);
-
-          const meta = LEVEL_META[currentLevel];
-          if (modalTag) modalTag.textContent = `Level ${currentLevel + 1} · Attempt #1`;
-          if (modalTitle) modalTitle.textContent = meta.name;
-          if (modalDesc) {
-            modalDesc.textContent = "Click/Tap, press Spacebar, or press Up Arrow to jump over spikes, land on solid block platforms, and trigger yellow pads & orbs.";
-          }
-          if (startBtn) startBtn.innerHTML = "<span>▶ Start Dash</span>";
-
-          if (autoPlay) {
-            ensureAudio();
-            resetRun(true);
-          } else if (overlay) {
-            overlay.classList.remove("is-hidden");
-          }
-        };
-
-        lvlBtns.forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const idx = Number(btn.getAttribute("data-gd-level") || 0);
-            if (idx >= unlockedCount) return;
-            playUiClickSfx();
-            selectLevel(idx, false);
-          });
-        });
-
-        if (startBtn) {
-          startBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            playUiClickSfx();
-            if (state === "victory" && currentLevel < LEVEL_META.length - 1) {
-              selectLevel(currentLevel + 1, true);
-            } else {
-              resetRun(true);
-            }
-          });
-        }
-
-        /* Pointer / Touch Jump on Canvas Stage */
-        stage.addEventListener("pointerdown", (e) => {
-          if (e.target.closest(".gd-overlay")) return;
-          if (e.pointerType === "mouse" && e.button !== 0) return;
-          ensureAudio();
-          if (state === "idle" || state === "gameover" || state === "victory") {
-            resetRun(true);
-            return;
-          }
-          if (state === "playing") {
-            jumpHeld = true;
-            triggerJump(true);
-          }
-        });
-
-        window.addEventListener("pointerup", () => {
-          jumpHeld = false;
-        });
-        window.addEventListener("pointercancel", () => {
-          jumpHeld = false;
-        });
-
-        /* Keyboard Jump (Spacebar & Up Arrow) without accidental page scroll */
-        window.addEventListener("keydown", (e) => {
-          const isJumpKey = e.code === "Space" || e.code === "ArrowUp";
-          if (!isJumpKey) return;
-          const activeTag = document.activeElement ? document.activeElement.tagName : "";
-          if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
-
-          const rect = stage.getBoundingClientRect();
-          const inView = rect.top < window.innerHeight && rect.bottom > 0;
-          if (!inView && state !== "playing") return;
-
-          e.preventDefault();
-          if (state === "idle" || state === "gameover" || state === "victory") {
-            ensureAudio();
-            resetRun(true);
-          } else if (state === "playing") {
-            const isFresh = !e.repeat;
-            jumpHeld = true;
-            triggerJump(isFresh);
-          }
-        });
-
-        window.addEventListener("keyup", (e) => {
-          if (e.code === "Space" || e.code === "ArrowUp") {
-            jumpHeld = false;
-          }
-        });
-
-        window.addEventListener("resize", resizeCanvas);
-        resizeCanvas();
-        resetRun(false);
-
-        const loop = (now) => {
-          if (!lastTime) lastTime = now;
-          const dt = Math.min(0.05, (now - lastTime) / 1000);
-          lastTime = now;
-          updateGame(dt);
-          renderGame();
-          requestAnimationFrame(loop);
-        };
-        requestAnimationFrame(loop);
-      })();
     })();
   </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Theme preferences: local-only, with system preference support. */
+      const body = document.body;
+      const panel = document.getElementById("theme-settings-panel");
+      const toggle = document.getElementById("theme-settings-toggle");
+      const accentChoices = document.querySelectorAll("[data-accent]");
+      const themeChoices = document.querySelectorAll("[data-theme-choice]");
+      const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+      const safeGet = (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+      const safeSet = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
+
+      function applyTheme(mode) {
+        const dark = mode === "dark" || (mode === "system" && systemDark && systemDark.matches);
+        body.dataset.theme = dark ? "dark" : "light";
+        safeSet("bpk-portfolio-theme", mode);
+        themeChoices.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.themeChoice === mode));
+        });
+      }
+      function applyAccent(color) {
+        if (!/^#[0-9a-f]{6}$/i.test(color)) return;
+        document.documentElement.style.setProperty("--accent-emerald", color);
+        document.documentElement.style.setProperty("--accent-emerald-soft", color + "24");
+        safeSet("bpk-portfolio-accent", color);
+        accentChoices.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.accent === color)));
+      }
+      applyTheme(safeGet("bpk-portfolio-theme") || "system");
+      applyAccent(safeGet("bpk-portfolio-accent") || "#059669");
+      if (systemDark) systemDark.addEventListener("change", () => {
+        if ((safeGet("bpk-portfolio-theme") || "system") === "system") applyTheme("system");
+      });
+      toggle?.addEventListener("click", () => {
+        const opening = panel.hidden;
+        panel.hidden = !opening;
+        toggle.setAttribute("aria-expanded", String(opening));
+      });
+      themeChoices.forEach((button) => button.addEventListener("click", () => applyTheme(button.dataset.themeChoice)));
+      accentChoices.forEach((button) => button.addEventListener("click", () => applyAccent(button.dataset.accent)));
+      document.addEventListener("click", (event) => {
+        if (panel && toggle && !panel.contains(event.target) && !toggle.contains(event.target)) {
+          panel.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && panel && !panel.hidden) {
+          panel.hidden = true;
+          toggle?.setAttribute("aria-expanded", "false");
+          toggle?.focus();
+        }
+      });
+
+      /* Keep the existing photo lightbox keyboard-friendly. */
+      const lightbox = document.getElementById("lightbox");
+      if (lightbox) {
+        const close = lightbox.querySelector("[data-lightbox-close]");
+        const image = lightbox.querySelector("[data-lightbox-img]");
+        let previousFocus = null;
+        const observer = new MutationObserver(() => {
+          if (!lightbox.hidden) {
+            previousFocus = document.activeElement;
+            close?.focus();
+          } else if (previousFocus && typeof previousFocus.focus === "function") {
+            previousFocus.focus();
+          }
+        });
+        observer.observe(lightbox, { attributes: true, attributeFilter: ["hidden"] });
+        lightbox.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") close?.click();
+          if (event.key === "Tab") {
+            const focusable = [...lightbox.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+            if (!focusable.length) return;
+            const first = focusable[0], last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+          }
+        });
+        if (image) image.setAttribute("decoding", "async");
+      }
+    })();
+  </script>
+
 </body>
 </html>
