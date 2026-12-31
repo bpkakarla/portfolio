@@ -1717,24 +1717,30 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      padding: 0;
+      border: none;
       box-shadow: var(--shadow-xs);
-      color: var(--text-secondary);
-      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      color: #ffffff;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease, filter 0.2s ease;
     }
     .social-btn:hover {
-      transform: translateY(-3px);
-      background: var(--bg-surface);
-      border-color: var(--border-subtle);
+      transform: translateY(-3px) scale(1.06);
       box-shadow: var(--shadow-md);
+      filter: brightness(1.06);
     }
     .social-btn svg {
       display: block;
-      width: 23px;
-      height: 23px;
+      width: 100%;
+      height: 100%;
       flex: 0 0 auto;
     }
+    .social-btn--scholar { background: #4285F4; }
+    .social-btn--email { background: #EA4335; }
+    .social-btn--linkedin { background: #0A66C2; }
+    .social-btn--github { background: #181717; }
+    .social-btn--instagram { background: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 30%, #D62976 62%, #962FBF 82%, #4F5BD5 100%); }
+    .social-btn--x { background: #000000; }
 
     .site-footer {
       border-top: 1px solid var(--border-subtle);
@@ -2059,7 +2065,6 @@
     body[data-theme="dark"] .badge-level,
     body[data-theme="dark"] .download-once-btn,
     body[data-theme="dark"] .paper-link:hover,
-    body[data-theme="dark"] .social-btn:hover,
     body[data-theme="dark"] .btn-mini:hover {
       color: #101613;
     }
@@ -2118,9 +2123,8 @@
       background: rgba(255, 255, 255, 0.04);
     }
     body[data-theme="dark"] .social-btn {
-      background: var(--bg-subtle);
-      border-color: var(--border-strong);
-      color: var(--text-primary);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      color: #ffffff;
     }
     body[data-theme="dark"] .portrait-card {
       background: var(--bg-surface);
@@ -2738,60 +2742,66 @@
         <div class="reveal">
           <ul class="social-row">
             <li>
-              <a class="social-btn" href="https://scholar.google.com/citations?hl=en&amp;user=Jo6OC0cAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar Profile" title="Google Scholar">
+              <a class="social-btn social-btn--scholar" href="https://scholar.google.com/citations?hl=en&amp;user=Jo6OC0cAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar Profile" title="Google Scholar">
                 <svg viewBox="0 0 48 48" aria-hidden="true">
-                  <path fill="#4285F4" d="M24 5 2 16.5 24 28l18-9.4V31h4V16.5L24 5Z"/>
-                  <path fill="#4285F4" d="M11 25.2v7.2c0 6.2 5.8 10.6 13 10.6s13-4.4 13-10.6v-7.2L24 32.1 11 25.2Z"/>
-                  <path fill="#AECBFA" d="M24 28 11 21.2v11.2c0 6.2 5.8 10.6 13 10.6V28Z"/>
+                  <circle cx="24" cy="24" r="24" fill="#4285F4"/>
+                  <path fill="#FFFFFF" d="M24 12 9 19.8 24 27.6l12-6.2V30h3V19.8L24 12Z"/>
+                  <path fill="#DCEBFF" d="M15.5 25.4v5.1c0 3.7 3.8 6.5 8.5 6.5s8.5-2.8 8.5-6.5v-5.1L24 29.8l-8.5-4.4Z"/>
                 </svg>
               </a>
             </li>
             <li>
-              <a class="social-btn" href="mailto:bpkakarla@gmail.com" aria-label="Email Bhanu Prakash Kakarla" title="Email">
+              <a class="social-btn social-btn--email" href="mailto:bpkakarla@gmail.com" aria-label="Email Bhanu Prakash Kakarla" title="Email">
                 <svg viewBox="0 0 48 48" aria-hidden="true">
-                  <path fill="#4285F4" d="M5 38V13l7 5.5V38H5Z"/>
-                  <path fill="#34A853" d="M36 38V18.5l7-5.5v25h-7Z"/>
-                  <path fill="#EA4335" d="M5 13l7 5.5L24 29l12-10.5 7-5.5v-1.2c0-2.1-2.5-3.2-4.1-1.9L24 21 9.1 9.9C7.5 8.7 5 9.8 5 11.8V13Z"/>
-                  <path fill="#C5221F" d="M5 13v25h7V18.5L5 13Z"/>
-                  <path fill="#FBBC04" d="M36 18.5V38h7V13l-7 5.5Z"/>
+                  <circle cx="24" cy="24" r="24" fill="#FFFFFF"/>
+                  <path fill="#4285F4" d="M12 34V18.5l4.2 3.2V34H12Z"/>
+                  <path fill="#34A853" d="M31.8 34V21.7l4.2-3.2V34h-4.2Z"/>
+                  <path fill="#EA4335" d="M12 18.5l4.2 3.2L24 27.6l7.8-5.9 4.2-3.2v-1c0-1.9-2.2-3-3.7-1.8L24 22l-8.3-6.3c-1.5-1.2-3.7-.1-3.7 1.8v1Z"/>
+                  <path fill="#C5221F" d="M12 18.5V34h4.2V21.7L12 18.5Z"/>
+                  <path fill="#FBBC04" d="M31.8 21.7V34H36V18.5l-4.2 3.2Z"/>
                 </svg>
               </a>
             </li>
             <li>
-              <a class="social-btn" href="https://www.linkedin.com/in/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#0A66C2" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8.02 18.34H5.06V9.5h2.96v8.84ZM6.54 8.29a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.0 10.05h-2.95v-4.3c0-1.03-.02-2.36-1.44-2.36-1.44 0-1.66 1.12-1.66 2.28v4.38H9.54V9.5h2.83v1.21h.04c.39-.7 1.36-1.44 2.8-1.44 2.99 0 3.54 1.97 3.54 4.53v4.54Z"/>
+              <a class="social-btn social-btn--linkedin" href="https://www.linkedin.com/in/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="24" fill="#0A66C2"/>
+                  <path fill="#FFFFFF" d="M17.2 20.1h4.1v13.2h-4.1V20.1Zm2-6.6a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8Zm4.6 6.6h3.9v1.8h.1c.6-1 1.9-2.1 4-2.1 4.2 0 5 2.8 5 6.4v7.1h-4.1v-6.3c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3v6.4h-4.1V20.1h-.3Z"/>
                 </svg>
               </a>
             </li>
             <li>
-              <a class="social-btn" href="https://github.com/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#181717" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.1 3.24 1.6.1-.72.39-1.21.71-1.49-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+              <a class="social-btn social-btn--github" href="https://github.com/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="24" fill="#181717"/>
+                  <path fill="#FFFFFF" d="M24 10.5a13.5 13.5 0 0 0-4.27 26.31c.68.12.92-.29.92-.65v-2.53c-3.77.82-4.57-1.6-4.57-1.6-.62-1.56-1.5-1.98-1.5-1.98-1.23-.84.09-.82.09-.82 1.36.1 2.08 1.4 2.08 1.4 1.21 2.07 3.17 1.47 3.94 1.12.12-.87.47-1.47.86-1.81-3.01-.34-6.18-1.51-6.18-6.7 0-1.48.53-2.69 1.4-3.64-.14-.34-.61-1.72.13-3.59 0 0 1.14-.36 3.71 1.39a12.9 12.9 0 0 1 6.76 0c2.57-1.75 3.71-1.39 3.71-1.39.74 1.87.27 3.25.13 3.59.87.95 1.4 2.16 1.4 3.64 0 5.2-3.17 6.36-6.19 6.69.49.42.92 1.24.92 2.5v3.71c0 .36.24.78.93.65A13.5 13.5 0 0 0 24 10.5Z"/>
                 </svg>
               </a>
             </li>
             <li>
-              <a class="social-btn" href="https://instagram.com/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile (@bpkakarla)" title="Instagram">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+              <a class="social-btn social-btn--instagram" href="https://instagram.com/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile (@bpkakarla)" title="Instagram">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
                   <defs>
-                    <linearGradient id="instagram-brand-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <linearGradient id="ig-circle-grad" x1="0%" y1="100%" x2="100%" y2="0%">
                       <stop offset="0%" stop-color="#FEDA75"/>
-                      <stop offset="35%" stop-color="#FA7E1E"/>
-                      <stop offset="65%" stop-color="#D62976"/>
+                      <stop offset="30%" stop-color="#FA7E1E"/>
+                      <stop offset="62%" stop-color="#D62976"/>
+                      <stop offset="82%" stop-color="#962FBF"/>
                       <stop offset="100%" stop-color="#4F5BD5"/>
                     </linearGradient>
                   </defs>
-                  <rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="url(#instagram-brand-gradient)" stroke-width="2.2"/>
-                  <circle cx="12" cy="12" r="4.1" fill="none" stroke="#D62976" stroke-width="2"/>
-                  <circle cx="17.6" cy="6.7" r="1.25" fill="#F77737"/>
+                  <circle cx="24" cy="24" r="24" fill="url(#ig-circle-grad)"/>
+                  <rect x="13" y="13" width="22" height="22" rx="6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+                  <circle cx="24" cy="24" r="5.2" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+                  <circle cx="30.6" cy="17.4" r="1.6" fill="#FFFFFF"/>
                 </svg>
               </a>
             </li>
             <li>
-              <a class="social-btn" href="https://x.com/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="X Profile (@bpkakarla)" title="X">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#000000" d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.55L5.44 22H2.3l7.25-8.29L1.8 2h6.4l4.43 6.96L18.9 2Zm-1.1 17.85h1.73L7.27 4.04H5.41L17.8 19.85Z"/>
+              <a class="social-btn social-btn--x" href="https://x.com/bpkakarla" target="_blank" rel="noopener noreferrer" aria-label="X Profile (@bpkakarla)" title="X">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="24" fill="#000000"/>
+                  <path fill="#FFFFFF" d="M26.2 22.3 34.4 13h-2l-7.1 8-5.7-8H13l8.6 12.2L13 35h2l7.5-8.5 6 8.5H35l-8.8-12.7Zm-2.7 3.1-.9-1.2-7-9.8h3l5.6 7.9.9 1.2 7.3 10.2h-3l-5.9-8.3Z"/>
                 </svg>
               </a>
             </li>
